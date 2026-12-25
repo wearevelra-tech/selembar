@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Selembar di iPhone dan iPad</title>
+<meta name="description" content="Pasang widget dan notifikasi Selembar di iPhone atau iPad secara gratis lewat Scriptable.">
+<meta name="theme-color" content="#c4161c">
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="halaman.css">
+</head>
+<body>
+<header><a href="./">Selembar</a></header>
+<main>
+<h1>Selembar di iPhone dan iPad</h1>
+<p>Widget dan notifikasi harian, gratis, untuk iOS atau iPadOS 17 ke atas. Buka halaman ini dari iPhone atau iPad Anda, lalu ikuti tiga tombol ini.</p>
+
+<ol class="langkah">
+  <li>
+    <h2>Pasang Scriptable</h2>
+    <p>Aplikasi gratis di App Store yang menjalankan Selembar.</p>
+    <p><a class="tombol" href="https://apps.apple.com/app/id1405459188">Buka App Store</a></p>
+  </li>
+  <li>
+    <h2>Unduh Selembar</h2>
+    <p>Buka file yang terunduh, ketuk Bagikan, lalu pilih Scriptable.</p>
+    <p><a class="tombol" href="Selembar.scriptable" download>Unduh Selembar</a></p>
+  </li>
+  <li>
+    <h2>Nyalakan</h2>
+    <p>Izinkan notifikasi saat diminta. Fakta hari ini akan langsung tampil.</p>
+    <p><a class="tombol" href="scriptable:///run/Selembar">Nyalakan Selembar</a></p>
+  </li>
+</ol>
+
+<h2>Tambahkan widgetnya</h2>
+<p>Di layar utama atau layar kunci, tambahkan widget Scriptable. Setelah itu, ubah widgetnya dan pilih Selembar pada bagian Script.</p>
+
+<p class="catatan">Versi iPhone ini masih percobaan dan belum diuji di iPhone sungguhan. Kalau ada yang tidak beres, <a href="https://github.com/wearevelra-tech/selembar/issues">laporkan di GitHub</a>.</p>
+
+<h2>Bantuan</h2>
+<details>
+  <summary>Kenapa tidak langsung dari App Store?</summary>
+  <p>Selembar belum ada di App Store. Di Indonesia, iPhone belum mengizinkan aplikasi dipasang langsung dari situs seperti di Android dan Windows, jadi Selembar dijalankan lewat Scriptable.</p>
+</details>
+<details>
+  <summary>iPhone saya memakai iOS 16 atau lebih lama</summary>
+  <p>Scriptable versi terbaru tidak bisa dipasang. Anda tetap bisa memakai <a href="./">situs Selembar</a>: buka di Safari, ketuk Bagikan, lalu pilih Tambah ke Layar Utama.</p>
+</details>
+<details id="lihat">
+  <summary>File unduhannya tidak bisa dibuka</summary>
+  <p>Salin kodenya, buka Scriptable, ketuk tanda tambah, tempel, lalu beri nama Selembar. Setelah itu, lanjutkan ke langkah 3.</p>
+  <p><button id="salin" disabled>Salin kode</button> <span id="kabar" role="status"></span></p>
+  <pre id="kode" tabindex="0"><noscript>Aktifkan JavaScript untuk memuat kodenya.</noscript></pre>
+</details>
+<details>
+  <summary>Mengganti jam atau mematikan notifikasi</summary>
+  <p>Buka Selembar di Scriptable. Di bagian atas, ubah angka <code>JAM</code>, atau ubah <code>NOTIFIKASI</code> menjadi <code>false</code>. Setelah itu, jalankan sekali lagi.</p>
+</details>
+<details>
+  <summary>Notifikasinya berhenti atau lembarnya terlambat berganti</summary>
+  <p>Notifikasi dipasang untuk 30 hari ke depan. Kalau widgetnya terpasang, jadwalnya dirancang bertambah sendiri. Kalau tidak, ketuk lagi tombol Nyalakan Selembar sebulan sekali.</p>
+  <p>iOS menentukan kapan widget disegarkan, jadi lembarnya bisa berganti beberapa saat setelah tengah malam.</p>
+</details>
+<details id="hapus">
+  <summary>Cara menghapus</summary>
+  <p>Ubah <code>NOTIFIKASI</code> menjadi <code>false</code>, lalu jalankan sekali supaya semua jadwalnya terhapus. Setelah itu, hapus widget dan skrip Selembar di Scriptable.</p>
+</details>
+<p><a href="aturan.html">Aturan dan privasi</a></p>
+</main>
+<script type="module">
+const el = id => document.getElementById(id);
+if (location.hash === '#hapus') el('hapus').open = true;
+
+const respons = await fetch('Selembar.scriptable');
+if (!respons.ok) throw new Error(`Kode tidak termuat: ${respons.status}`);
+const { script: kode } = await respons.json();
+el('kode').textContent = kode;
+el('salin').disabled = false;
+el('salin').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(kode);
+    el('kabar').textContent = 'Kode tersalin.';
+  } catch {
+    // Browser menolak akses papan klip: pilihkan teksnya untuk disalin sendiri.
+    getSelection().selectAllChildren(el('kode'));
+    el('kabar').textContent = 'Tidak bisa menyalin otomatis. Salin teks yang sudah terpilih di bawah.';
+  }
+};
+</script>
+</body>
+</html>

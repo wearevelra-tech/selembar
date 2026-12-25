@@ -1,5 +1,5 @@
-const CACHE = 'selembar-3';
-const FILES = ['./', 'aturan.html', 'facts.js', 'font.woff2', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png'];
+const CACHE = 'selembar-4';
+const FILES = ['./', 'aturan.html', 'iphone.html', 'halaman.css', 'facts.js', 'font.woff2', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -16,7 +16,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // Aplikasi selalu dari jaringan, supaya yang terunduh versi terbaru.
-  if (e.request.method !== 'GET' || url.origin !== location.origin || /\.(apk|exe)$/.test(url.pathname)) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin || /\.(apk|exe|scriptable)$/.test(url.pathname)) return;
   url.search = ''; // tautan ber-parameter memakai salinan yang sama
   const jaringan = fetch(e.request).then(async res => {
     if (res.ok) await (await caches.open(CACHE)).put(url.href, res.clone());
