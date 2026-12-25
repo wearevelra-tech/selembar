@@ -1,18 +1,38 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:orientation="horizontal">
 
-    <TextView
-        android:id="@+id/judul"
-        style="@android:style/TextAppearance.Material.Notification.Title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <TextView
-        android:id="@+id/isi"
-        style="@android:style/TextAppearance.Material.Notification"
-        android:layout_width="match_parent"
+    <LinearLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingTop="4dp" />
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/judul"
+            style="@android:style/TextAppearance.Material.Notification.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/isi"
+            style="@android:style/TextAppearance.Material.Notification"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp" />
+    </LinearLayout>
+
+    <!-- Selalu di atas kertas putih, juga saat panel notifikasinya gelap. -->
+    <ImageView
+        android:id="@+id/gambar"
+        android:layout_width="116dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/kertas"
+        android:clipToOutline="true"
+        android:importantForAccessibility="no"
+        android:paddingStart="6dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="6dp" />
 </LinearLayout>

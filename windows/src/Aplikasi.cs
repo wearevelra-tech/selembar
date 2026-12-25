@@ -3,10 +3,12 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security;
+using System.Text;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -28,7 +30,7 @@ using XmlDocument = Windows.Data.Xml.Dom.XmlDocument;
 [assembly: AssemblyTitle("Selembar")]
 [assembly: AssemblyProduct("Selembar")]
 [assembly: AssemblyDescription("Satu pengetahuan umum setiap hari")]
-[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
 // Tanpa ini WPF memakai aturan lama dan widget buram di monitor kedua.
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
@@ -41,13 +43,16 @@ class Aplikasi : Application
     const string Diam = "/diam"; // dibuka oleh Windows saat menyala
     const string IdNotifikasi = "Selembar.Harian";
     static readonly string Map = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Selembar");
+    const string Situs = "https://wearevelra-tech.github.io/selembar/";
+    static readonly string Unduhan = Path.Combine(Map, "fakta.json");
     static readonly CultureInfo Indonesia = new CultureInfo("id-ID", false);
 
-    // Tiap baris: wilayah, judul, isi, sumber. Dibuat rakit.mjs dari facts.js.
-    protected readonly string[][] fakta = Teks("fakta.tsv").Split('\n').Select(b => b.Split('\t')).ToArray();
+    static readonly string[][] bawaan = Daftar.Baca(Teks("fakta.json"), 1);
+    protected string[][] fakta = Tersimpan();
     Window widget;
     WindowInteropHelper pegangan;
     int tampil = -1, hariKunci = -1;
+    int mundur; // hari yang lalu di widget, 0 = hari ini
 
     [STAThread]
     static void Main(string[] perintah)
@@ -91,6 +96,12 @@ class Aplikasi : Application
         detak.Tick += (s, e) => Segarkan(DateTime.Now);
         detak.Start();
         Segarkan(DateTime.Now);
+
+        // Sekali sehari. Kalau gagal, misalnya belum tersambung ke internet, dicoba lagi sejam kemudian.
+        var jam = new DispatcherTimer { Interval = TimeSpan.FromHours(1) };
+        jam.Tick += (s, e) => AmbilFakta();
+        jam.Start();
+        AmbilFakta();
     }
 
     protected void Segarkan(DateTime kini)
@@ -102,7 +113,8 @@ class Aplikasi : Application
         if (WidgetTampak && tampil != hari)
         {
             tampil = hari;
-            Isi(widget, f, kini, 27);
+            mundur = 0;
+            Lembar(kini);
         }
         if (LayarKunci && hariKunci != hari)
         {
@@ -112,9 +124,104 @@ class Aplikasi : Application
         if (Notifikasi && Jadwal.PerluKirim(kini, Angka("Jam", 7), Angka("Terkirim", -1)) && Kirim(f)) Simpan("Terkirim", hari);
     }
 
+    /// <summary>Hanya widget yang bisa mundur. Layar kunci dan notifikasi selalu hari ini.</summary>
+    protected void Geser(int n, DateTime kini)
+    {
+        DateTime tujuan = kini.Date.AddDays(-mundur - n);
+        if (tujuan < Jadwal.Terbit || tujuan > kini.Date) return;
+        mundur += n;
+        Lembar(kini);
+    }
+
+    void Lembar(DateTime kini)
+    {
+        DateTime hari = kini.Date.AddDays(-mundur);
+        ((UIElement)widget.FindName("TombolMundur")).Visibility = hari > Jadwal.Terbit ? Visibility.Visible : Visibility.Hidden;
+        ((UIElement)widget.FindName("TombolMaju")).Visibility = mundur > 0 ? Visibility.Visible : Visibility.Hidden;
+        ((UIElement)widget.FindName("MenuHariIni")).Visibility = mundur > 0 ? Visibility.Visible : Visibility.Collapsed;
+        Isi(widget, Untuk(hari), hari, 27);
+    }
+
     protected string[] Untuk(DateTime hari)
     {
-        return fakta[Jadwal.Hari(hari) % fakta.Length];
+        return fakta[Jadwal.Indeks(hari, fakta.Length)];
+    }
+
+    // ---- Daftar fakta ----
+
+    /// <summary>Daftar terakhir dari situs. Kalau belum ada atau rusak: daftar bawaan.</summary>
+    static string[][] Tersimpan()
+    {
+        try { return Daftar.Baca(File.ReadAllText(Unduhan), bawaan.Length); }
+        catch (Exception e)
+        {
+            Trace.WriteLine(e);
+            return bawaan;
+        }
+    }
+
+    void AmbilFakta()
+    {
+        if (File.GetLastWriteTime(Unduhan).Date == DateTime.Today) return;
+        ThreadPool.QueueUserWorkItem(_ =>
+        {
+            try
+            {
+                string teks;
+                string[][] baru;
+                using (var w = new WebClient { Encoding = Encoding.UTF8 }) 
+                {
+                    teks = w.DownloadString(Situs + "fakta.json");
+                    baru = Daftar.Baca(teks, bawaan.Length);
+                    // Daftarnya baru dipakai setelah semua gambarnya ada. Yang sudah terunduh tidak diunduh lagi.
+                    foreach (string g in baru.Select(b => b[4]).Where(g => BerkasGambar(g) == null))
+                        File.WriteAllBytes(TempatGambar(g), w.DownloadData(Situs + "gambar/" + g + ".png"));
+                }
+                File.WriteAllText(Unduhan, teks);
+                Dispatcher.BeginInvoke(new Action(() => Pakai(baru, DateTime.Now)));
+            }
+            catch (Exception e) { Trace.WriteLine(e); } // galat di utas ini akan menutup aplikasi
+        });
+    }
+
+    protected void Pakai(string[][] baru, DateTime kini)
+    {
+        string[] lama = Untuk(kini);
+        fakta = baru;
+        if (!Untuk(kini).SequenceEqual(lama)) tampil = hariKunci = -1;
+        Segarkan(kini);
+    }
+
+    static string TempatGambar(string nama)
+    {
+        return Path.Combine(Directory.CreateDirectory(Path.Combine(Map, "gambar")).FullName, nama + ".png");
+    }
+
+    /// <summary>Gambar yang sudah diunduh, atau yang ada di dalam .exe. Null kalau belum ada.</summary>
+    static string BerkasGambar(string nama)
+    {
+        string berkas = TempatGambar(nama);
+        if (File.Exists(berkas)) return berkas;
+        using (Stream dari = Berkas(nama + ".png"))
+        {
+            if (dari == null) return null;
+            using (Stream ke = File.Create(berkas)) dari.CopyTo(ke);
+        }
+        return berkas;
+    }
+
+    static ImageSource Gambar(string nama)
+    {
+        try
+        {
+            using (Stream s = File.OpenRead(BerkasGambar(nama)))
+                return BitmapFrame.Create(s, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+        }
+        catch (Exception e) // berkasnya rusak: lembarnya tetap tampil tanpa gambar
+        {
+            Trace.WriteLine(e);
+            return null;
+        }
     }
 
     // ---- Widget ----
@@ -171,6 +278,7 @@ class Aplikasi : Application
         angka.Text = hari.Day.ToString();
         ((TextBlock)w.FindName("Tanggal")).Text = hari.ToString("dddd\nMMMM yyyy", Indonesia);
         ((TextBlock)w.FindName("Isi")).Text = f[2];
+        ((Image)w.FindName("Gambar")).Source = Gambar(f[4]);
         ((Run)w.FindName("NamaSumber")).Text = "Sumber: " + new Uri(f[3]).Host;
         ((Hyperlink)w.FindName("Sumber")).NavigateUri = new Uri(f[3]);
 
@@ -241,6 +349,9 @@ class Aplikasi : Application
         mulai.Unchecked += (s, e) => BukaOtomatis = false;
         kunci.Checked += (s, e) => { if (!LayarKunci) NyalakanLayarKunci(); };
         kunci.Unchecked += (s, e) => { if (LayarKunci) KembalikanLayarKunci(); };
+        ((Button)w.FindName("TombolMundur")).Click += (s, e) => Geser(1, DateTime.Now);
+        ((Button)w.FindName("TombolMaju")).Click += (s, e) => Geser(-1, DateTime.Now);
+        ((MenuItem)w.FindName("MenuHariIni")).Click += (s, e) => Geser(-mundur, DateTime.Now);
         ((MenuItem)w.FindName("MenuSembunyi")).Click += (s, e) => { Simpan("Widget", 0); w.Hide(); };
         ((MenuItem)w.FindName("MenuTutup")).Click += (s, e) => Shutdown();
 

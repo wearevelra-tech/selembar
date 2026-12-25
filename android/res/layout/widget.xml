@@ -50,6 +50,20 @@
             android:text="@string/contoh_hari"
             android:textColor="@color/tinta"
             android:textSize="13sp" />
+
+        <ImageView
+            android:id="@+id/gambar_kecil"
+            android:layout_width="52dp"
+            android:layout_height="48dp"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/gambar_sedang"
+            android:layout_width="104dp"
+            android:layout_height="96dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/contoh_gambar" />
     </LinearLayout>
 
     <!-- Diisi salah satu judul_*.xml, lihat ukuranJudul() di Selembar.java. -->
@@ -70,8 +84,17 @@
         android:maxLines="5"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="16dp"
+        android:paddingBottom="10dp"
         android:textColor="@color/tinta"
         android:textSize="14sp"
+        android:visibility="gone" />
+
+    <!-- Berdiri di tepi bawah lembar. -->
+    <ImageView
+        android:id="@+id/gambar"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.4"
+        android:importantForAccessibility="no"
         android:visibility="gone" />
 </LinearLayout>

@@ -1,11 +1,33 @@
 <!-- Lembar kalender di desktop. Dimuat oleh Aplikasi.cs; warna dan teksnya diisi di sana. -->
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Selembar" Width="320" Height="340" WindowStyle="None" ResizeMode="NoResize"
+        Title="Selembar" Width="320" Height="500" WindowStyle="None" ResizeMode="NoResize"
         AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" ShowActivated="False"
         FontFamily="Segoe UI" FontSize="14" Foreground="#14181F" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style x:Key="Tombol" TargetType="Button">
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Alas" CornerRadius="6" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Alas" Property="Background" Value="#1A14181F"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
   <Window.ContextMenu>
     <ContextMenu x:Name="Menu">
+      <MenuItem x:Name="MenuHariIni" Header="Kembali ke hari ini"/>
       <MenuItem x:Name="MenuNotifikasi" Header="Notifikasi setiap hari" IsCheckable="True"/>
       <MenuItem x:Name="MenuJam" Header="Jam notifikasi"/>
       <MenuItem x:Name="MenuKunci" Header="Fakta di layar kunci" IsCheckable="True"/>
@@ -25,6 +47,7 @@
         <RowDefinition x:Name="BarisJudul" Height="*"/>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
+        <RowDefinition Height="176"/>
       </Grid.RowDefinitions>
       <Border x:Name="Kepala" CornerRadius="15,15,0,0"/>
       <Canvas Grid.Row="1" Margin="0,-1,0,0" ClipToBounds="True">
@@ -33,31 +56,31 @@
         </Path>
       </Canvas>
       <DockPanel Grid.Row="2" Margin="15,0,9,0">
-        <Button x:Name="TombolMenu" DockPanel.Dock="Right" Width="32" Height="28" VerticalAlignment="Top" Cursor="Hand"
-                ToolTip="Menu" AutomationProperties.Name="Menu">
-          <Button.Template>
-            <ControlTemplate TargetType="Button">
-              <Border x:Name="Alas" CornerRadius="6" Background="Transparent">
-                <Path Fill="#14181F" HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Data="M0,2A2,2 0 1 1 4,2A2,2 0 1 1 0,2 M7,2A2,2 0 1 1 11,2A2,2 0 1 1 7,2 M14,2A2,2 0 1 1 18,2A2,2 0 1 1 14,2"/>
-              </Border>
-              <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="Alas" Property="Background" Value="#1A14181F"/>
-                </Trigger>
-              </ControlTemplate.Triggers>
-            </ControlTemplate>
-          </Button.Template>
-        </Button>
+        <Grid DockPanel.Dock="Right" Width="64">
+          <Button x:Name="TombolMenu" Style="{StaticResource Tombol}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                  ToolTip="Menu" AutomationProperties.Name="Menu">
+            <Path Fill="#14181F" Data="M0,2A2,2 0 1 1 4,2A2,2 0 1 1 0,2 M7,2A2,2 0 1 1 11,2A2,2 0 1 1 7,2 M14,2A2,2 0 1 1 18,2A2,2 0 1 1 14,2"/>
+          </Button>
+          <Button x:Name="TombolMundur" Style="{StaticResource Tombol}" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                  ToolTip="Hari sebelumnya" AutomationProperties.Name="Hari sebelumnya">
+            <Path Stroke="#14181F" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M7,0L0,7 7,14"/>
+          </Button>
+          <Button x:Name="TombolMaju" Style="{StaticResource Tombol}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                  ToolTip="Hari berikutnya" AutomationProperties.Name="Hari berikutnya">
+            <Path Stroke="#14181F" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M0,0L7,7 0,14"/>
+          </Button>
+        </Grid>
         <TextBlock x:Name="Angka" FontSize="66" LineHeight="60" LineStackingStrategy="BlockLineHeight" FontWeight="Black"/>
         <TextBlock x:Name="Tanggal" Margin="10,4,0,0" FontWeight="SemiBold" LineHeight="18" VerticalAlignment="Center"/>
       </DockPanel>
       <TextBlock x:Name="Judul" Grid.Row="3" Margin="15,0" VerticalAlignment="Center" FontWeight="Black"
                  TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
       <TextBlock x:Name="Isi" Grid.Row="4" Margin="15,6,15,0" TextWrapping="Wrap" LineHeight="19"/>
-      <TextBlock Grid.Row="5" Margin="15,6,15,14" FontSize="13" TextTrimming="CharacterEllipsis">
+      <TextBlock Grid.Row="5" Margin="15,6,15,10" FontSize="13" TextTrimming="CharacterEllipsis">
         <Hyperlink x:Name="Sumber" Foreground="#14181F"><Run x:Name="NamaSumber"/></Hyperlink>
       </TextBlock>
+      <!-- Berdiri di tepi bawah lembar. -->
+      <Image x:Name="Gambar" Grid.Row="6" VerticalAlignment="Bottom" RenderOptions.BitmapScalingMode="HighQuality"/>
     </Grid>
   </Border>
 </Window>

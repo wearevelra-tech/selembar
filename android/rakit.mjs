@@ -1,11 +1,11 @@
 // Merakit Selembar.apk tanpa Gradle: node android/rakit.mjs
 // shortcut: hanya APK dan tanpa pustaka luar; pindah ke Gradle bila perlu AAB untuk Google Play.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { fakta, faktaUntuk } from '../facts.js';
+import { fakta, indeks } from '../facts.js';
 
 process.chdir(import.meta.dirname);
 const alat = process.env.SELEMBAR_TOOLS ?? join(homedir(), 'selembar-tools');
@@ -19,13 +19,17 @@ for (const d of ['assets', 'gen', 'uji', 'classes', 'dex']) mkdirSync(`build/${d
 
 // Uji dulu: aturan jam, dan fakta di aplikasi harus sama dengan di situs.
 jalan(join(jdk, 'javac'), '-d', 'build/uji', 'src/Jadwal.java', 'UjiJadwal.java');
-const indeks = java('-ea', '-cp', 'build/uji', 'io.github.wearevelra_tech.selembar.UjiJadwal', String(fakta.length)).trim().split(/\s+/);
-indeks.forEach((n, i) => {
-  if (fakta[n] !== faktaUntuk(new Date(2026, 11, 25 + i))) throw new Error(`Hari ke-${i}: aplikasi dan situs berbeda`);
-});
-console.log(`Uji lulus: ${indeks.length} hari sama dengan situs`);
+for (const jumlah of [fakta.length, fakta.length + 15]) {
+  const hasil = java('-ea', '-cp', 'build/uji', 'io.github.wearevelra_tech.selembar.UjiJadwal', String(jumlah)).trim().split(/\s+/);
+  hasil.forEach((n, i) => {
+    if (+n !== indeks(new Date(2026, 11, 25 + i), jumlah)) throw new Error(`${jumlah} fakta, hari ke-${i}: aplikasi dan situs berbeda`);
+  });
+  console.log(`Uji lulus: ${hasil.length} hari sama dengan situs untuk ${jumlah} fakta`);
+}
 
 writeFileSync('build/assets/fakta.json', JSON.stringify(fakta));
+// Tanpa folder: aapt2 di Windows menulis assets/gambar\\x.png, yang tidak ditemukan Android.
+for (const f of fakta) copyFileSync(`../gambar/${f.gambar}.png`, `build/assets/${f.gambar}.png`);
 jalan(join(bt, 'aapt2'), 'compile', '--dir', 'res', '-o', 'build/res.zip');
 jalan(join(bt, 'aapt2'), 'link', '-I', androidJar, '--manifest', 'AndroidManifest.xml', '-A', 'build/assets',
   '--java', 'build/gen', '-o', 'build/mentah.apk', 'build/res.zip');

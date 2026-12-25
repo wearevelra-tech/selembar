@@ -3,7 +3,7 @@
 // Tiruan ini melempar galat kalau skrip memakai nama yang tidak ada di https://scriptable.app/docs/reference/
 import assert from 'node:assert';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fakta, faktaUntuk } from '../facts.js';
+import { fakta, faktaUntuk, indeks } from '../facts.js';
 
 const kode = readFileSync(new URL('Selembar.js', import.meta.url), 'utf8').replace('__FAKTA__', () => JSON.stringify(fakta));
 const AsyncFunction = (async () => {}).constructor;
@@ -23,16 +23,18 @@ const wadah = (jenis, properti, metode = {}) => {
   const tambah = x => (isi.push(x), x);
   return tiruan(jenis, properti, {
     addText: s => (assert.equal(typeof s, 'string'), tambah(tiruan('WidgetText', ['text', 'textColor', 'font', 'textOpacity', 'lineLimit', 'minimumScaleFactor', 'shadowColor', 'shadowRadius', 'shadowOffset', 'url'], { centerAlignText() { this.tengah = true; }, leftAlignText() {}, rightAlignText() {} }, { text: s, tengah: false }))),
+    addImage: g => (assert(g?.png, 'bukan gambar'), tambah(tiruan('WidgetImage', ['image', 'imageSize', 'resizable', 'imageOpacity', 'cornerRadius', 'borderWidth', 'borderColor', 'tintColor', 'url', 'containerRelativeShape'], { applyFillingContentMode() {}, applyFittingContentMode() {}, centerAlignImage() {}, leftAlignImage() {}, rightAlignImage() {} }, { image: g }))),
     addSpacer: p => tambah({ jenis: 'Spacer', panjang: p ?? null }),
     addStack: () => tambah(wadah('WidgetStack', ['backgroundColor', 'backgroundImage', 'backgroundGradient', 'spacing', 'size', 'cornerRadius', 'borderWidth', 'borderColor', 'url'],
-      { layoutVertically() { this.arah = 'tegak'; }, layoutHorizontally() {}, centerAlignContent() { this.rata = 'tengah'; }, topAlignContent() {}, bottomAlignContent() {} })),
+      { layoutVertically() { this.arah = 'tegak'; }, layoutHorizontally() {}, centerAlignContent() { this.rata = 'tengah'; }, topAlignContent() {}, bottomAlignContent() { this.rata = 'bawah'; } })),
     setPadding(...p) { assert.equal(p.length, 4); this.jarak = p; },
     ...metode,
   }, { isi, arah: null, rata: null, jarak: null });
 };
 
-export async function jalankan(kini, ukuran, { tertunda = [], ubah = s => s, gagal = false } = {}) {
-  const hasil = { widget: null, pratinjau: null, tertunda: new Map(tertunda.map(n => [n.identifier, n])), galat: [], selesai: false };
+/** `situs` adalah isi fakta.json di situs, atau null kalau sedang tanpa internet. `berkas` adalah penyimpanan HP. */
+export async function jalankan(kini, ukuran, { tertunda = [], ubah = s => s, gagal = false, situs = null, berkas = new Map(), gambar = situs !== null } = {}) {
+  const hasil = { widget: null, pratinjau: null, tertunda: new Map(tertunda.map(n => [n.identifier, n])), galat: [], selesai: false, diunduh: [] };
   class Tanggal extends Date { constructor(...a) { super(...(a.length ? a : [kini])); } }
   class Notification {
     constructor() {
@@ -48,7 +50,19 @@ export async function jalankan(kini, ukuran, { tertunda = [], ubah = s => s, gag
     Date: Tanggal, Notification,
     config: { runsInApp: !ukuran, runsInWidget: !!ukuran, widgetFamily: ukuran ?? null },
     Script: { setWidget: w => { hasil.widget = w; }, complete: () => { hasil.selesai = true; } },
-    console: { error: e => hasil.galat.push(e) },
+    console: { error: e => hasil.galat.push(e), log() {} },
+    FileManager: { local: () => tiruan('FileManager', [], {
+      libraryDirectory: () => '/library', joinPath: (a, b) => `${a}/${b}`,
+      readString(b) { if (!berkas.has(b)) throw new Error('berkas tidak ada'); return berkas.get(b); }, writeString(b, isi) { berkas.set(b, isi); },
+      fileExists: b => berkas.has(b), readImage: b => berkas.get(b), writeImage(b, g) { assert(g.png); berkas.set(b, g); },
+    }) },
+    Request: function (url) {
+      const jalur = url.replace('https://wearevelra-tech.github.io/selembar/', '');
+      return tiruan('Request', ['url', 'method', 'headers', 'body', 'timeoutInterval', 'response'], {
+        async loadString() { assert.equal(jalur, 'fakta.json'); if (situs === null) throw new Error('tanpa internet'); return situs; },
+        async loadImage() { assert.match(jalur, /^gambar\/[a-z0-9-]+\.png$/); hasil.diunduh.push(jalur); if (!gambar) throw new Error('tanpa internet'); return { png: jalur }; },
+      });
+    },
     Color: Object.assign(class { constructor(hex) { assert.match(hex, /^#[0-9a-f]{6}$/); this.hex = hex; } }, { white: () => ({ hex: '#ffffff' }) }),
     Font: Object.fromEntries(['black', 'semibold', 'medium', 'regular'].map(b => [`${b}SystemFont`, u => (assert(u >= 10 && u < 60), { tebal: b, ukuran: u })])),
     Size: class { constructor(w, h) { this.w = w; this.h = h; } }, Point: class { constructor(x, y) { assert(Number.isFinite(x + y)); this.x = x; this.y = y; } },
@@ -70,7 +84,8 @@ export async function jalankan(kini, ukuran, { tertunda = [], ubah = s => s, gag
   return hasil;
 }
 
-const semuaTeks = o => o.jenis === 'WidgetText' ? [o.text] : (o.isi ?? []).flatMap(semuaTeks);
+const semuaGambar = o => o.jenis === 'WidgetImage' ? [o.image.png] : o.jenis === 'WidgetText' ? [] : (o.isi ?? []).flatMap(semuaGambar);
+const semuaTeks = o => o.jenis === 'WidgetText' ? [o.text] : o.jenis === 'WidgetImage' ? [] : (o.isi ?? []).flatMap(semuaTeks);
 
 if (process.argv[1]?.endsWith('rakit.mjs')) {
   const UKURAN = ['small', 'medium', 'large', 'extraLarge', 'extraLargePortrait', 'accessoryRectangular', 'accessoryInline', 'accessoryCircular'];
@@ -84,6 +99,39 @@ if (process.argv[1]?.endsWith('rakit.mjs')) {
     for (const n of tertunda.values()) assert.equal(n.title, faktaUntuk(n.pada).judul);
   }
 
+  // Fakta baru dari situs dipakai saat itu juga, lalu tetap dipakai saat tanpa internet.
+  const panjang = [...fakta, ...Array.from({ length: 15 }, (_, i) => ({ ...fakta[i], judul: `Tambahan ${i}`, gambar: `tambahan-${i}` }))], baru = JSON.stringify(panjang);
+  const berkas = new Map();
+  for (let i = 0; i < 400; i++) {
+    const kini = new Date(2026, 11, 25 + i, 23, 59);
+    const u = ['small', 'medium', 'large', 'extraLarge'][i % 4], { widget, galat, diunduh } = await jalankan(kini, u, { berkas, situs: i % 2 ? null : baru });
+    assert.deepEqual(galat, []);
+    // Hari ganjil tanpa internet: gambarnya sudah diunduh sehari sebelumnya.
+    assert.deepEqual(semuaGambar(widget), [`gambar/${panjang[indeks(kini, panjang.length)].gambar}.png`], `gambar hari ke-${i}`);
+    if (i >= 8 + panjang.length) assert.deepEqual(diunduh, [], 'gambar tidak diunduh dua kali'); // 8 hari sebelum 2 Januari, lalu satu putaran penuh
+    assert(semuaTeks(widget).includes(panjang[indeks(kini, panjang.length)].judul), `${panjang.length} fakta, hari ke-${i}`);
+  }
+
+  // Data rusak ditolak: yang tampil tetap daftar tersimpan atau bawaan, dan simpanannya tidak tertimpa.
+  const maret = new Date(2027, 2, 3, 12), pertama = JSON.stringify(fakta[0]);
+  for (const rusak of ['', 'null', '"teks"', '<!DOCTYPE html>', '[]', baru.slice(0, -1), JSON.stringify(fakta.slice(1)), baru.replace(pertama, 'null'), baru.replace(pertama, '{}'),
+    baru.replace('https:', 'file:'), baru.replace('"Indonesia"', '"Mars"'), baru.replace('"borobudur"', '"../borobudur"'), baru.replace(JSON.stringify(fakta[0].judul), '""')]) {
+    for (const [awal, judul] of [[[], fakta[0].judul], [[['/library/selembar.json', baru]], 'Tambahan 0'], [[['/library/selembar.json', rusak]], fakta[0].judul]]) {
+      const simpanan = new Map(awal), { widget, galat } = await jalankan(maret, 'small', { berkas: simpanan, situs: rusak, gambar: false });
+      assert.deepEqual(galat, []);
+      assert(semuaTeks(widget).includes(judul), `data rusak: ${rusak.slice(0, 40)}`);
+      assert.deepEqual([...simpanan], awal);
+    }
+  }
+
+  // Notifikasi yang sudah terjadwal ikut diganti saat daftarnya bertambah.
+  const februari = new Date(2027, 1, 20, 12), sebelum = await jalankan(februari);
+  const judulMaret = h => h.tertunda.get('selembar-2027-3-3').title;
+  assert.equal(judulMaret(sebelum), fakta[0].judul);
+  const sesudah = await jalankan(februari, 'small', { situs: baru, tertunda: [...sebelum.tertunda.values(), { identifier: 'skrip-lain' }] });
+  assert.equal(judulMaret(sesudah), 'Tambahan 0');
+  assert.equal(sesudah.tertunda.size, sebelum.tertunda.size + 1);
+
   const pagi = new Date(2026, 11, 26, 6, 0), app = await jalankan(pagi);
   assert.equal(app.tertunda.size, 30, '30 hari, mulai hari ini karena belum pukul 7');
   assert(app.pratinjau && [...app.tertunda.values()].every(n => n.pada > pagi && n.pada.getHours() === 7));
@@ -96,9 +144,9 @@ if (process.argv[1]?.endsWith('rakit.mjs')) {
   assert.deepEqual([...mati.tertunda.keys()], ['skrip-lain'], 'jadwal skrip lain tidak disentuh');
   const ditolak = await jalankan(pagi, 'medium', { gagal: true });
   assert(ditolak.widget && ditolak.galat.length === 1, 'notifikasi ditolak: widget tetap tampil');
-  console.log(`Uji lulus: 400 hari sama dengan situs, ${UKURAN.length} ukuran widget, dan jadwal notifikasi`);
+  console.log(`Uji lulus: 400 hari sama dengan situs, ${UKURAN.length} ukuran widget, jadwal notifikasi, dan fakta baru dari situs`);
 
-  const berkas = new URL('../Selembar.scriptable', import.meta.url);
-  writeFileSync(berkas, JSON.stringify({ always_run_in_app: false, icon: { color: 'red', glyph: 'calendar-alt' }, name: 'Selembar', script: kode, share_sheet_inputs: [] }));
-  console.log(`Jadi: Selembar.scriptable (${Math.round(readFileSync(berkas).length / 1024)} KB)`);
+  const pemasang = new URL('../Selembar.scriptable', import.meta.url);
+  writeFileSync(pemasang, JSON.stringify({ always_run_in_app: false, icon: { color: 'red', glyph: 'calendar-alt' }, name: 'Selembar', script: kode, share_sheet_inputs: [] }));
+  console.log(`Jadi: Selembar.scriptable (${Math.round(readFileSync(pemasang).length / 1024)} KB)`);
 }

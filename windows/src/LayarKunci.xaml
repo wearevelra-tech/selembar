@@ -6,23 +6,26 @@
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="Auto"/>
       <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="560"/>
     </Grid.ColumnDefinitions>
-    <Path x:Name="Kertas" Grid.ColumnSpan="2" Height="46" Margin="-1,-1,-1,0" Stretch="Fill" VerticalAlignment="Top"/>
-    <StackPanel Margin="70,46,70,0" VerticalAlignment="Center">
-      <TextBlock x:Name="Angka" FontSize="330" LineHeight="300" LineStackingStrategy="BlockLineHeight" FontWeight="Black"/>
+    <Path x:Name="Kertas" Grid.ColumnSpan="3" Height="46" Margin="-1,-1,-1,0" Stretch="Fill" VerticalAlignment="Top"/>
+    <StackPanel Margin="64,46,50,0" VerticalAlignment="Center">
+      <TextBlock x:Name="Angka" FontSize="230" LineHeight="210" LineStackingStrategy="BlockLineHeight" FontWeight="Black"/>
       <TextBlock x:Name="Tanggal" Margin="12,20,0,0" FontSize="34" LineHeight="44" FontWeight="SemiBold"/>
     </StackPanel>
-    <Grid Grid.Column="1" Margin="0,80,70,50">
+    <Grid Grid.Column="1" Margin="0,80,0,50">
       <Grid.RowDefinitions>
         <RowDefinition x:Name="BarisJudul" Height="*"/>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
       <TextBlock x:Name="Judul" VerticalAlignment="Center" FontWeight="Black" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-      <TextBlock x:Name="Isi" Grid.Row="1" Margin="0,20,0,0" FontSize="32" LineHeight="44" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Isi" Grid.Row="1" Margin="0,20,0,0" FontSize="30" LineHeight="42" TextWrapping="Wrap"/>
       <TextBlock Grid.Row="2" Margin="0,16,0,0" FontSize="24">
         <Hyperlink x:Name="Sumber" Foreground="#14181F" TextDecorations="{x:Null}"><Run x:Name="NamaSumber"/></Hyperlink>
       </TextBlock>
     </Grid>
+    <!-- Berdiri di tepi bawah lembar. -->
+    <Image x:Name="Gambar" Grid.Column="2" Width="520" VerticalAlignment="Bottom" RenderOptions.BitmapScalingMode="HighQuality"/>
   </Grid>
 </Border>

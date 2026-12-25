@@ -13,6 +13,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -24,6 +26,10 @@ import java.time.LocalTime;
 import java.util.Locale;
 
 public class LayarUtama extends Activity {
+    private LocalDate hariIni;
+    private int mundur; // hari yang lalu, 0 = hari ini
+    private GestureDetector usapan;
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -40,6 +46,21 @@ public class LayarUtama extends Activity {
             return i;
         });
 
+        findViewById(R.id.mundur).setOnClickListener(v -> geser(1));
+        findViewById(R.id.maju).setOnClickListener(v -> geser(-1));
+        findViewById(R.id.kini).setOnClickListener(v -> geser(-mundur));
+        float jarak = 60 * getResources().getDisplayMetrics().density;
+        // Geser ke kanan untuk hari sebelumnya, ke kiri untuk kembali.
+        usapan = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onFling(MotionEvent dari, MotionEvent ke, float vx, float vy) {
+                if (dari == null) return false;
+                float x = ke.getX() - dari.getX(), y = ke.getY() - dari.getY();
+                if (Math.abs(x) > jarak && Math.abs(x) > 2 * Math.abs(y)) geser(x > 0 ? 1 : -1);
+                return false;
+            }
+        });
+
         findViewById(R.id.pasang).setOnClickListener(v -> pasangWidget());
         findViewById(R.id.jam).setOnClickListener(v -> pilihJam());
         findViewById(R.id.notifikasi).setOnClickListener(v -> ubahNotifikasi(((Switch) v).isChecked()));
@@ -50,14 +71,41 @@ public class LayarUtama extends Activity {
     }
 
     @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        usapan.onTouchEvent(e);
+        return super.dispatchTouchEvent(e);
+    }
+
+    /** Widget atau notifikasi diketuk: yang dicari lembar hari ini. */
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        mundur = 0;
+    }
+
+    private void geser(int n) {
+        LocalDate tujuan = hariIni.minusDays(mundur + n);
+        if (tujuan.isBefore(Jadwal.TERBIT) || tujuan.isAfter(hariIni)) return;
+        mundur += n;
+        tampilkan();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
+        if (!LocalDate.now().equals(hariIni)) mundur = 0;
+        hariIni = LocalDate.now();
         tampilkan();
         Selembar.segarkan(this);
     }
 
     private void tampilkan() {
-        Fakta f = Fakta.untuk(this, LocalDate.now());
+        LocalDate lembar = hariIni.minusDays(mundur);
+        Fakta f = Fakta.untuk(this, lembar);
+        int kembali = mundur > 0 ? View.VISIBLE : View.INVISIBLE;
+        findViewById(R.id.kini).setVisibility(kembali);
+        findViewById(R.id.maju).setVisibility(kembali);
+        findViewById(R.id.mundur).setVisibility(lembar.isAfter(Jadwal.TERBIT) ? View.VISIBLE : View.INVISIBLE);
         int aksen = getColor(f.aksen());
         findViewById(R.id.kepala).setBackgroundColor(aksen);
         getWindow().setStatusBarColor(aksen);
@@ -71,6 +119,7 @@ public class LayarUtama extends Activity {
         hari.setContentDescription(f.tanggal("EEEE, d MMMM yyyy") + ". " + f.wilayah());
         this.<TextView>findViewById(R.id.judul).setText(f.judul);
         this.<TextView>findViewById(R.id.isi).setText(f.isi);
+        this.<ImageView>findViewById(R.id.gambar).setImageBitmap(f.gambar(this, 1));
         findViewById(R.id.sumber).setOnClickListener(v -> buka(new Intent(Intent.ACTION_VIEW, Uri.parse(f.sumber))));
 
         boolean aktif = Selembar.nyala(this) && diizinkan();

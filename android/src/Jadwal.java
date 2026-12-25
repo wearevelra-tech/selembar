@@ -7,9 +7,14 @@ import java.time.ZonedDateTime;
 
 /** Aturan waktu, tanpa Android, supaya bisa diuji di komputer. */
 final class Jadwal {
-    /** Sama dengan faktaUntuk() di facts.js, jadi aplikasi dan situs menampilkan fakta yang sama. */
+    private static final LocalDate MULAI = LocalDate.of(2027, 1, 2);
+    /** Lembar pertama Selembar. Hari sebelumnya bisa dibuka sampai sini. */
+    static final LocalDate TERBIT = LocalDate.of(2026, 12, 25);
+
+    /** Sama dengan indeks() di facts.js, jadi aplikasi dan situs menampilkan fakta yang sama. */
     static int indeks(LocalDate hari, int jumlah) {
-        return (int) Math.floorMod(hari.toEpochDay(), (long) jumlah);
+        long selisih = hari.toEpochDay() - MULAI.toEpochDay();
+        return (int) Math.floorMod(selisih, selisih < 0 ? 60L : jumlah);
     }
 
     static boolean perluKirim(LocalDateTime kini, LocalTime jam, long hariTerkirim) {

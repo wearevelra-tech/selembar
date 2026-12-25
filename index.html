@@ -22,10 +22,6 @@
 * { box-sizing: border-box; margin: 0; }
 html { background: #fff; }
 body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
   overflow-x: hidden;
   color: var(--tinta);
   font: 500 1.125rem/1.5 "Inter Tight", system-ui, sans-serif;
@@ -34,47 +30,60 @@ body {
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
 
+/* Lembarnya setinggi layar; petunjuk pasang mengintip di bawahnya. */
+.lembar { display: flex; flex-direction: column; min-height: calc(100vh - 4.25rem); min-height: calc(100dvh - 4.25rem); }
 header {
   background: var(--aksen);
   color: #fff;
-  padding: calc(.9rem + env(safe-area-inset-top)) var(--tepi) .35rem;
+  padding: calc(.35rem + env(safe-area-inset-top)) var(--tepi) 0;
   font-weight: 800;
+  display: flex;
+  align-items: center;
 }
+nav { display: flex; margin-left: auto; margin-right: -.75rem; }
+nav button { min-width: 2.75rem; height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+nav button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+nav svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+nav [hidden] { display: block; visibility: hidden; } /* tombol di sebelahnya tidak bergeser */
 .sobekan { display: block; width: 100%; height: 34px; margin-top: -1px; fill: var(--aksen); }
 
 main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: clamp(.25rem, 1.5vh, 1.5rem) var(--tepi) calc(1.5rem + env(safe-area-inset-bottom));
+  padding: clamp(.25rem, 1.5vh, 1.5rem) var(--tepi) 0;
 }
 .tanggal { display: flex; align-items: center; gap: 1.1rem; line-height: 1.35; }
-.tanggal b { color: var(--aksen); font-size: clamp(5rem, min(38vw, 20vh), 11rem); font-weight: 900; line-height: .85; letter-spacing: -.05em; }
+.tanggal b { color: var(--aksen); font-size: clamp(4rem, min(25vw, 13vh), 9rem); font-weight: 900; line-height: .85; letter-spacing: -.05em; }
 #hari { display: block; font-weight: 800; white-space: pre-line; }
 .tersembunyi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 h1 {
-  margin: clamp(1.1rem, 3.5vh, 2.5rem) 0;
-  max-width: 20ch;
-  font-size: clamp(2rem, min(10.2vw, 9.5vh), 5.5rem);
+  margin: clamp(.8rem, 2.2vh, 2.5rem) 0;
+  max-width: 21ch;
+  font-size: clamp(1.7rem, min(8.4vw, 5vh), 4.5rem);
   font-weight: 850;
   line-height: 1.1;
   letter-spacing: -.02em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
-.isi { margin-top: auto; max-width: 62ch; }
-.isi p + p { margin-top: .75rem; }
-details { margin-top: 1.5rem; max-width: 62ch; }
+.isi { max-width: 62ch; line-height: 1.42; }
+.isi p + p { margin-top: .4rem; }
+/* Berdiri di tepi bawah lembar, sebesar sisa ruangnya. */
+#gambar { display: block; flex: 1 1 0; width: 100%; min-height: 12rem; max-height: 30rem; margin: auto 0 0; padding-top: 1rem; object-fit: contain; object-position: 50% 100%; }
+#gambar[hidden] { display: none; }
+footer { background: #e9ecf1; padding: .7rem var(--tepi) calc(1rem + env(safe-area-inset-bottom)); }
+details { max-width: 62ch; }
 summary { cursor: pointer; font-weight: 800; padding: .6rem 0; }
 dt { font-weight: 800; margin-top: .6rem; }
 dd { margin: 0; }
-/* Layar lebar: angka tanggal mengisi sisi kanan. */
+/* Layar lebar: gambarnya mengisi sisi kanan. */
 @media (min-width: 900px) and (min-height: 560px) {
-  main { display: grid; grid-template: auto 1fr auto auto / minmax(0, 1fr) auto; column-gap: 4vw; }
-  .tanggal { grid-area: 1 / 2 / -1; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 1.5rem; text-align: right; }
-  .tanggal b { font-size: min(34vw, 60vh); }
-  h1 { font-size: min(5.2vw, 9.5vh, 5.5rem); }
-  .isi { align-self: end; }
+  main { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) auto; column-gap: 4vw; }
+  .tanggal b { font-size: min(13vw, 24vh); }
+  h1 { grid-column: 1; font-size: min(4.6vw, 8.5vh, 5rem); }
+  .isi { grid-column: 1; padding-bottom: 2rem; }
+  #gambar { grid-area: 1 / 2 / -1; align-self: end; width: min(40vw, 72vh); height: auto; max-height: none; }
 }
 .aturan { margin-top: .6rem; }
 /* Sudah terpasang: petunjuk pasang tidak diperlukan lagi. */
@@ -108,7 +117,14 @@ dd { margin: 0; }
 </style>
 </head>
 <body>
-<header>Selembar</header>
+<div class="lembar">
+<header>Selembar
+  <nav aria-label="Pilih hari">
+    <button id="kini" hidden>Hari ini</button>
+    <button id="mundur" aria-label="Hari sebelumnya" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20"/></svg></button>
+    <button id="maju" aria-label="Hari berikutnya" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L17 12L9 20"/></svg></button>
+  </nav>
+</header>
 <svg class="sobekan" viewBox="0 0 3200 34" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0V13.5L9.3 12L16.1 9.9L20.3 9.3L24.8 10.5L29.7 9.1L41.4 9.6L53.4 8.4L59.7 6L66.1 8.4L74.7 9.9L83.1 7.5L88.7 9.6L95.1 10.5L101.4 12.8L107.3 13.1L118.4 14.1L130.5 12.3L140.6 10.8L144.8 12.5L153.4 14L163 14.9L170.6 17.3L178.4 16.6L188.1 18.7L198.8 16.4L208.2 13.9L213.4 11.3L223.7 9.9L230.8 12L238.3 13.7L249 14.8L256.3 15L268.1 12.1L273.9 11.4L282.6 9.7L290 10.3L301.8 11.6L310.8 12L322.1 15L332.6 13.7L337.3 13.9L341.6 12.6L348.3 10.2L353.4 9L357.4 11.8L362.5 10.4L369.3 9.6L381.5 9.3L386 7.4L392 9.5L396 12.8L401.1 12.4L409.3 16.4L418.9 14.3L424.1 16L434.5 14.5L445.1 18.1L455.7 19.3L461.4 18.5L465.4 15.6L471.4 17.6L479 19.8L490.8 17.5L496.5 15.7L505.5 18.7L513.4 19.2L517.9 19.9L528.2 20.2L533.5 21L544.1 23.1L551.2 24.4L556.5 21.6L567.9 22.6L578.6 24.3L585.4 23.4L589.3 24.2L597.5 23.9L608.6 23.5L614.5 23.6L623.3 23.8L628.2 23.8L635.8 24.6L643.2 24L651.4 23.2L658.9 22.3L669.4 20.7L679.3 20.3L687.5 20.9L692.2 19.9L698.3 21.3L706.8 22.8L714.3 22.1L722.4 22.5L730.7 22.6L740.4 24L746.4 23.6L757.2 19.8L764.7 17.3L769.2 18.9L780.5 16.7L789.8 15L801.8 13.7L808.9 13.8L819.7 11.3L827.8 10.4L834.3 11.6L842.7 11.5L849.3 13.2L853.7 16.3L865.6 13.3L869.8 14.9L874.7 15.5L885.3 13L896.9 14.4L901.4 12.1L908.8 10.6L917.9 11.2L928.9 10.4L936.5 9.5L948.1 8.1L956.3 7.2L961.5 5.6L967.9 6.4L974.1 6L980.9 5.6L984.8 6.8L990.2 7.9L994.9 9.4L1002.9 11.5L1010.9 13.7L1017.6 15.2L1026.7 14.1L1031 11.8L1041 10.9L1045.5 14.1L1055 12L1061.2 11.9L1068.8 12.2L1080.7 11.5L1092.6 11L1096.5 10.9L1104.5 9.7L1108.3 8.2L1115.5 6.2L1121.9 6.4L1130.1 8.5L1139.9 10.6L1146.4 13L1156.3 13.7L1167.1 16.7L1177.1 17.5L1185.3 18.4L1195.9 19.4L1207.1 20.2L1212.9 16.5L1219.7 15.4L1228.2 15.7L1237.7 14.6L1248.2 16.7L1256.5 16.7L1266.5 15.2L1272.5 16.5L1282.5 19.3L1289.6 19.2L1299.8 19.4L1304.2 16.6L1314.3 15.9L1318.2 13.1L1327.6 14.9L1333.9 14.7L1341.6 13.4L1347.1 16.1L1351 15.7L1363 14.5L1368.5 16.8L1377.2 15.2L1389 13.8L1397.1 15.7L1402.8 17.4L1406.9 14.7L1414.4 13.1L1421.1 13.4L1425 14.8L1429.8 16.9L1441.1 15.1L1448.2 18.1L1455.1 16.9L1459.3 15.6L1465.5 16.9L1471.5 16.7L1478.5 20L1489.1 20.4L1500.8 19.9L1505 20.4L1515.1 20.4L1519.3 21.9L1527.1 20.8L1537.1 22.7L1546.4 21.5L1553.5 18.6L1559.1 20.9L1564.7 23.4L1572.3 19.6L1576.9 18.2L1582.7 17.4L1593.9 18.3L1601.2 18.1L1607.9 15.4L1619.8 13.7L1628.9 15.3L1634.9 14.2L1642.5 17.3L1653.6 13.4L1663.4 16.2L1672.1 13.4L1683.7 15.9L1695.6 13.4L1700.7 14.5L1712.4 15.7L1722.7 15.3L1726.8 16.2L1738.3 16.9L1743.2 16L1752.9 13L1761.1 14.1L1766.8 14L1773.1 15.4L1782.3 16.6L1788.1 16L1797.8 13.4L1805.8 15L1811.8 16.7L1817.5 13.3L1824.8 14.1L1835.3 15.9L1840.8 17.9L1851.5 16.1L1861.7 16.1L1869.6 13.3L1876.9 15.4L1882 13.7L1894 11.6L1898.3 12.7L1909.5 14.3L1921.1 12.2L1932.8 13.4L1942.1 13.4L1948.7 11.2L1954.9 12.2L1959.7 13.7L1966.5 16.4L1974 13.4L1980.9 15.3L1987.8 17L1995 19.6L1999.2 15.7L2010.7 15.5L2022 13.8L2033.9 14.5L2043.7 13.6L2047.5 16L2056.6 16.9L2062.4 18L2074.2 16.1L2081.6 17L2087 18.2L2097.7 19.2L2104.2 17.5L2114.6 14.9L2124.7 13.3L2128.8 14.1L2140.8 17.2L2146.9 13.5L2154.8 15.2L2160.6 15L2170.1 16.7L2179.5 14.6L2185.7 14.3L2195.7 12.6L2201.6 11.9L2210.2 10.6L2222.4 10.7L2233 13L2237.6 12.8L2248.5 13.9L2254.7 12.2L2266.7 14L2273.6 15.3L2279.6 17.5L2284.3 17.3L2290 15.7L2295.5 15.1L2304.7 12.6L2311.3 13.9L2317.7 13.4L2326.1 10.2L2333.3 11.6L2337.8 10.3L2345.1 8.9L2356.9 8.8L2363.7 9.4L2375.8 8.1L2385.7 6.8L2397.1 8.3L2404.3 10.3L2409.5 8.3L2418.7 10.2L2427.7 10.5L2432.7 9.8L2444.3 8.1L2454.9 10.6L2459.7 14.5L2467.6 12.2L2474.6 14.1L2485.4 12.7L2491 12.5L2501.8 10.1L2508.9 10.8L2513.8 10.3L2525.1 8.1L2535.3 6.7L2540.1 7.5L2549.1 6.9L2557.8 7.5L2565.4 6.8L2574.4 7.7L2584.6 10L2589.9 9.7L2594.8 9.7L2602.3 10L2611.4 9.3L2621.8 8.8L2629.8 10L2634.8 12.4L2644.7 13L2656.7 14.3L2668.2 12.4L2679.8 9.7L2690 9.2L2696.1 10.2L2704.1 12.8L2710.1 13.1L2714.2 11.4L2725.9 13.7L2731.1 14.1L2739.4 15.2L2750.5 15.8L2761.7 14.4L2770.8 13.6L2776.8 16L2783.7 17.1L2789 17.5L2799.6 16.9L2811.7 17.3L2818.1 13.5L2823.2 14.8L2831.3 16.4L2837 16.9L2840.8 16L2847.6 15.2L2856.4 13.8L2864.2 12.5L2870 9.6L2879.2 13L2886.4 10.7L2895.6 11.9L2904.8 12.7L2914.8 11.6L2918.9 11.3L2924.7 9.9L2928.6 10.9L2933.6 9.1L2941.7 10.7L2947 9.3L2951.2 12.5L2961 10.3L2971.1 10.3L2978.7 8.3L2984.4 6.8L2994.5 9.2L3004.3 8L3011.7 10.1L3017.8 11.9L3023.4 12.7L3029.4 12.6L3041.1 13.4L3052.3 12.5L3063.7 14.1L3073.1 16.3L3084 17.8L3091.4 18.4L3097.8 16.7L3102.3 17.9L3106.3 16.9L3113 13.5L3117.2 15.5L3126.8 15.8L3135.6 16.2L3146.3 17L3157.3 20.3L3162.1 17.1L3166.1 19.8L3175.3 20.8L3181.5 17.5L3191.6 16L3199 13.3L3200 13.3V0Z"/></svg>
 <main>
   <p class="tanggal">
@@ -116,22 +132,26 @@ dd { margin: 0; }
     <b id="angka" aria-hidden="true"></b>
     <span><span id="hari" aria-hidden="true"></span><span id="wilayah"></span></span>
   </p>
-  <h1 id="judul"><noscript>Aktifkan JavaScript untuk melihat pengetahuan hari ini.</noscript></h1>
+  <h1 id="judul" aria-live="polite"><noscript>Aktifkan JavaScript untuk melihat pengetahuan hari ini.</noscript></h1>
   <div class="isi">
     <p id="isi"></p>
     <p><a id="sumber" target="_blank" rel="noopener"></a></p>
   </div>
+  <img id="gambar" alt="" width="720" height="660" hidden>
+</main>
+</div>
+<footer>
   <details>
     <summary>Pasang di perangkat ini</summary>
     <dl>
       <dt>Android</dt>
-      <dd><a href="Selembar.apk" download>Unduh aplikasi Selembar</a> (42 KB) untuk widget dan notifikasi harian. Buka filenya, lalu izinkan pemasangan dari browser saat diminta. Perlu Android 8 atau lebih baru.</dd>
+      <dd><a href="Selembar.apk" download>Unduh aplikasi Selembar</a> (1 MB) untuk widget dan notifikasi harian. Buka filenya, lalu izinkan pemasangan dari browser saat diminta. Perlu Android 8 atau lebih baru.</dd>
       <dd>Tanpa mengunduh: buka menu browser, lalu pilih Tambahkan ke layar utama atau Instal.</dd>
       <dt>iPhone dan iPad</dt>
       <dd><a href="iphone.html">Pasang widget dan notifikasi harian</a> lewat aplikasi gratis Scriptable. Perlu iOS 17 atau lebih baru.</dd>
       <dd>Tanpa widget: buka menu Bagikan, lalu pilih Tambah ke Layar Utama.</dd>
       <dt>Windows 11</dt>
-      <dd><a href="Selembar.exe" download>Unduh aplikasi Selembar</a> (50 KB) untuk widget desktop, notifikasi harian, dan fakta di layar kunci. Simpan di folder tetap, lalu buka. Karena belum bertanda tangan, Windows bisa memperingatkan: pilih More info, lalu Run anyway.</dd>
+      <dd><a href="Selembar.exe" download>Unduh aplikasi Selembar</a> (1 MB) untuk widget desktop, notifikasi harian, dan fakta di layar kunci. Simpan di folder tetap, lalu buka. Karena belum bertanda tangan, Windows bisa memperingatkan: pilih More info, lalu Run anyway.</dd>
       <dd>Selembar terbuka otomatis saat Windows menyala. Anda bisa mematikannya di menu widget. Di menu yang sama, Anda bisa memasang fakta di layar kunci, yang mengganti gambar layar kunci setiap hari, dan menyembunyikan widget.</dd>
       <dt>Windows dan Mac, di Chrome</dt>
       <dd>Buka menu Lainnya, pilih Transmisikan, simpan, dan bagikan, lalu Instal halaman sebagai aplikasi.</dd>
@@ -140,19 +160,22 @@ dd { margin: 0; }
     </dl>
   </details>
   <p class="aturan"><a href="aturan.html">Aturan dan privasi</a></p>
-</main>
+</footer>
 <script type="module">
 import { faktaUntuk } from './facts.js';
 
 const el = id => document.getElementById(id);
-let tampil;
+const alamatGambar = f => `gambar/${f.gambar}.png`;
+el('gambar').onload = () => { el('gambar').hidden = false; };
+el('gambar').onerror = () => { el('gambar').hidden = true; }; // tanpa internet
+const TERBIT = new Date(2026, 11, 25); // lembar pertama Selembar
+let hariIni, mundur = 0;
 
 function tampilkan() {
-  const kini = new Date();
-  if (tampil === kini.toDateString()) return;
-  tampil = kini.toDateString();
-
-  const f = faktaUntuk(kini);
+  const hariLalu = n => new Date(hariIni.getFullYear(), hariIni.getMonth(), hariIni.getDate() - n);
+  const kini = hariLalu(mundur), f = faktaUntuk(kini);
+  el('kini').hidden = el('maju').hidden = mundur === 0;
+  el('mundur').hidden = kini <= TERBIT;
   document.documentElement.dataset.wilayah = f.wilayah;
   document.querySelector('meta[name=theme-color]').content =
     getComputedStyle(document.documentElement).getPropertyValue('--aksen').trim();
@@ -164,14 +187,42 @@ function tampilkan() {
   el('wilayah').textContent = f.wilayah === 'Dunia' ? 'Pengetahuan dunia' : 'Pengetahuan Indonesia';
   el('judul').textContent = f.judul;
   el('isi').textContent = f.isi;
+  el('gambar').src = alamatGambar(f);
+  // Gambar besok disimpan dari sekarang, supaya tetap ada kalau besok tanpa internet.
+  new Image().src = alamatGambar(faktaUntuk(hariLalu(-1)));
   el('sumber').href = f.sumber;
   el('sumber').textContent = `Sumber: ${new URL(f.sumber).hostname}`;
 }
 
-tampilkan();
+function keHariIni() {
+  const kini = new Date();
+  if (hariIni?.toDateString() === kini.toDateString()) return;
+  hariIni = kini;
+  mundur = 0;
+  tampilkan();
+}
+
+function geser(n) {
+  if (el(n > 0 ? 'mundur' : 'maju').hidden) return;
+  mundur += n;
+  tampilkan();
+}
+el('mundur').onclick = () => geser(1);
+el('maju').onclick = () => geser(-1);
+el('kini').onclick = () => { mundur = 0; tampilkan(); };
+// Di HP: geser ke kanan untuk hari sebelumnya, ke kiri untuk kembali.
+let awal;
+addEventListener('touchstart', e => { awal = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+addEventListener('touchend', e => {
+  if (!awal) return;
+  const x = e.changedTouches[0].clientX - awal.clientX, y = e.changedTouches[0].clientY - awal.clientY;
+  if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) geser(x > 0 ? 1 : -1);
+});
+
+keHariIni();
 // Aplikasi yang dibiarkan terbuka tetap berganti lembar setelah tengah malam.
-setInterval(tampilkan, 60_000);
-document.addEventListener('visibilitychange', tampilkan);
+setInterval(keHariIni, 60_000);
+document.addEventListener('visibilitychange', keHariIni);
 navigator.serviceWorker?.register('sw.js');
 </script>
 </body>
