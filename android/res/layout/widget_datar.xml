@@ -1,0 +1,67 @@
+<!-- Widget lebar tetapi pendek: tanggal di samping judul. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/kertas"
+    android:clipToOutline="true"
+    android:orientation="vertical">
+
+    <!-- Sisa lembar kemarin. TextView, karena widget tidak boleh memuat View biasa. -->
+    <TextView
+        android:id="@+id/kepala"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:background="@drawable/kepala_merah"
+        android:importantForAccessibility="no" />
+
+    <ImageView
+        android:id="@+id/sobek"
+        android:layout_width="match_parent"
+        android:layout_height="23dp"
+        android:importantForAccessibility="no"
+        android:scaleType="matrix"
+        android:src="@drawable/sobek_merah" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="84dp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/angka"
+                style="@style/Angka"
+                android:text="@string/contoh_angka"
+                android:textSize="52dp" />
+
+            <TextView
+                android:id="@+id/hari"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:textColor="@color/tinta"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/tempat_judul"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <include layout="@layout/judul_30" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

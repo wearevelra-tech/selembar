@@ -40,8 +40,7 @@ final class Fakta {
         return dunia ? "Pengetahuan dunia" : "Pengetahuan Indonesia";
     }
 
-    /** Warna lembar hari ini, dan warna sisa lembar kemarin di atasnya. */
-    int badan() { return dunia ? R.color.biru : R.color.merah; }
-    int kepala() { return dunia ? R.color.merah : R.color.biru; }
-    int sobek() { return dunia ? R.drawable.sobek_merah : R.drawable.sobek_biru; }
+    /** Satu warna per lembar: merah dan biru yang berdampingan melelahkan mata. */
+    int aksen() { return dunia ? R.color.biru : R.color.merah; }
+    int sobek() { return dunia ? R.drawable.sobek_biru : R.drawable.sobek_merah; }
 }

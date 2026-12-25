@@ -59,19 +59,23 @@ public class Selembar extends AppWidgetProvider {
             int lebar = ukuran.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
             int tinggi = ukuran.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
 
-            RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
-            v.setInt(android.R.id.background, "setBackgroundResource",
-                    f.dunia ? R.drawable.badan_biru : R.drawable.badan_merah);
-            v.setInt(R.id.tanggal, "setBackgroundResource",
-                    f.dunia ? R.drawable.kepala_merah : R.drawable.kepala_biru);
+            boolean datar = lebar >= 230 && tinggi < 250;
+            RemoteViews v = new RemoteViews(c.getPackageName(), datar ? R.layout.widget_datar : R.layout.widget);
+            v.setInt(R.id.kepala, "setBackgroundResource",
+                    f.dunia ? R.drawable.kepala_biru : R.drawable.kepala_merah);
             v.setImageViewResource(R.id.sobek, f.sobek());
-            v.setTextViewText(R.id.tanggal, f.tanggal(lebar >= 230 ? "EEEE, d MMMM yyyy" : "EEE, d MMM"));
-            RemoteViews judul = new RemoteViews(c.getPackageName(), ukuranJudul(f.judul, lebar));
+            v.setTextViewText(R.id.angka, f.tanggal("d"));
+            v.setTextColor(R.id.angka, c.getColor(f.aksen()));
+            v.setTextViewText(R.id.hari, f.tanggal(datar ? "EEEE" : lebar >= 230 ? "EEEE\nMMMM yyyy" : "EEEE\nMMM"));
+            RemoteViews judul = new RemoteViews(c.getPackageName(), ukuranJudul(f.judul, datar ? lebar - 84 : lebar));
             judul.setTextViewText(R.id.judul, f.judul);
             v.removeAllViews(R.id.tempat_judul);
             v.addView(R.id.tempat_judul, judul);
-            v.setTextViewText(R.id.isi, f.isi);
-            v.setViewVisibility(R.id.isi, lebar >= 250 && tinggi >= 200 ? View.VISIBLE : View.GONE);
+            if (!datar) {
+                v.setViewVisibility(R.id.baris_tanggal, tinggi >= 170 ? View.VISIBLE : View.GONE);
+                v.setTextViewText(R.id.isi, f.isi);
+                v.setViewVisibility(R.id.isi, lebar >= 230 ? View.VISIBLE : View.GONE);
+            }
             v.setOnClickPendingIntent(android.R.id.background, bukaAplikasi(c));
             m.updateAppWidget(id, v);
         }
@@ -101,7 +105,7 @@ public class Selembar extends AppWidgetProvider {
 
         n.notify(1, new Notification.Builder(c, SALURAN)
                 .setSmallIcon(R.drawable.ikon_notif)
-                .setColor(c.getColor(f.badan()))
+                .setColor(c.getColor(f.aksen()))
                 .setSubText(f.wilayah())
                 .setContentTitle(f.judul)
                 .setContentText(f.isi)

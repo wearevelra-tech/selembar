@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Selembar" Width="320" Height="340" WindowStyle="None" ResizeMode="NoResize"
         AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" ShowActivated="False"
-        FontFamily="Segoe UI" FontSize="14" Foreground="White" UseLayoutRounding="True">
+        FontFamily="Segoe UI" FontSize="14" Foreground="#14181F" UseLayoutRounding="True">
   <Window.ContextMenu>
     <ContextMenu x:Name="Menu">
       <MenuItem x:Name="MenuNotifikasi" Header="Notifikasi setiap hari" IsCheckable="True"/>
@@ -13,49 +13,48 @@
       <MenuItem x:Name="MenuTutup" Header="Tutup Selembar"/>
     </ContextMenu>
   </Window.ContextMenu>
-  <Border x:Name="Badan" CornerRadius="16">
+  <!-- Garis tepi tipis: kertas putih tetap terlihat di wallpaper putih. -->
+  <Border CornerRadius="16" Background="White" BorderBrush="#2614181F" BorderThickness="1">
     <Grid>
       <Grid.RowDefinitions>
-        <RowDefinition Height="38"/>
-        <RowDefinition Height="23"/>
+        <RowDefinition Height="16"/>
+        <RowDefinition Height="15"/>
+        <RowDefinition Height="Auto"/>
         <RowDefinition x:Name="BarisJudul" Height="*"/>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
-      <Border x:Name="Kepala" CornerRadius="16,16,0,0">
-        <DockPanel Margin="16,6,8,0">
-          <Button x:Name="TombolMenu" DockPanel.Dock="Right" Width="32" Height="28" Cursor="Hand"
-                  ToolTip="Menu" AutomationProperties.Name="Menu">
-            <Button.Template>
-              <ControlTemplate TargetType="Button">
-                <Border x:Name="Alas" CornerRadius="6" Background="Transparent">
-                  <Path Fill="White" HorizontalAlignment="Center" VerticalAlignment="Center"
-                        Data="M0,2A2,2 0 1 1 4,2A2,2 0 1 1 0,2 M7,2A2,2 0 1 1 11,2A2,2 0 1 1 7,2 M14,2A2,2 0 1 1 18,2A2,2 0 1 1 14,2"/>
-                </Border>
-                <ControlTemplate.Triggers>
-                  <Trigger Property="IsMouseOver" Value="True">
-                    <Setter TargetName="Alas" Property="Background" Value="#33FFFFFF"/>
-                  </Trigger>
-                </ControlTemplate.Triggers>
-              </ControlTemplate>
-            </Button.Template>
-          </Button>
-          <TextBlock x:Name="Tanggal" FontWeight="SemiBold" VerticalAlignment="Center"/>
-        </DockPanel>
-      </Border>
+      <Border x:Name="Kepala" CornerRadius="15,15,0,0"/>
       <Canvas Grid.Row="1" Margin="0,-1,0,0" ClipToBounds="True">
-        <Path Fill="White" Data="M0,4V18.1L9.3,18.8 16.1,17.2 20.3,20.3 24.8,20.4 29.7,13.2 41.4,14.2 53.4,12.9 59.7,12.7 66.1,14.1 74.7,14.3 83.1,14.2 88.7,14.6 95.1,18.1 101.4,18 107.3,22.9 118.4,22.8 130.5,19.3 140.6,14.9 144.8,16.6 153.4,19.5 163,23.8 170.6,21.6 178.4,20.6 188.1,26.2 198.8,20.6 208.2,18.5 213.4,17.1 223.7,16.7 230.8,16.1 238.3,18.8 249,20.8 256.3,21.3 268.1,16.9 273.9,16.4 282.6,18.2 290,15.7 301.8,15.6 310.8,16.8 322.1,19.9 332.6,18.8 337.3,22.4 341.6,17.6 348.3,18.3 353.4,14.9 357.4,18.2 362.5,19.4 369.3,17.5 381.5,18.7 386,14.6 392,15.5 396,17.1 401.1,16.9 409.3,26.8 418.9,21.2 424.1,20 434.5,20.1 445.1,23.6 455.7,26.9 461.4,23.4 465.4,19.7 471.4,26.6 479,25.5V4Z">
-          <Path.RenderTransform><ScaleTransform ScaleX=".68" ScaleY=".667"/></Path.RenderTransform>
-        </Path>
         <Path x:Name="Kertas" Data="M0,0V13.5L9.3,12 16.1,9.9 20.3,9.3 24.8,10.5 29.7,9.1 41.4,9.6 53.4,8.4 59.7,6 66.1,8.4 74.7,9.9 83.1,7.5 88.7,9.6 95.1,10.5 101.4,12.8 107.3,13.1 118.4,14.1 130.5,12.3 140.6,10.8 144.8,12.5 153.4,14 163,14.9 170.6,17.3 178.4,16.6 188.1,18.7 198.8,16.4 208.2,13.9 213.4,11.3 223.7,9.9 230.8,12 238.3,13.7 249,14.8 256.3,15 268.1,12.1 273.9,11.4 282.6,9.7 290,10.3 301.8,11.6 310.8,12 322.1,15 332.6,13.7 337.3,13.9 341.6,12.6 348.3,10.2 353.4,9 357.4,11.8 362.5,10.4 369.3,9.6 381.5,9.3 386,7.4 392,9.5 396,12.8 401.1,12.4 409.3,16.4 418.9,14.3 424.1,16 434.5,14.5 445.1,18.1 455.7,19.3 461.4,18.5 465.4,15.6 471.4,17.6 479,19.8V0Z">
           <Path.RenderTransform><ScaleTransform ScaleX=".68" ScaleY=".667"/></Path.RenderTransform>
         </Path>
       </Canvas>
-      <TextBlock x:Name="Judul" Grid.Row="2" Margin="16,0" VerticalAlignment="Center" FontWeight="Black"
+      <DockPanel Grid.Row="2" Margin="15,0,9,0">
+        <Button x:Name="TombolMenu" DockPanel.Dock="Right" Width="32" Height="28" VerticalAlignment="Top" Cursor="Hand"
+                ToolTip="Menu" AutomationProperties.Name="Menu">
+          <Button.Template>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="Alas" CornerRadius="6" Background="Transparent">
+                <Path Fill="#14181F" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Data="M0,2A2,2 0 1 1 4,2A2,2 0 1 1 0,2 M7,2A2,2 0 1 1 11,2A2,2 0 1 1 7,2 M14,2A2,2 0 1 1 18,2A2,2 0 1 1 14,2"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Alas" Property="Background" Value="#1A14181F"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Button.Template>
+        </Button>
+        <TextBlock x:Name="Angka" FontSize="66" LineHeight="60" LineStackingStrategy="BlockLineHeight" FontWeight="Black"/>
+        <TextBlock x:Name="Tanggal" Margin="10,4,0,0" FontWeight="SemiBold" LineHeight="18" VerticalAlignment="Center"/>
+      </DockPanel>
+      <TextBlock x:Name="Judul" Grid.Row="3" Margin="15,0" VerticalAlignment="Center" FontWeight="Black"
                  TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight"/>
-      <TextBlock x:Name="Isi" Grid.Row="3" Margin="16,8,16,0" TextWrapping="Wrap" LineHeight="19"/>
-      <TextBlock Grid.Row="4" Margin="16,8,16,16" TextTrimming="CharacterEllipsis">
-        <Hyperlink x:Name="Sumber" Foreground="White"><Run x:Name="NamaSumber"/></Hyperlink>
+      <TextBlock x:Name="Isi" Grid.Row="4" Margin="15,6,15,0" TextWrapping="Wrap" LineHeight="19"/>
+      <TextBlock Grid.Row="5" Margin="15,6,15,14" FontSize="13" TextTrimming="CharacterEllipsis">
+        <Hyperlink x:Name="Sumber" Foreground="#14181F"><Run x:Name="NamaSumber"/></Hyperlink>
       </TextBlock>
     </Grid>
   </Border>

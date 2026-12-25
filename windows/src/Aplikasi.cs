@@ -26,7 +26,7 @@ using XmlDocument = Windows.Data.Xml.Dom.XmlDocument;
 [assembly: AssemblyTitle("Selembar")]
 [assembly: AssemblyProduct("Selembar")]
 [assembly: AssemblyDescription("Satu pengetahuan umum setiap hari")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 // Tanpa ini WPF memakai aturan lama dan widget buram di monitor kedua.
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
@@ -157,30 +157,31 @@ class Aplikasi : Application
 
     protected static void Isi(Window w, string[] f, DateTime hari)
     {
-        var merah = new SolidColorBrush(Color.FromRgb(0xB5, 0x12, 0x1B));
-        var biru = new SolidColorBrush(Color.FromRgb(0x0B, 0x3B, 0x8F));
-        bool dunia = f[0] == "Dunia";
-        ((Border)w.FindName("Badan")).Background = dunia ? biru : merah;
-        ((Border)w.FindName("Kepala")).Background = ((Shape)w.FindName("Kertas")).Fill = dunia ? merah : biru;
+        // Satu warna per lembar: merah dan biru yang berdampingan melelahkan mata.
+        var aksen = new SolidColorBrush(f[0] == "Dunia" ? Color.FromRgb(0x17, 0x46, 0xA2) : Color.FromRgb(0xC4, 0x16, 0x1C));
+        var angka = (TextBlock)w.FindName("Angka");
+        ((Border)w.FindName("Kepala")).Background = ((Shape)w.FindName("Kertas")).Fill = angka.Foreground = aksen;
 
-        ((TextBlock)w.FindName("Tanggal")).Text = hari.ToString("dddd, d MMMM yyyy", Indonesia);
+        angka.Text = hari.Day.ToString();
+        ((TextBlock)w.FindName("Tanggal")).Text = hari.ToString("dddd\nMMMM yyyy", Indonesia);
         ((TextBlock)w.FindName("Isi")).Text = f[2];
         ((Run)w.FindName("NamaSumber")).Text = "Sumber: " + new Uri(f[3]).Host;
         ((Hyperlink)w.FindName("Sumber")).NavigateUri = new Uri(f[3]);
 
+        string teks = f[1].Replace(" \u00B0C", "\u00A0\u00B0\u2060C"); // WPF membelah baris di antara derajat dan C
         // Huruf terbesar yang muat, tanpa membelah kata terpanjang.
         var judul = (TextBlock)w.FindName("Judul");
         judul.Text = "";
         w.UpdateLayout();
-        double lebar = w.Width - judul.Margin.Left - judul.Margin.Right;
+        double lebar = w.Width - 2 - judul.Margin.Left - judul.Margin.Right; // 2 = garis tepi
         double tinggi = ((RowDefinition)w.FindName("BarisJudul")).ActualHeight;
         var huruf = new Typeface(w.FontFamily, FontStyles.Normal, judul.FontWeight, FontStretches.Normal);
-        double ukuran = 36, baris;
+        double ukuran = 28, baris;
         do
         {
             ukuran--;
             baris = ukuran * 1.15;
-            var t = new FormattedText(f[1], Indonesia, FlowDirection.LeftToRight, huruf, ukuran, Brushes.White,
+            var t = new FormattedText(teks, Indonesia, FlowDirection.LeftToRight, huruf, ukuran, Brushes.White,
                 VisualTreeHelper.GetDpi(w).PixelsPerDip) { LineHeight = baris };
             if (t.MinWidth > lebar) continue;
             t.MaxTextWidth = lebar;
@@ -188,7 +189,7 @@ class Aplikasi : Application
         } while (ukuran > 12);
         judul.FontSize = ukuran;
         judul.LineHeight = baris;
-        judul.Text = f[1];
+        judul.Text = teks;
     }
 
     void Letakkan()

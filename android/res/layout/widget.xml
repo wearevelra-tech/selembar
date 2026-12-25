@@ -2,24 +2,17 @@
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/badan_biru"
+    android:background="@drawable/kertas"
     android:clipToOutline="true"
     android:orientation="vertical">
 
+    <!-- Sisa lembar kemarin. TextView, karena widget tidak boleh memuat View biasa. -->
     <TextView
-        android:id="@+id/tanggal"
+        android:id="@+id/kepala"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="12dp"
         android:background="@drawable/kepala_merah"
-        android:ellipsize="end"
-        android:fontFamily="sans-serif-medium"
-        android:maxLines="1"
-        android:paddingStart="16dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
-        android:text="@string/contoh_tanggal"
-        android:textColor="#FFFFFF"
-        android:textSize="13sp" />
+        android:importantForAccessibility="no" />
 
     <ImageView
         android:id="@+id/sobek"
@@ -28,6 +21,36 @@
         android:importantForAccessibility="no"
         android:scaleType="matrix"
         android:src="@drawable/sobek_merah" />
+
+    <LinearLayout
+        android:id="@+id/baris_tanggal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/angka"
+            style="@style/Angka"
+            android:text="@string/contoh_angka"
+            android:textSize="52dp" />
+
+        <TextView
+            android:id="@+id/hari"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
+            android:text="@string/contoh_hari"
+            android:textColor="@color/tinta"
+            android:textSize="13sp" />
+    </LinearLayout>
 
     <!-- Diisi salah satu judul_*.xml, lihat ukuranJudul() di Selembar.java. -->
     <FrameLayout
@@ -48,7 +71,7 @@
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:paddingBottom="16dp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/tinta"
         android:textSize="14sp"
         android:visibility="gone" />
 </LinearLayout>

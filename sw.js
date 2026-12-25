@@ -1,4 +1,4 @@
-const CACHE = 'selembar-1';
+const CACHE = 'selembar-2';
 const FILES = ['./', 'facts.js', 'font.woff2', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png'];
 
 self.addEventListener('install', e => {
