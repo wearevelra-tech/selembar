@@ -117,5 +117,7 @@ final class Fakta {
 
     /** Satu warna per lembar: merah dan biru yang berdampingan melelahkan mata. */
     int aksen() { return dunia ? R.color.biru : R.color.merah; }
+    /** Warna angka di layar aplikasi, lebih terang saat tampilannya gelap. */
+    int angka() { return dunia ? R.color.layar_biru : R.color.layar_merah; }
     int sobek() { return dunia ? R.drawable.sobek_biru : R.drawable.sobek_merah; }
 }

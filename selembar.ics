@@ -1,0 +1,2221 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Selembar//Fakta harian//ID
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Selembar
+X-WR-CALDESC:Satu pengetahuan umum setiap hari
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:20261225@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20261225T070000
+DTEND:20261225T071500
+SUMMARY:Tiga perempat jenis karang dunia hidup di sekitar Indonesia.
+DESCRIPTION:Kawasannya disebut Segitiga Terumbu Karang\, dan juga mencakup
+  perairan Filipina\, Malaysia\, sampai Kepulauan Solomon.\n\nhttps://wear
+ evelra-tech.github.io/selembar/f/segitiga-karang.html
+URL:https://wearevelra-tech.github.io/selembar/f/segitiga-karang.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tiga perempat jenis karang dunia hidup di sekitar Indonesia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20261226T070000
+DTEND:20261226T071500
+SUMMARY:Enam warna bendera Olimpiade dipilih agar mewakili semua negara.
+DESCRIPTION:Saat dirancang pada 1913\, biru\, kuning\, hitam\, hijau\, mer
+ ah\, dan latar putihnya bisa menyusun warna bendera setiap negara.\n\nhtt
+ ps://wearevelra-tech.github.io/selembar/f/bendera-olimpiade.html
+URL:https://wearevelra-tech.github.io/selembar/f/bendera-olimpiade.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Enam warna bendera Olimpiade dipilih agar mewakili semua negar
+ a.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20261227T070000
+DTEND:20261227T071500
+SUMMARY:Pengakuan UNESCO untuk pinisi diberikan pada seni membuatnya.
+DESCRIPTION:Yang diakui pada 2017 adalah keahlian membangun kapal di Sulaw
+ esi Selatan. Pinisi sendiri adalah nama jenis layarnya.\n\nhttps://wearev
+ elra-tech.github.io/selembar/f/pinisi.html
+URL:https://wearevelra-tech.github.io/selembar/f/pinisi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pengakuan UNESCO untuk pinisi diberikan pada seni membuatnya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20261228T070000
+DTEND:20261228T071500
+SUMMARY:Stasiun Luar Angkasa Internasional mengelilingi Bumi setiap sekita
+ r 93 menit.
+DESCRIPTION:Dalam sehari\, stasiun ini menyelesaikan sekitar 15\,5 putaran
+ .\n\nhttps://wearevelra-tech.github.io/selembar/f/stasiun-luar-angkasa.ht
+ ml
+URL:https://wearevelra-tech.github.io/selembar/f/stasiun-luar-angkasa.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Stasiun Luar Angkasa Internasional mengelilingi Bumi setiap se
+ kitar 93 menit.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20261229T070000
+DTEND:20261229T071500
+SUMMARY:Jembatan terpanjang di Indonesia menghubungkan Surabaya dan Madura
+ .
+DESCRIPTION:Suramadu dibuka pada 10 Juni 2009 dengan panjang 5\,4 kilomete
+ r.\n\nhttps://wearevelra-tech.github.io/selembar/f/suramadu.html
+URL:https://wearevelra-tech.github.io/selembar/f/suramadu.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jembatan terpanjang di Indonesia menghubungkan Surabaya dan Ma
+ dura.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20261230T070000
+DTEND:20261230T071500
+SUMMARY:Udara di sekitar petir bisa sepanas 30.000 °C.
+DESCRIPTION:Udara memanas begitu cepat sampai memuai tiba-tiba. Itulah yan
+ g terdengar sebagai guntur.\n\nhttps://wearevelra-tech.github.io/selembar
+ /f/petir.html
+URL:https://wearevelra-tech.github.io/selembar/f/petir.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Udara di sekitar petir bisa sepanas 30.000 °C.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20261231T070000
+DTEND:20261231T071500
+SUMMARY:Angklung dimainkan dengan digoyang\, bukan dipukul.
+DESCRIPTION:Alat musik bambu dari tanah Sunda ini masuk daftar warisan bud
+ aya UNESCO pada 2010.\n\nhttps://wearevelra-tech.github.io/selembar/f/ang
+ klung.html
+URL:https://wearevelra-tech.github.io/selembar/f/angklung.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Angklung dimainkan dengan digoyang\, bukan dipukul.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270101T070000
+DTEND:20270101T071500
+SUMMARY:Penisilin ditemukan dari kapang.
+DESCRIPTION:Alexander Fleming menemukannya pada 1928\, dan obat ini termas
+ uk yang pertama ampuh melawan banyak infeksi bakteri.\n\nhttps://wearevel
+ ra-tech.github.io/selembar/f/penisilin.html
+URL:https://wearevelra-tech.github.io/selembar/f/penisilin.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Penisilin ditemukan dari kapang.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270102T070000
+DTEND:20270102T071500
+SUMMARY:Borobudur adalah candi Buddha terbesar di dunia.
+DESCRIPTION:Dindingnya memuat 2.672 panel relief\, dan aslinya terdapat 50
+ 4 arca Buddha.\n\nhttps://wearevelra-tech.github.io/selembar/f/borobudur.
+ html
+URL:https://wearevelra-tech.github.io/selembar/f/borobudur.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Borobudur adalah candi Buddha terbesar di dunia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270103T070000
+DTEND:20270103T071500
+SUMMARY:Gurita punya tiga jantung.
+DESCRIPTION:Satu jantung mengedarkan darah ke seluruh tubuh\, dua lainnya 
+ memompa darah ke insang.\n\nhttps://wearevelra-tech.github.io/selembar/f/
+ gurita.html
+URL:https://wearevelra-tech.github.io/selembar/f/gurita.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gurita punya tiga jantung.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270104T070000
+DTEND:20270104T071500
+SUMMARY:Bulu Garuda Pancasila menyimpan tanggal kemerdekaan.
+DESCRIPTION:Ada 17 helai bulu di masing-masing sayap\, 8 di ekor\, 19 di b
+ awah perisai\, dan 45 di leher: 17-8-1945.\n\nhttps://wearevelra-tech.git
+ hub.io/selembar/f/bulu-garuda.html
+URL:https://wearevelra-tech.github.io/selembar/f/bulu-garuda.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bulu Garuda Pancasila menyimpan tanggal kemerdekaan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270105T070000
+DTEND:20270105T071500
+SUMMARY:Bendera Nepal adalah satu-satunya bendera negara yang tidak berben
+ tuk segi empat.
+DESCRIPTION:Bendera ini juga satu-satunya yang tingginya melebihi lebarnya
+ .\n\nhttps://wearevelra-tech.github.io/selembar/f/bendera-nepal.html
+URL:https://wearevelra-tech.github.io/selembar/f/bendera-nepal.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bendera Nepal adalah satu-satunya bendera negara yang tidak be
+ rbentuk segi empat.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270106T070000
+DTEND:20270106T071500
+SUMMARY:Dentuman Krakatau terdengar sampai 4.800 kilometer.
+DESCRIPTION:Pada letusan 1883\, suaranya sampai ke Pulau Rodrigues di deka
+ t Mauritius. Gelombang tekanannya mengelilingi Bumi lebih dari tiga kali.
+ \n\nhttps://wearevelra-tech.github.io/selembar/f/krakatau.html
+URL:https://wearevelra-tech.github.io/selembar/f/krakatau.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dentuman Krakatau terdengar sampai 4.800 kilometer.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270107T070000
+DTEND:20270107T071500
+SUMMARY:Perang tersingkat dalam sejarah selesai dalam 38 menit.
+DESCRIPTION:Inggris dan Kesultanan Zanzibar bertempur pada 27 Agustus 1896
+ . Sebagian sumber mencatat 45 menit.\n\nhttps://wearevelra-tech.github.io
+ /selembar/f/perang-38-menit.html
+URL:https://wearevelra-tech.github.io/selembar/f/perang-38-menit.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Perang tersingkat dalam sejarah selesai dalam 38 menit.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270108T070000
+DTEND:20270108T071500
+SUMMARY:Indonesia Raya pertama kali diperdengarkan dengan biola.
+DESCRIPTION:W.R. Soepratman memainkannya di Kongres Pemuda Kedua\, 28 Okto
+ ber 1928.\n\nhttps://wearevelra-tech.github.io/selembar/f/biola.html
+URL:https://wearevelra-tech.github.io/selembar/f/biola.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indonesia Raya pertama kali diperdengarkan dengan biola.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270109@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270109T070000
+DTEND:20270109T071500
+SUMMARY:Pisang termasuk buah beri. Stroberi tidak.
+DESCRIPTION:Dalam ilmu botani\, beri adalah buah berdaging dari satu bunga
+  dengan satu bakal buah. Tomat\, anggur\, dan mentimun termasuk di dalamn
+ ya.\n\nhttps://wearevelra-tech.github.io/selembar/f/pisang-beri.html
+URL:https://wearevelra-tech.github.io/selembar/f/pisang-beri.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pisang termasuk buah beri. Stroberi tidak.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270110T070000
+DTEND:20270110T071500
+SUMMARY:Bunga terbesar di dunia tumbuh tanpa daun dan tanpa batang.
+DESCRIPTION:Rafflesia arnoldii hidup sebagai parasit di hutan Sumatera dan
+  Kalimantan.\n\nhttps://wearevelra-tech.github.io/selembar/f/rafflesia.ht
+ ml
+URL:https://wearevelra-tech.github.io/selembar/f/rafflesia.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bunga terbesar di dunia tumbuh tanpa daun dan tanpa batang.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270111T070000
+DTEND:20270111T071500
+SUMMARY:Cahaya Matahari butuh sekitar delapan menit untuk sampai ke Bumi.
+DESCRIPTION:Tepatnya sekitar 8\,3 menit. Matahari yang Anda lihat adalah M
+ atahari delapan menit lalu.\n\nhttps://wearevelra-tech.github.io/selembar
+ /f/cahaya-matahari.html
+URL:https://wearevelra-tech.github.io/selembar/f/cahaya-matahari.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cahaya Matahari butuh sekitar delapan menit untuk sampai ke Bu
+ mi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270112T070000
+DTEND:20270112T071500
+SUMMARY:Di Pontianak\, bayangan bisa menghilang.
+DESCRIPTION:Kota ini dilalui garis khatulistiwa. Saat kulminasi\, Matahari
+  tepat di atas kepala sehingga bayangan Tugu Khatulistiwa lenyap sesaat.\
+ n\nhttps://wearevelra-tech.github.io/selembar/f/bayangan-pontianak.html
+URL:https://wearevelra-tech.github.io/selembar/f/bayangan-pontianak.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Di Pontianak\, bayangan bisa menghilang.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270113T070000
+DTEND:20270113T071500
+SUMMARY:Danau terdalam di dunia menyimpan lebih dari seperlima air tawar p
+ ermukaan Bumi.
+DESCRIPTION:Danau Baikal di Siberia\, Rusia\, mencapai kedalaman 1.642 met
+ er.\n\nhttps://wearevelra-tech.github.io/selembar/f/danau-baikal.html
+URL:https://wearevelra-tech.github.io/selembar/f/danau-baikal.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Danau terdalam di dunia menyimpan lebih dari seperlima air taw
+ ar permukaan Bumi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270114T070000
+DTEND:20270114T071500
+SUMMARY:Lebih dari 700 bahasa hidup dituturkan di Indonesia.
+DESCRIPTION:Bahasa Indonesia menjadi bahasa pemersatu di antara ratusan ba
+ hasa daerah itu.\n\nhttps://wearevelra-tech.github.io/selembar/f/ratusan-
+ bahasa.html
+URL:https://wearevelra-tech.github.io/selembar/f/ratusan-bahasa.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lebih dari 700 bahasa hidup dituturkan di Indonesia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270115T070000
+DTEND:20270115T071500
+SUMMARY:Negara dengan bahasa terbanyak di dunia adalah Papua Nugini.
+DESCRIPTION:Sekitar 840 bahasa dituturkan di sana\, tepat di sebelah timur
+  Papua.\n\nhttps://wearevelra-tech.github.io/selembar/f/bahasa-papua-nugi
+ ni.html
+URL:https://wearevelra-tech.github.io/selembar/f/bahasa-papua-nugini.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Negara dengan bahasa terbanyak di dunia adalah Papua Nugini.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270116T070000
+DTEND:20270116T071500
+SUMMARY:Letusan Tambora membuat dunia kehilangan musim panas.
+DESCRIPTION:Gunung di Sumbawa itu meletus pada 1815. Setahun kemudian suhu
+  global turun dan panen gagal di banyak wilayah.\n\nhttps://wearevelra-te
+ ch.github.io/selembar/f/tambora.html
+URL:https://wearevelra-tech.github.io/selembar/f/tambora.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Letusan Tambora membuat dunia kehilangan musim panas.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270117T070000
+DTEND:20270117T071500
+SUMMARY:Saturnus lebih ringan daripada air bervolume sama.
+DESCRIPTION:Planet ini satu-satunya di Tata Surya yang massa jenisnya lebi
+ h rendah daripada air\, sekitar 30 persen lebih rendah.\n\nhttps://wearev
+ elra-tech.github.io/selembar/f/saturnus.html
+URL:https://wearevelra-tech.github.io/selembar/f/saturnus.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Saturnus lebih ringan daripada air bervolume sama.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270118T070000
+DTEND:20270118T071500
+SUMMARY:Bhinneka Tunggal Ika dikutip dari puisi abad ke-14.
+DESCRIPTION:Asalnya kakawin Sutasoma karya Mpu Tantular\, ditulis pada mas
+ a Majapahit.\n\nhttps://wearevelra-tech.github.io/selembar/f/bhinneka-tun
+ ggal-ika.html
+URL:https://wearevelra-tech.github.io/selembar/f/bhinneka-tunggal-ika.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bhinneka Tunggal Ika dikutip dari puisi abad ke-14.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270119T070000
+DTEND:20270119T071500
+SUMMARY:Pesan pertama di cikal bakal internet hanya dua huruf: “lo”.
+DESCRIPTION:Pada 29 Oktober 1969\, komputer penerima macet sebelum kata 
+ “login” selesai diketik di jaringan ARPANET.\n\nhttps://wearevelra-te
+ ch.github.io/selembar/f/pesan-lo.html
+URL:https://wearevelra-tech.github.io/selembar/f/pesan-lo.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pesan pertama di cikal bakal internet hanya dua huruf: “lo
+ ”.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270120T070000
+DTEND:20270120T071500
+SUMMARY:Kadal terbesar di dunia hidup di Nusa Tenggara Timur.
+DESCRIPTION:Komodo jantan bisa mencapai panjang 3 meter dan berat 150 kilo
+ gram.\n\nhttps://wearevelra-tech.github.io/selembar/f/komodo.html
+URL:https://wearevelra-tech.github.io/selembar/f/komodo.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kadal terbesar di dunia hidup di Nusa Tenggara Timur.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270121T070000
+DTEND:20270121T071500
+SUMMARY:Paus biru adalah hewan terbesar yang pernah diketahui.
+DESCRIPTION:Panjangnya bisa sekitar 30 meter dan beratnya sampai 200 ton. 
+ Beberapa dinosaurus mungkin mendekati berat itu.\n\nhttps://wearevelra-te
+ ch.github.io/selembar/f/paus-biru.html
+URL:https://wearevelra-tech.github.io/selembar/f/paus-biru.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Paus biru adalah hewan terbesar yang pernah diketahui.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270122T070000
+DTEND:20270122T071500
+SUMMARY:Angka empat di Jam Gadang ditulis IIII\, bukan IV.
+DESCRIPTION:Menara jam di Bukittinggi ini dibangun pada 1926 dan tingginya
+  26 meter.\n\nhttps://wearevelra-tech.github.io/selembar/f/jam-gadang.htm
+ l
+URL:https://wearevelra-tech.github.io/selembar/f/jam-gadang.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Angka empat di Jam Gadang ditulis IIII\, bukan IV.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270123@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270123T070000
+DTEND:20270123T071500
+SUMMARY:Puncak Menara Eiffel bisa bergeser karena panas Matahari.
+DESCRIPTION:Besi di sisi yang terkena sinar memuai\, sehingga puncaknya me
+ njauh dari Matahari sampai 18 sentimeter.\n\nhttps://wearevelra-tech.gith
+ ub.io/selembar/f/menara-eiffel.html
+URL:https://wearevelra-tech.github.io/selembar/f/menara-eiffel.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Puncak Menara Eiffel bisa bergeser karena panas Matahari.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270124T070000
+DTEND:20270124T071500
+SUMMARY:Indonesia adalah negara berkembang pertama yang mengoperasikan sat
+ elit domestik sendiri.
+DESCRIPTION:Satelit Palapa pertama diluncurkan pada Juli 1976\, setelah Am
+ erika Serikat dan Kanada punya sistem serupa.\n\nhttps://wearevelra-tech.
+ github.io/selembar/f/satelit-palapa.html
+URL:https://wearevelra-tech.github.io/selembar/f/satelit-palapa.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Indonesia adalah negara berkembang pertama yang mengoperasikan
+  satelit domestik sendiri.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270125T070000
+DTEND:20270125T071500
+SUMMARY:Gurun terbesar di dunia tertutup es.
+DESCRIPTION:Gurun Antarktika menempati urutan pertama dengan 14\,2 juta ki
+ lometer persegi\, disusul Gurun Arktik. Sahara baru di urutan ketiga.\n\n
+ https://wearevelra-tech.github.io/selembar/f/gurun-es.html
+URL:https://wearevelra-tech.github.io/selembar/f/gurun-es.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gurun terbesar di dunia tertutup es.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270126T070000
+DTEND:20270126T071500
+SUMMARY:Di Flores pernah hidup manusia setinggi sekitar satu meter.
+DESCRIPTION:Kerangka Homo floresiensis ditemukan di Liang Bua pada 2003. T
+ ingginya kira-kira 1\,1 meter.\n\nhttps://wearevelra-tech.github.io/selem
+ bar/f/manusia-flores.html
+URL:https://wearevelra-tech.github.io/selembar/f/manusia-flores.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Di Flores pernah hidup manusia setinggi sekitar satu meter.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270127@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270127T070000
+DTEND:20270127T071500
+SUMMARY:Wombat mengeluarkan kotoran berbentuk kubus.
+DESCRIPTION:Hewan berkantung asal Australia ini menata kotorannya untuk me
+ nandai wilayah.\n\nhttps://wearevelra-tech.github.io/selembar/f/wombat.ht
+ ml
+URL:https://wearevelra-tech.github.io/selembar/f/wombat.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Wombat mengeluarkan kotoran berbentuk kubus.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270128T070000
+DTEND:20270128T071500
+SUMMARY:Danau Toba adalah danau vulkanik terbesar di dunia.
+DESCRIPTION:Danau ini terbentuk dari letusan supervulkan sekitar 74.000 ta
+ hun lalu. Panjangnya sekitar 100 kilometer.\n\nhttps://wearevelra-tech.gi
+ thub.io/selembar/f/danau-toba.html
+URL:https://wearevelra-tech.github.io/selembar/f/danau-toba.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Danau Toba adalah danau vulkanik terbesar di dunia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270129T070000
+DTEND:20270129T071500
+SUMMARY:Diukur dari dasar laut\, gunung tertinggi di dunia bukan Everest.
+DESCRIPTION:Gelar itu milik Mauna Kea di Hawaii. Yang tampak di atas permu
+ kaan laut hanya sekitar 4.207 meter.\n\nhttps://wearevelra-tech.github.io
+ /selembar/f/mauna-kea.html
+URL:https://wearevelra-tech.github.io/selembar/f/mauna-kea.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Diukur dari dasar laut\, gunung tertinggi di dunia bukan Evere
+ st.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270130@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270130T070000
+DTEND:20270130T071500
+SUMMARY:Selat di antara Bali dan Lombok memisahkan dua dunia satwa.
+DESCRIPTION:Garis Wallace melintas di sana: di barat hidup satwa asal Asia
+ \, di timur bercampur dengan satwa asal Australia.\n\nhttps://wearevelra-
+ tech.github.io/selembar/f/garis-wallace.html
+URL:https://wearevelra-tech.github.io/selembar/f/garis-wallace.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Selat di antara Bali dan Lombok memisahkan dua dunia satwa.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270131T070000
+DTEND:20270131T071500
+SUMMARY:Venus berputar lebih lambat daripada mengelilingi Matahari.
+DESCRIPTION:Satu putaran penuh pada porosnya butuh 243 hari Bumi. Satu tah
+ unnya hanya sekitar 225 hari Bumi.\n\nhttps://wearevelra-tech.github.io/s
+ elembar/f/venus.html
+URL:https://wearevelra-tech.github.io/selembar/f/venus.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Venus berputar lebih lambat daripada mengelilingi Matahari.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270201T070000
+DTEND:20270201T071500
+SUMMARY:Hari Batik jatuh pada tanggal batik diakui UNESCO.
+DESCRIPTION:Pengakuan itu diberikan pada 2 Oktober 2009\, lalu tanggalnya 
+ ditetapkan sebagai Hari Batik Nasional.\n\nhttps://wearevelra-tech.github
+ .io/selembar/f/hari-batik.html
+URL:https://wearevelra-tech.github.io/selembar/f/hari-batik.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hari Batik jatuh pada tanggal batik diakui UNESCO.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270202T070000
+DTEND:20270202T071500
+SUMMARY:Prancis punya zona waktu terbanyak di dunia.
+DESCRIPTION:Jumlahnya 12\, karena wilayah seberang lautnya tersebar dari K
+ aribia sampai Pasifik.\n\nhttps://wearevelra-tech.github.io/selembar/f/zo
+ na-waktu-prancis.html
+URL:https://wearevelra-tech.github.io/selembar/f/zona-waktu-prancis.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Prancis punya zona waktu terbanyak di dunia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270203T070000
+DTEND:20270203T071500
+SUMMARY:Api di Kawah Ijen berwarna biru.
+DESCRIPTION:Cahaya biru itu berasal dari gas belerang yang terbakar\, dan 
+ terlihat pada malam hari.\n\nhttps://wearevelra-tech.github.io/selembar/f
+ /api-ijen.html
+URL:https://wearevelra-tech.github.io/selembar/f/api-ijen.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Api di Kawah Ijen berwarna biru.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270204T070000
+DTEND:20270204T071500
+SUMMARY:Bayi lahir dengan tulang lebih banyak daripada orang dewasa.
+DESCRIPTION:Bayi punya sekitar 270 tulang. Sebagian menyatu saat tumbuh\, 
+ hingga tersisa sekitar 206.\n\nhttps://wearevelra-tech.github.io/selembar
+ /f/tulang-bayi.html
+URL:https://wearevelra-tech.github.io/selembar/f/tulang-bayi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bayi lahir dengan tulang lebih banyak daripada orang dewasa.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270205T070000
+DTEND:20270205T071500
+SUMMARY:Lidah api Monas dilapisi emas.
+DESCRIPTION:Tugu setinggi 132 meter ini mulai dibangun pada 17 Agustus 196
+ 1 dan dibuka pada 12 Juli 1975.\n\nhttps://wearevelra-tech.github.io/sele
+ mbar/f/monas.html
+URL:https://wearevelra-tech.github.io/selembar/f/monas.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lidah api Monas dilapisi emas.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270206@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270206T070000
+DTEND:20270206T071500
+SUMMARY:Tardigrada\, hewan mikroskopis\, bisa bertahan hidup di luar angka
+ sa.
+DESCRIPTION:Hewan ini dibawa ke orbit pada September 2007 dan sebagian sel
+ amat dari ruang hampa.\n\nhttps://wearevelra-tech.github.io/selembar/f/ta
+ rdigrada.html
+URL:https://wearevelra-tech.github.io/selembar/f/tardigrada.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tardigrada\, hewan mikroskopis\, bisa bertahan hidup di luar a
+ ngkasa.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270207T070000
+DTEND:20270207T071500
+SUMMARY:Dua puluh sembilan negara berkumpul di Bandung pada 1955.
+DESCRIPTION:Peserta Konferensi Asia–Afrika mewakili 1\,5 miliar orang\, 
+ lebih dari separuh penduduk dunia saat itu.\n\nhttps://wearevelra-tech.gi
+ thub.io/selembar/f/konferensi-bandung.html
+URL:https://wearevelra-tech.github.io/selembar/f/konferensi-bandung.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dua puluh sembilan negara berkumpul di Bandung pada 1955.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270208T070000
+DTEND:20270208T071500
+SUMMARY:Cacar adalah satu-satunya penyakit manusia yang berhasil dimusnahk
+ an.
+DESCRIPTION:Kasus alami terakhir tercatat pada 1977. WHO menyatakannya mus
+ nah pada 1980.\n\nhttps://wearevelra-tech.github.io/selembar/f/cacar-musn
+ ah.html
+URL:https://wearevelra-tech.github.io/selembar/f/cacar-musnah.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cacar adalah satu-satunya penyakit manusia yang berhasil dimus
+ nahkan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270209T070000
+DTEND:20270209T071500
+SUMMARY:Kelimutu punya tiga danau kawah dengan warna berbeda.
+DESCRIPTION:Ketiganya berada di puncak gunung yang sama di Flores\, Nusa T
+ enggara Timur.\n\nhttps://wearevelra-tech.github.io/selembar/f/kelimutu.h
+ tml
+URL:https://wearevelra-tech.github.io/selembar/f/kelimutu.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kelimutu punya tiga danau kawah dengan warna berbeda.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270210T070000
+DTEND:20270210T071500
+SUMMARY:Marie Curie meraih Nobel di dua bidang sains yang berbeda.
+DESCRIPTION:Fisika pada 1903 dan kimia pada 1911. Belum ada orang lain yan
+ g menyamainya.\n\nhttps://wearevelra-tech.github.io/selembar/f/marie-curi
+ e.html
+URL:https://wearevelra-tech.github.io/selembar/f/marie-curie.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Marie Curie meraih Nobel di dua bidang sains yang berbeda.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270211T070000
+DTEND:20270211T071500
+SUMMARY:Petani Bali berbagi air dengan sistem dari abad ke-9.
+DESCRIPTION:Sistem irigasi bersama ini bernama subak\, dan diakui UNESCO s
+ ebagai warisan dunia pada 2012.\n\nhttps://wearevelra-tech.github.io/sele
+ mbar/f/subak.html
+URL:https://wearevelra-tech.github.io/selembar/f/subak.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Petani Bali berbagi air dengan sistem dari abad ke-9.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270212T070000
+DTEND:20270212T071500
+SUMMARY:Bintik Merah Raksasa di Jupiter lebih lebar daripada Bumi.
+DESCRIPTION:Badai ini berukuran 16.350 kilometer pada 2017\, sekitar 1\,3 
+ kali garis tengah Bumi\, dan terus menyusut.\n\nhttps://wearevelra-tech.g
+ ithub.io/selembar/f/bintik-jupiter.html
+URL:https://wearevelra-tech.github.io/selembar/f/bintik-jupiter.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bintik Merah Raksasa di Jupiter lebih lebar daripada Bumi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270213T070000
+DTEND:20270213T071500
+SUMMARY:Puncak tertinggi di dunia yang berada di pulau ada di Papua.
+DESCRIPTION:Puncak Jaya menjulang 4.884 meter di Pulau Papua.\n\nhttps://w
+ earevelra-tech.github.io/selembar/f/puncak-jaya.html
+URL:https://wearevelra-tech.github.io/selembar/f/puncak-jaya.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Puncak tertinggi di dunia yang berada di pulau ada di Papua.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270214T070000
+DTEND:20270214T071500
+SUMMARY:Titik terdalam di laut hampir 11 kilometer di bawah permukaan.
+DESCRIPTION:Namanya Challenger Deep\, di Palung Mariana\, Samudra Pasifik.
+  Gunung Everest akan tenggelam seluruhnya di sana.\n\nhttps://wearevelra-
+ tech.github.io/selembar/f/challenger-deep.html
+URL:https://wearevelra-tech.github.io/selembar/f/challenger-deep.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Titik terdalam di laut hampir 11 kilometer di bawah permukaan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270215T070000
+DTEND:20270215T071500
+SUMMARY:Taring atas babirusa tumbuh menembus moncongnya sendiri.
+DESCRIPTION:Hanya pejantan yang memilikinya. Satwa ini hidup di Sulawesi d
+ an pulau-pulau di sekitarnya.\n\nhttps://wearevelra-tech.github.io/selemb
+ ar/f/babirusa.html
+URL:https://wearevelra-tech.github.io/selembar/f/babirusa.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Taring atas babirusa tumbuh menembus moncongnya sendiri.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270216T070000
+DTEND:20270216T071500
+SUMMARY:Abjad Korea dirancang atas perintah seorang raja.
+DESCRIPTION:Raja Sejong menciptakan Hangeul sekitar 1443 karena aksara Tio
+ nghoa terlalu sulit bagi rakyatnya.\n\nhttps://wearevelra-tech.github.io/
+ selembar/f/abjad-korea.html
+URL:https://wearevelra-tech.github.io/selembar/f/abjad-korea.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abjad Korea dirancang atas perintah seorang raja.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270217T070000
+DTEND:20270217T071500
+SUMMARY:Sungai terpanjang di Indonesia adalah Kapuas.
+DESCRIPTION:Panjangnya 1.143 kilometer\, mengalir di Kalimantan Barat.\n\n
+ https://wearevelra-tech.github.io/selembar/f/kapuas.html
+URL:https://wearevelra-tech.github.io/selembar/f/kapuas.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sungai terpanjang di Indonesia adalah Kapuas.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270218T070000
+DTEND:20270218T071500
+SUMMARY:Piramida Agung Giza menjadi bangunan tertinggi di dunia selama leb
+ ih dari 3.700 tahun.
+DESCRIPTION:Tinggi aslinya 146\,6 meter.\n\nhttps://wearevelra-tech.github
+ .io/selembar/f/piramida-giza.html
+URL:https://wearevelra-tech.github.io/selembar/f/piramida-giza.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Piramida Agung Giza menjadi bangunan tertinggi di dunia selama
+  lebih dari 3.700 tahun.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270219T070000
+DTEND:20270219T071500
+SUMMARY:Tempe lahir di Jawa.
+DESCRIPTION:Kedelai difermentasi dengan kapang Rhizopus sampai menyatu men
+ jadi padat.\n\nhttps://wearevelra-tech.github.io/selembar/f/tempe.html
+URL:https://wearevelra-tech.github.io/selembar/f/tempe.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tempe lahir di Jawa.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270220T070000
+DTEND:20270220T071500
+SUMMARY:Platipus bertelur\, padahal ia mamalia.
+DESCRIPTION:Pejantannya juga berbisa: ada taji di kaki belakang yang bisa 
+ menyuntikkan bisa.\n\nhttps://wearevelra-tech.github.io/selembar/f/platip
+ us.html
+URL:https://wearevelra-tech.github.io/selembar/f/platipus.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Platipus bertelur\, padahal ia mamalia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270221T070000
+DTEND:20270221T071500
+SUMMARY:Surat-surat Kartini terbit tujuh tahun setelah ia wafat.
+DESCRIPTION:Kartini wafat pada 1904. Kumpulan suratnya\, Door Duisternis t
+ ot Licht\, terbit di Belanda pada 1911.\n\nhttps://wearevelra-tech.github
+ .io/selembar/f/surat-kartini.html
+URL:https://wearevelra-tech.github.io/selembar/f/surat-kartini.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Surat-surat Kartini terbit tujuh tahun setelah ia wafat.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270222T070000
+DTEND:20270222T071500
+SUMMARY:Negara terkecil di dunia luasnya tidak sampai setengah kilometer p
+ ersegi.
+DESCRIPTION:Vatikan hanya sekitar 0\,49 kilometer persegi dan seluruhnya b
+ erada di dalam Kota Roma.\n\nhttps://wearevelra-tech.github.io/selembar/f
+ /vatikan.html
+URL:https://wearevelra-tech.github.io/selembar/f/vatikan.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Negara terkecil di dunia luasnya tidak sampai setengah kilomet
+ er persegi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270223T070000
+DTEND:20270223T071500
+SUMMARY:Tiga perempat jenis karang dunia hidup di sekitar Indonesia.
+DESCRIPTION:Kawasannya disebut Segitiga Terumbu Karang\, dan juga mencakup
+  perairan Filipina\, Malaysia\, sampai Kepulauan Solomon.\n\nhttps://wear
+ evelra-tech.github.io/selembar/f/segitiga-karang.html
+URL:https://wearevelra-tech.github.io/selembar/f/segitiga-karang.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tiga perempat jenis karang dunia hidup di sekitar Indonesia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270224@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270224T070000
+DTEND:20270224T071500
+SUMMARY:Enam warna bendera Olimpiade dipilih agar mewakili semua negara.
+DESCRIPTION:Saat dirancang pada 1913\, biru\, kuning\, hitam\, hijau\, mer
+ ah\, dan latar putihnya bisa menyusun warna bendera setiap negara.\n\nhtt
+ ps://wearevelra-tech.github.io/selembar/f/bendera-olimpiade.html
+URL:https://wearevelra-tech.github.io/selembar/f/bendera-olimpiade.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Enam warna bendera Olimpiade dipilih agar mewakili semua negar
+ a.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270225@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270225T070000
+DTEND:20270225T071500
+SUMMARY:Pengakuan UNESCO untuk pinisi diberikan pada seni membuatnya.
+DESCRIPTION:Yang diakui pada 2017 adalah keahlian membangun kapal di Sulaw
+ esi Selatan. Pinisi sendiri adalah nama jenis layarnya.\n\nhttps://wearev
+ elra-tech.github.io/selembar/f/pinisi.html
+URL:https://wearevelra-tech.github.io/selembar/f/pinisi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pengakuan UNESCO untuk pinisi diberikan pada seni membuatnya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270226@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270226T070000
+DTEND:20270226T071500
+SUMMARY:Stasiun Luar Angkasa Internasional mengelilingi Bumi setiap sekita
+ r 93 menit.
+DESCRIPTION:Dalam sehari\, stasiun ini menyelesaikan sekitar 15\,5 putaran
+ .\n\nhttps://wearevelra-tech.github.io/selembar/f/stasiun-luar-angkasa.ht
+ ml
+URL:https://wearevelra-tech.github.io/selembar/f/stasiun-luar-angkasa.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Stasiun Luar Angkasa Internasional mengelilingi Bumi setiap se
+ kitar 93 menit.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270227@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270227T070000
+DTEND:20270227T071500
+SUMMARY:Jembatan terpanjang di Indonesia menghubungkan Surabaya dan Madura
+ .
+DESCRIPTION:Suramadu dibuka pada 10 Juni 2009 dengan panjang 5\,4 kilomete
+ r.\n\nhttps://wearevelra-tech.github.io/selembar/f/suramadu.html
+URL:https://wearevelra-tech.github.io/selembar/f/suramadu.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jembatan terpanjang di Indonesia menghubungkan Surabaya dan Ma
+ dura.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270228@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270228T070000
+DTEND:20270228T071500
+SUMMARY:Udara di sekitar petir bisa sepanas 30.000 °C.
+DESCRIPTION:Udara memanas begitu cepat sampai memuai tiba-tiba. Itulah yan
+ g terdengar sebagai guntur.\n\nhttps://wearevelra-tech.github.io/selembar
+ /f/petir.html
+URL:https://wearevelra-tech.github.io/selembar/f/petir.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Udara di sekitar petir bisa sepanas 30.000 °C.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270301@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270301T070000
+DTEND:20270301T071500
+SUMMARY:Angklung dimainkan dengan digoyang\, bukan dipukul.
+DESCRIPTION:Alat musik bambu dari tanah Sunda ini masuk daftar warisan bud
+ aya UNESCO pada 2010.\n\nhttps://wearevelra-tech.github.io/selembar/f/ang
+ klung.html
+URL:https://wearevelra-tech.github.io/selembar/f/angklung.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Angklung dimainkan dengan digoyang\, bukan dipukul.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270302@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270302T070000
+DTEND:20270302T071500
+SUMMARY:Penisilin ditemukan dari kapang.
+DESCRIPTION:Alexander Fleming menemukannya pada 1928\, dan obat ini termas
+ uk yang pertama ampuh melawan banyak infeksi bakteri.\n\nhttps://wearevel
+ ra-tech.github.io/selembar/f/penisilin.html
+URL:https://wearevelra-tech.github.io/selembar/f/penisilin.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Penisilin ditemukan dari kapang.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270303@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270303T070000
+DTEND:20270303T071500
+SUMMARY:Nama orang utan berasal dari bahasa Melayu: orang dan hutan.
+DESCRIPTION:Dulu orang Melayu memakai sebutan itu untuk manusia yang tingg
+ al di hutan. Belakangan\, nama itu dipakai untuk keranya.\n\nhttps://wear
+ evelra-tech.github.io/selembar/f/orang-utan.html
+URL:https://wearevelra-tech.github.io/selembar/f/orang-utan.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nama orang utan berasal dari bahasa Melayu: orang dan hutan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270304@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270304T070000
+DTEND:20270304T071500
+SUMMARY:Kata “robot” lahir dari sebuah drama Ceko tahun 1920.
+DESCRIPTION:Judulnya R.U.R.\, karya Karel Čapek. Asalnya kata robota\, ya
+ itu kerja paksa yang wajib dilakukan petani hamba.\n\nhttps://wearevelra-
+ tech.github.io/selembar/f/robot.html
+URL:https://wearevelra-tech.github.io/selembar/f/robot.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kata “robot” lahir dari sebuah drama Ceko tahun 1920.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270305@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270305T070000
+DTEND:20270305T071500
+SUMMARY:Burung cenderawasih pernah dikira tidak punya kaki.
+DESCRIPTION:Kulit yang dibawa ke Eropa sering tanpa kaki dan sayap. Orang 
+ pun mengira burung itu terus melayang dan tidak pernah hinggap.\n\nhttps:
+ //wearevelra-tech.github.io/selembar/f/cenderawasih.html
+URL:https://wearevelra-tech.github.io/selembar/f/cenderawasih.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Burung cenderawasih pernah dikira tidak punya kaki.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270306@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270306T070000
+DTEND:20270306T071500
+SUMMARY:Madu yang disimpan dengan benar tidak basi.
+DESCRIPTION:Madu dari situs purbakala terbukti masih bisa dimakan setelah 
+ ribuan tahun\, karena banyak mikroba tidak bisa tumbuh di dalamnya.\n\nht
+ tps://wearevelra-tech.github.io/selembar/f/madu.html
+URL:https://wearevelra-tech.github.io/selembar/f/madu.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Madu yang disimpan dengan benar tidak basi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270307T070000
+DTEND:20270307T071500
+SUMMARY:Burung maleo menetaskan telurnya dengan panas bumi.
+DESCRIPTION:Telurnya dikubur di pasir yang dihangatkan matahari atau panas
+  bumi. Besarnya sekitar lima kali telur ayam.\n\nhttps://wearevelra-tech.
+ github.io/selembar/f/maleo.html
+URL:https://wearevelra-tech.github.io/selembar/f/maleo.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Burung maleo menetaskan telurnya dengan panas bumi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270308@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270308T070000
+DTEND:20270308T071500
+SUMMARY:Tanda sama dengan dibuat supaya tidak perlu terus menulis katanya.
+DESCRIPTION:Robert Recorde memakainya pada 1557. Ia memilih dua garis seja
+ jar karena menurutnya tidak ada dua benda yang lebih sama.\n\nhttps://wea
+ revelra-tech.github.io/selembar/f/sama-dengan.html
+URL:https://wearevelra-tech.github.io/selembar/f/sama-dengan.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tanda sama dengan dibuat supaya tidak perlu terus menulis kata
+ nya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270309@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270309T070000
+DTEND:20270309T071500
+SUMMARY:Satu mata tarsius sebesar seluruh otaknya.
+DESCRIPTION:Garis tengah tiap matanya sekitar 16 milimeter. Primata kecil 
+ ini antara lain hidup di Sulawesi.\n\nhttps://wearevelra-tech.github.io/s
+ elembar/f/tarsius.html
+URL:https://wearevelra-tech.github.io/selembar/f/tarsius.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Satu mata tarsius sebesar seluruh otaknya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270310@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270310T070000
+DTEND:20270310T071500
+SUMMARY:Semut bernapas tanpa paru-paru.
+DESCRIPTION:Udara keluar masuk lewat lubang-lubang kecil di kulit luarnya 
+ yang disebut spirakel.\n\nhttps://wearevelra-tech.github.io/selembar/f/se
+ mut.html
+URL:https://wearevelra-tech.github.io/selembar/f/semut.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Semut bernapas tanpa paru-paru.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270311@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270311T070000
+DTEND:20270311T071500
+SUMMARY:Satu perjanjian mengatur nasib Pulau Run dan Manhattan.
+DESCRIPTION:Lewat Perjanjian Breda 1667\, Inggris melepas Run di Kepulauan
+  Banda kepada Belanda dan mempertahankan Manhattan.\n\nhttps://wearevelra
+ -tech.github.io/selembar/f/pulau-run.html
+URL:https://wearevelra-tech.github.io/selembar/f/pulau-run.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Satu perjanjian mengatur nasib Pulau Run dan Manhattan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270312@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270312T070000
+DTEND:20270312T071500
+SUMMARY:Barang pertama yang dijual dengan kode batang adalah permen karet.
+DESCRIPTION:Satu pak Juicy Fruit buatan Wrigley dipindai di supermarket di
+  Ohio\, Amerika Serikat\, pada 26 Juni 1974.\n\nhttps://wearevelra-tech.g
+ ithub.io/selembar/f/kode-batang.html
+URL:https://wearevelra-tech.github.io/selembar/f/kode-batang.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Barang pertama yang dijual dengan kode batang adalah permen ka
+ ret.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270313@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270313T070000
+DTEND:20270313T071500
+SUMMARY:Kata “amok” dalam bahasa Inggris berasal dari bahasa Melayu.
+DESCRIPTION:Ungkapan running amok diambil dari kata amuk\, yang artinya me
+ nyerang dengan kalap.\n\nhttps://wearevelra-tech.github.io/selembar/f/amo
+ k.html
+URL:https://wearevelra-tech.github.io/selembar/f/amok.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kata “amok” dalam bahasa Inggris berasal dari bahasa Melay
+ u.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270314@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270314T070000
+DTEND:20270314T071500
+SUMMARY:Langit tampak biru karena udara lebih banyak menghamburkan cahaya 
+ biru.
+DESCRIPTION:Cahaya Matahari berisi semua warna pelangi. Gelombang cahaya b
+ iru lebih pendek\, jadi lebih mudah tersebar ke segala arah.\n\nhttps://w
+ earevelra-tech.github.io/selembar/f/langit-biru.html
+URL:https://wearevelra-tech.github.io/selembar/f/langit-biru.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Langit tampak biru karena udara lebih banyak menghamburkan cah
+ aya biru.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270315@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270315T070000
+DTEND:20270315T071500
+SUMMARY:Nama Indonesia berawal dari usulan seorang ilmuwan Inggris pada 18
+ 50.
+DESCRIPTION:George Windsor Earl mengusulkan Indunesians. Muridnya\, James 
+ Logan\, lalu memakai kata Indonesia di terbitan yang sama.\n\nhttps://wea
+ revelra-tech.github.io/selembar/f/nama-indonesia.html
+URL:https://wearevelra-tech.github.io/selembar/f/nama-indonesia.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nama Indonesia berawal dari usulan seorang ilmuwan Inggris pad
+ a 1850.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270316@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270316T070000
+DTEND:20270316T071500
+SUMMARY:Flamingo berwarna merah muda karena makanannya.
+DESCRIPTION:Warnanya berasal dari karotenoid dalam plankton. Anak flamingo
+  menetas dengan bulu abu-abu kemerahan.\n\nhttps://wearevelra-tech.github
+ .io/selembar/f/flamingo.html
+URL:https://wearevelra-tech.github.io/selembar/f/flamingo.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Flamingo berwarna merah muda karena makanannya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270317@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270317T070000
+DTEND:20270317T071500
+SUMMARY:Kapal dari relief Borobudur pernah berlayar sampai Ghana.
+DESCRIPTION:Replikanya\, Samudra Raksa\, berlayar pada Agustus 2003 sampai
+  Februari 2004 lewat Seychelles\, Madagaskar\, dan Afrika Selatan.\n\nhtt
+ ps://wearevelra-tech.github.io/selembar/f/kapal-borobudur.html
+URL:https://wearevelra-tech.github.io/selembar/f/kapal-borobudur.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kapal dari relief Borobudur pernah berlayar sampai Ghana.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270318@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270318T070000
+DTEND:20270318T071500
+SUMMARY:Ubur-ubur hidup tanpa otak.
+DESCRIPTION:Geraknya diatur oleh jaring saraf. Kebanyakan ubur-ubur juga t
+ idak punya sistem khusus untuk bernapas dan mengedarkan darah.\n\nhttps:/
+ /wearevelra-tech.github.io/selembar/f/ubur-ubur.html
+URL:https://wearevelra-tech.github.io/selembar/f/ubur-ubur.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ubur-ubur hidup tanpa otak.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270319@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270319T070000
+DTEND:20270319T071500
+SUMMARY:Bagian tengah Jembatan Ampera dulu bisa diangkat.
+DESCRIPTION:Tujuannya supaya kapal besar bisa lewat di Sungai Musi\, Palem
+ bang. Sejak 1970\, bagian itu tidak diangkat lagi.\n\nhttps://wearevelra-
+ tech.github.io/selembar/f/jembatan-ampera.html
+URL:https://wearevelra-tech.github.io/selembar/f/jembatan-ampera.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bagian tengah Jembatan Ampera dulu bisa diangkat.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270320@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270320T070000
+DTEND:20270320T071500
+SUMMARY:Prangko Britania Raya tidak mencantumkan nama negaranya.
+DESCRIPTION:Cukup gambar raja atau ratunya. Tidak ada negara lain yang men
+ ghilangkan namanya dari prangko.\n\nhttps://wearevelra-tech.github.io/sel
+ embar/f/prangko-inggris.html
+URL:https://wearevelra-tech.github.io/selembar/f/prangko-inggris.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Prangko Britania Raya tidak mencantumkan nama negaranya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270321@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270321T070000
+DTEND:20270321T071500
+SUMMARY:Kata “ikat” untuk kain juga dipakai dalam bahasa Inggris.
+DESCRIPTION:Benangnya diikat lalu dicelup sebelum ditenun\, jadi polanya s
+ udah ada di benang\, bukan digambar di kain jadi.\n\nhttps://wearevelra-t
+ ech.github.io/selembar/f/ikat.html
+URL:https://wearevelra-tech.github.io/selembar/f/ikat.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kata “ikat” untuk kain juga dipakai dalam bahasa Inggris.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270322@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270322T070000
+DTEND:20270322T071500
+SUMMARY:Webcam pertama di dunia mengawasi teko kopi.
+DESCRIPTION:Peneliti di Universitas Cambridge memasangnya pada 1991\, supa
+ ya tidak kecewa sudah berjalan jauh tetapi kopinya habis.\n\nhttps://wear
+ evelra-tech.github.io/selembar/f/teko-kopi.html
+URL:https://wearevelra-tech.github.io/selembar/f/teko-kopi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Webcam pertama di dunia mengawasi teko kopi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270323@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270323T070000
+DTEND:20270323T071500
+SUMMARY:Ujung bunga bangkai menghangat sampai sekitar suhu tubuh manusia.
+DESCRIPTION:Panasnya membantu menyebarkan bau seperti daging busuk\, yang 
+ memikat serangga penyerbuk.\n\nhttps://wearevelra-tech.github.io/selembar
+ /f/bunga-bangkai.html
+URL:https://wearevelra-tech.github.io/selembar/f/bunga-bangkai.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ujung bunga bangkai menghangat sampai sekitar suhu tubuh manus
+ ia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270324@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270324T070000
+DTEND:20270324T071500
+SUMMARY:Sebutir gandum yang digandakan di tiap petak catur menjadi 18 juta
+  triliun.
+DESCRIPTION:Petak pertama 1 butir\, kedua 2\, ketiga 4\, dan seterusnya. J
+ umlah di 64 petak: 18.446.744.073.709.551.615 butir.\n\nhttps://wearevelr
+ a-tech.github.io/selembar/f/papan-catur.html
+URL:https://wearevelra-tech.github.io/selembar/f/papan-catur.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sebutir gandum yang digandakan di tiap petak catur menjadi 18 
+ juta triliun.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270325@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270325T070000
+DTEND:20270325T071500
+SUMMARY:Tulisan dari Ternate mendorong Darwin menerbitkan teorinya.
+DESCRIPTION:Alfred Russel Wallace mengirim gagasan yang mirip. Darwin mene
+ rimanya pada Juni 1858\, dan bukunya terbit pada 1859.\n\nhttps://weareve
+ lra-tech.github.io/selembar/f/surat-ternate.html
+URL:https://wearevelra-tech.github.io/selembar/f/surat-ternate.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tulisan dari Ternate mendorong Darwin menerbitkan teorinya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270326@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270326T070000
+DTEND:20270326T071500
+SUMMARY:Di antara 23 orang\, peluang ada ulang tahun yang sama lebih dari 
+ separuh.
+DESCRIPTION:Dari 23 orang bisa dibuat 253 pasangan\, jadi peluangnya jauh 
+ lebih besar daripada yang biasa dikira.\n\nhttps://wearevelra-tech.github
+ .io/selembar/f/ulang-tahun.html
+URL:https://wearevelra-tech.github.io/selembar/f/ulang-tahun.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Di antara 23 orang\, peluang ada ulang tahun yang sama lebih d
+ ari separuh.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270327@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270327T070000
+DTEND:20270327T071500
+SUMMARY:Ubur-ubur di danau Pulau Kakaban tidak bisa menyakiti manusia.
+DESCRIPTION:Ada empat jenis yang hidup di danau di tengah pulau itu\, di K
+ epulauan Derawan\, Kalimantan Timur.\n\nhttps://wearevelra-tech.github.io
+ /selembar/f/danau-kakaban.html
+URL:https://wearevelra-tech.github.io/selembar/f/danau-kakaban.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ubur-ubur di danau Pulau Kakaban tidak bisa menyakiti manusia.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270328@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270328T070000
+DTEND:20270328T071500
+SUMMARY:Di Bulan\, palu dan bulu burung jatuh bersamaan.
+DESCRIPTION:Astronaut Apollo 15\, David Scott\, mencobanya di depan kamera
+ . Di sana tidak ada udara yang menahan bulunya.\n\nhttps://wearevelra-tec
+ h.github.io/selembar/f/palu-dan-bulu.html
+URL:https://wearevelra-tech.github.io/selembar/f/palu-dan-bulu.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Di Bulan\, palu dan bulu burung jatuh bersamaan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270329@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270329T070000
+DTEND:20270329T071500
+SUMMARY:Tari Saman dari Aceh ditampilkan tanpa alat musik.
+DESCRIPTION:Penarinya bernyanyi sambil bergerak cepat dan serempak. Tarian
+  orang Gayo ini diakui UNESCO pada 2011.\n\nhttps://wearevelra-tech.githu
+ b.io/selembar/f/tari-saman.html
+URL:https://wearevelra-tech.github.io/selembar/f/tari-saman.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tari Saman dari Aceh ditampilkan tanpa alat musik.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270330@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270330T070000
+DTEND:20270330T071500
+SUMMARY:Es mengapung karena air mengembang saat membeku.
+DESCRIPTION:Volumenya bertambah sekitar 9 persen\, jadi es lebih ringan da
+ ripada air bervolume sama.\n\nhttps://wearevelra-tech.github.io/selembar/
+ f/es-mengapung.html
+URL:https://wearevelra-tech.github.io/selembar/f/es-mengapung.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Es mengapung karena air mengembang saat membeku.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270331@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270331T070000
+DTEND:20270331T071500
+SUMMARY:Tas noken dari Papua dibawa dengan kepala.
+DESCRIPTION:Talinya digantung di kepala. Isinya bisa macam-macam barang\, 
+ bahkan anak kecil. UNESCO mengakuinya pada 2012.\n\nhttps://wearevelra-te
+ ch.github.io/selembar/f/noken.html
+URL:https://wearevelra-tech.github.io/selembar/f/noken.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tas noken dari Papua dibawa dengan kepala.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270401@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270401T070000
+DTEND:20270401T071500
+SUMMARY:Dari pesawat\, pelangi bisa terlihat sebagai lingkaran penuh.
+DESCRIPTION:Dari tanah\, biasanya hanya busurnya yang tampak. Pusatnya sel
+ alu segaris dengan Matahari dan mata kita.\n\nhttps://wearevelra-tech.git
+ hub.io/selembar/f/pelangi.html
+URL:https://wearevelra-tech.github.io/selembar/f/pelangi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dari pesawat\, pelangi bisa terlihat sebagai lingkaran penuh.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270402@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270402T070000
+DTEND:20270402T071500
+SUMMARY:Alat musik sasando memakai daun lontar sebagai pengeras suaranya.
+DESCRIPTION:Dawainya terpasang di tabung bambu. Alat musik petik ini beras
+ al dari Pulau Rote\, Nusa Tenggara Timur.\n\nhttps://wearevelra-tech.gith
+ ub.io/selembar/f/sasando.html
+URL:https://wearevelra-tech.github.io/selembar/f/sasando.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Alat musik sasando memakai daun lontar sebagai pengeras suaran
+ ya.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270403@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270403T070000
+DTEND:20270403T071500
+SUMMARY:Nyamuk jantan tidak mengisap darah.
+DESCRIPTION:Jantan dan betina sama-sama minum nektar. Pada banyak jenis\, 
+ hanya betinanya yang juga mengisap darah.\n\nhttps://wearevelra-tech.gith
+ ub.io/selembar/f/nyamuk.html
+URL:https://wearevelra-tech.github.io/selembar/f/nyamuk.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nyamuk jantan tidak mengisap darah.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270404@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270404T070000
+DTEND:20270404T071500
+SUMMARY:Gamelan Jawa ikut terbang ke luar angkasa bersama wahana Voyager.
+DESCRIPTION:Rekaman Ketawang Puspawarna ada di Piringan Emas Voyager\, seb
+ agai salam untuk siapa pun yang menemukannya.\n\nhttps://wearevelra-tech.
+ github.io/selembar/f/gamelan-voyager.html
+URL:https://wearevelra-tech.github.io/selembar/f/gamelan-voyager.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gamelan Jawa ikut terbang ke luar angkasa bersama wahana Voyag
+ er.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270405@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270405T070000
+DTEND:20270405T071500
+SUMMARY:Berlian dan isi pensil tersusun dari unsur yang sama: karbon.
+DESCRIPTION:Yang berbeda susunan atomnya. Berlian menjadi mineral alami ya
+ ng paling keras\, sedangkan grafit sangat lunak.\n\nhttps://wearevelra-te
+ ch.github.io/selembar/f/berlian-dan-pensil.html
+URL:https://wearevelra-tech.github.io/selembar/f/berlian-dan-pensil.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Berlian dan isi pensil tersusun dari unsur yang sama: karbon.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270406@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270406T070000
+DTEND:20270406T071500
+SUMMARY:Rendang kering bisa tahan sampai empat minggu.
+DESCRIPTION:Sebelum ada kulkas\, cara memasak ini membantu orang mengawetk
+ an banyak daging di daerah tropis.\n\nhttps://wearevelra-tech.github.io/s
+ elembar/f/rendang.html
+URL:https://wearevelra-tech.github.io/selembar/f/rendang.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Rendang kering bisa tahan sampai empat minggu.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270407@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270407T070000
+DTEND:20270407T071500
+SUMMARY:Bentuk croissant terinspirasi roti dari Austria.
+DESCRIPTION:Namanya kipferl. August Zang dari Austria menjualnya di toko r
+ otinya di Paris sejak sekitar 1838.\n\nhttps://wearevelra-tech.github.io/
+ selembar/f/croissant.html
+URL:https://wearevelra-tech.github.io/selembar/f/croissant.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bentuk croissant terinspirasi roti dari Austria.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270408@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270408T070000
+DTEND:20270408T071500
+SUMMARY:Biji kopi luwak melewati perut musang lebih dulu.
+DESCRIPTION:Buahnya dimakan musang luwak\, lalu bijinya dikumpulkan dari k
+ otorannya. Di dalam usus\, kopinya mengalami fermentasi.\n\nhttps://weare
+ velra-tech.github.io/selembar/f/kopi-luwak.html
+URL:https://wearevelra-tech.github.io/selembar/f/kopi-luwak.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Biji kopi luwak melewati perut musang lebih dulu.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270409@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270409T070000
+DTEND:20270409T071500
+SUMMARY:Jarak maraton 42\,195 kilometer berawal dari Olimpiade London 1908
+ .
+DESCRIPTION:Rutenya dimulai di Kastel Windsor dan berakhir di depan tribun
+  keluarga raja. Jarak itu baru dibakukan pada 1921.\n\nhttps://wearevelra
+ -tech.github.io/selembar/f/maraton.html
+URL:https://wearevelra-tech.github.io/selembar/f/maraton.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Jarak maraton 42\,195 kilometer berawal dari Olimpiade London 
+ 1908.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270410@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270410T070000
+DTEND:20270410T071500
+SUMMARY:Anak Krakatau baru muncul dari laut pada 1927.
+DESCRIPTION:Pulau gunung api ini tumbuh di kaldera bekas letusan Krakatau 
+ tahun 1883.\n\nhttps://wearevelra-tech.github.io/selembar/f/anak-krakatau
+ .html
+URL:https://wearevelra-tech.github.io/selembar/f/anak-krakatau.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Anak Krakatau baru muncul dari laut pada 1927.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270411@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270411T070000
+DTEND:20270411T071500
+SUMMARY:Kartu kuning dan merah terinspirasi dari lampu lalu lintas.
+DESCRIPTION:Gagasannya muncul saat Ken Aston berhenti di persimpangan di L
+ ondon. Kartunya pertama dipakai di Piala Dunia 1970.\n\nhttps://wearevelr
+ a-tech.github.io/selembar/f/kartu-wasit.html
+URL:https://wearevelra-tech.github.io/selembar/f/kartu-wasit.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kartu kuning dan merah terinspirasi dari lampu lalu lintas.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270412@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270412T070000
+DTEND:20270412T071500
+SUMMARY:Naskah tulisan tangan Proklamasi sempat masuk tempat sampah.
+DESCRIPTION:B.M. Diah menyelamatkannya dan menyimpannya selama 46 tahun\, 
+ sampai menyerahkannya kepada Presiden Soeharto pada 1992.\n\nhttps://wear
+ evelra-tech.github.io/selembar/f/naskah-proklamasi.html
+URL:https://wearevelra-tech.github.io/selembar/f/naskah-proklamasi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Naskah tulisan tangan Proklamasi sempat masuk tempat sampah.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270413@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270413T070000
+DTEND:20270413T071500
+SUMMARY:Ring basket yang pertama adalah keranjang buah persik.
+DESCRIPTION:James Naismith memasangnya pada 1891. Dasarnya masih utuh\, ja
+ di bolanya harus diambil setiap kali ada yang mencetak angka.\n\nhttps://
+ wearevelra-tech.github.io/selembar/f/keranjang-persik.html
+URL:https://wearevelra-tech.github.io/selembar/f/keranjang-persik.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ring basket yang pertama adalah keranjang buah persik.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270414@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270414T070000
+DTEND:20270414T071500
+SUMMARY:Bendera Pusaka Merah Putih dijahit oleh Fatmawati.
+DESCRIPTION:Bendera itu dikibarkan pada 17 Agustus 1945\, dan terakhir kal
+ i pada 1968. Setelah itu\, yang dikibarkan replikanya.\n\nhttps://weareve
+ lra-tech.github.io/selembar/f/bendera-pusaka.html
+URL:https://wearevelra-tech.github.io/selembar/f/bendera-pusaka.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bendera Pusaka Merah Putih dijahit oleh Fatmawati.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270415@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270415T070000
+DTEND:20270415T071500
+SUMMARY:Nama piano berasal dari kata Italia untuk lembut dan keras.
+DESCRIPTION:Kepanjangannya pianoforte. Keras lembutnya suara mengikuti kua
+ tnya tekanan jari pada tuts.\n\nhttps://wearevelra-tech.github.io/selemba
+ r/f/piano.html
+URL:https://wearevelra-tech.github.io/selembar/f/piano.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Nama piano berasal dari kata Italia untuk lembut dan keras.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270416@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270416T070000
+DTEND:20270416T071500
+SUMMARY:Uang Republik Indonesia pertama beredar pada 30 Oktober 1946.
+DESCRIPTION:Namanya Oeang Republik Indonesia\, disingkat ORI. Salah satuny
+ a uang kertas satu sen bergambar keris terhunus.\n\nhttps://wearevelra-te
+ ch.github.io/selembar/f/uang-ori.html
+URL:https://wearevelra-tech.github.io/selembar/f/uang-ori.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Uang Republik Indonesia pertama beredar pada 30 Oktober 1946.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270417@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270417T070000
+DTEND:20270417T071500
+SUMMARY:Louis Braille menciptakan hurufnya saat berusia 15 tahun.
+DESCRIPTION:Ia kehilangan penglihatan karena kecelakaan semasa kecil. Pada
+  1824\, ia menyempurnakan tulisan timbul karya Charles Barbier.\n\nhttps:
+ //wearevelra-tech.github.io/selembar/f/braille.html
+URL:https://wearevelra-tech.github.io/selembar/f/braille.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Louis Braille menciptakan hurufnya saat berusia 15 tahun.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270418@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270418T070000
+DTEND:20270418T071500
+SUMMARY:Rel kereta pertama di Indonesia dibangun mulai dari Semarang.
+DESCRIPTION:Pembangunannya dimulai di Kemijen pada 17 Juni 1864\, dan jalu
+ r pertamanya selesai pada 10 Agustus 1867.\n\nhttps://wearevelra-tech.git
+ hub.io/selembar/f/kereta-semarang.html
+URL:https://wearevelra-tech.github.io/selembar/f/kereta-semarang.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Rel kereta pertama di Indonesia dibangun mulai dari Semarang.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270419@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270419T070000
+DTEND:20270419T071500
+SUMMARY:Tembok Besar Tiongkok tidak terlihat dari Bulan.
+DESCRIPTION:Dari orbit Bumi pun tembok ini sulit atau bahkan mustahil dili
+ hat tanpa lensa yang kuat.\n\nhttps://wearevelra-tech.github.io/selembar/
+ f/tembok-besar.html
+URL:https://wearevelra-tech.github.io/selembar/f/tembok-besar.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tembok Besar Tiongkok tidak terlihat dari Bulan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270420@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270420T070000
+DTEND:20270420T071500
+SUMMARY:Legenda Roro Jonggrang bercerita tentang seribu candi dalam satu m
+ alam.
+DESCRIPTION:Saat 999 candi sudah berdiri\, sang putri membuat suasana sepe
+ rti pagi. Candi yang terakhir pun tidak selesai.\n\nhttps://wearevelra-te
+ ch.github.io/selembar/f/roro-jonggrang.html
+URL:https://wearevelra-tech.github.io/selembar/f/roro-jonggrang.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Legenda Roro Jonggrang bercerita tentang seribu candi dalam sa
+ tu malam.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270421@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270421T070000
+DTEND:20270421T071500
+SUMMARY:Lebah madu menari untuk memberi tahu letak bunga.
+DESCRIPTION:Arah tariannya menunjukkan arah bunga terhadap Matahari\, dan 
+ lama goyangannya menunjukkan jaraknya.\n\nhttps://wearevelra-tech.github.
+ io/selembar/f/tarian-lebah.html
+URL:https://wearevelra-tech.github.io/selembar/f/tarian-lebah.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lebah madu menari untuk memberi tahu letak bunga.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270422@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270422T070000
+DTEND:20270422T071500
+SUMMARY:Limpa orang Bajau sekitar 50 persen lebih besar.
+DESCRIPTION:Penelitian 2018 membandingkannya dengan tetangga mereka di dar
+ at. Cadangan darahnya membantu menyelam lebih lama.\n\nhttps://wearevelra
+ -tech.github.io/selembar/f/limpa-bajau.html
+URL:https://wearevelra-tech.github.io/selembar/f/limpa-bajau.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Limpa orang Bajau sekitar 50 persen lebih besar.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270423@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270423T070000
+DTEND:20270423T071500
+SUMMARY:Pita Möbius hanya punya satu sisi.
+DESCRIPTION:Cara membuatnya: ambil pita kertas\, puntir setengah putaran\,
+  lalu rekatkan kedua ujungnya.\n\nhttps://wearevelra-tech.github.io/selem
+ bar/f/pita-mobius.html
+URL:https://wearevelra-tech.github.io/selembar/f/pita-mobius.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Pita Möbius hanya punya satu sisi.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270424@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270424T070000
+DTEND:20270424T071500
+SUMMARY:Saat Nyepi\, bandara di Bali tutup seharian.
+DESCRIPTION:Jalan dan pantai juga kosong. Nyepi adalah tahun baru menurut 
+ kalender Bali\, dan dirayakan dengan hening.\n\nhttps://wearevelra-tech.g
+ ithub.io/selembar/f/nyepi.html
+URL:https://wearevelra-tech.github.io/selembar/f/nyepi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Saat Nyepi\, bandara di Bali tutup seharian.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270425@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270425T070000
+DTEND:20270425T071500
+SUMMARY:Kuku tangan tumbuh lebih cepat daripada kuku kaki.
+DESCRIPTION:Kuku tangan bertambah sekitar 3\,5 milimeter sebulan. Kuku tel
+ unjuk tumbuh lebih cepat daripada kuku kelingking.\n\nhttps://wearevelra-
+ tech.github.io/selembar/f/kuku.html
+URL:https://wearevelra-tech.github.io/selembar/f/kuku.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kuku tangan tumbuh lebih cepat daripada kuku kaki.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270426@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270426T070000
+DTEND:20270426T071500
+SUMMARY:Tari Kecak menjadi pertunjukan seperti sekarang pada 1930-an.
+DESCRIPTION:Asalnya ritual dengan paduan suara pria. Pelukis Jerman Walter
+  Spies ikut mengubahnya menjadi drama Ramayana.\n\nhttps://wearevelra-tec
+ h.github.io/selembar/f/tari-kecak.html
+URL:https://wearevelra-tech.github.io/selembar/f/tari-kecak.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tari Kecak menjadi pertunjukan seperti sekarang pada 1930-an.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270427@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270427T070000
+DTEND:20270427T071500
+SUMMARY:Arah putaran jarum jam mengikuti bayangan jam matahari.
+DESCRIPTION:Jam berjarum pertama dibuat di belahan Bumi utara\, dan arahny
+ a meniru gerak bayangan di sana.\n\nhttps://wearevelra-tech.github.io/sel
+ embar/f/jarum-jam.html
+URL:https://wearevelra-tech.github.io/selembar/f/jarum-jam.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Arah putaran jarum jam mengikuti bayangan jam matahari.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270428@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270428T070000
+DTEND:20270428T071500
+SUMMARY:Komodo betina bisa bertelur dan punya anak tanpa pejantan.
+DESCRIPTION:Flora\, komodo di Kebun Binatang Chester\, Inggris\, bertelur 
+ 11 butir tanpa dibuahi. Tujuh di antaranya menetas.\n\nhttps://wearevelra
+ -tech.github.io/selembar/f/telur-komodo.html
+URL:https://wearevelra-tech.github.io/selembar/f/telur-komodo.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Komodo betina bisa bertelur dan punya anak tanpa pejantan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270429@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270429T070000
+DTEND:20270429T071500
+SUMMARY:Perekat Velcro meniru buah liar yang menempel di bulu anjing.
+DESCRIPTION:Sepulang berburu di Alpen\, George de Mestral melihat ratusan 
+ kait kecilnya di bawah mikroskop.\n\nhttps://wearevelra-tech.github.io/se
+ lembar/f/velcro.html
+URL:https://wearevelra-tech.github.io/selembar/f/velcro.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Perekat Velcro meniru buah liar yang menempel di bulu anjing.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270430@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270430T070000
+DTEND:20270430T071500
+SUMMARY:Bendera Indonesia dan Monako nyaris sama.
+DESCRIPTION:Bedanya hanya pada ukuran dan corak merahnya. Bendera Polandia
+  juga mirip\, tetapi putihnya di atas.\n\nhttps://wearevelra-tech.github.
+ io/selembar/f/bendera-monako.html
+URL:https://wearevelra-tech.github.io/selembar/f/bendera-monako.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bendera Indonesia dan Monako nyaris sama.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270501@selembar
+DTSTAMP:20261226T000000Z
+DTSTART:20270501T070000
+DTEND:20270501T071500
+SUMMARY:Buah kiwi dulu dijual dengan nama gooseberry Tiongkok.
+DESCRIPTION:Eksportir Selandia Baru mulai memakai nama kiwifruit pada 1959
+ \, atas saran pembelinya di Amerika Serikat.\n\nhttps://wearevelra-tech.g
+ ithub.io/selembar/f/buah-kiwi.html
+URL:https://wearevelra-tech.github.io/selembar/f/buah-kiwi.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Buah kiwi dulu dijual dengan nama gooseberry Tiongkok.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

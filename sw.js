@@ -1,5 +1,5 @@
-const CACHE = 'selembar-5';
-const FILES = ['./', 'aturan.html', 'iphone.html', 'halaman.css', 'facts.js', 'font.woff2', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png'];
+const CACHE = 'selembar-6';
+const FILES = ['./', 'arsip.html', 'tema.js', 'aturan.html', 'iphone.html', 'halaman.css', 'facts.js', 'font.woff2', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -24,4 +24,18 @@ self.addEventListener('fetch', e => {
   });
   e.waitUntil(jaringan.catch(() => {}));
   e.respondWith(caches.match(url.href).then(hit => hit || jaringan));
+});
+
+// Notifikasi harian tanpa server. index.html menitipkan jadwal 30 hari di cache ini, yang tidak ikut terhapus di atas.
+async function ingatkan() {
+  const c = await caches.open('jadwal-selembar'), kini = new Date(), hari = kini.toDateString();
+  const f = (await (await c.match('jadwal'))?.json())?.[hari];
+  if (!f || kini.getHours() < 6 || await (await c.match('terkirim'))?.text() === hari) return;
+  await self.registration.showNotification(f.judul, { body: f.isi, icon: 'icons/192.png', tag: 'harian', lang: 'id' });
+  await c.put('terkirim', new Response(hari));
+}
+self.addEventListener('periodicsync', e => { if (e.tag === 'harian') e.waitUntil(ingatkan()); });
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(w => w[0] ? w[0].focus() : self.clients.openWindow('./')));
 });

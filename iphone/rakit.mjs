@@ -113,11 +113,12 @@ if (process.argv[1]?.endsWith('rakit.mjs')) {
   }
 
   // Data rusak ditolak: yang tampil tetap daftar tersimpan atau bawaan, dan simpanannya tidak tertimpa.
-  const maret = new Date(2027, 2, 3, 12), pertama = JSON.stringify(fakta[0]);
+  // Hari pertama sesudah daftar bawaannya habis.
+  const habis = new Date(2027, 0, 2 + fakta.length, 12), pertama = JSON.stringify(fakta[0]);
   for (const rusak of ['', 'null', '"teks"', '<!DOCTYPE html>', '[]', baru.slice(0, -1), JSON.stringify(fakta.slice(1)), baru.replace(pertama, 'null'), baru.replace(pertama, '{}'),
     baru.replace('https:', 'file:'), baru.replace('"Indonesia"', '"Mars"'), baru.replace('"borobudur"', '"../borobudur"'), baru.replace(JSON.stringify(fakta[0].judul), '""')]) {
     for (const [awal, judul] of [[[], fakta[0].judul], [[['/library/selembar.json', baru]], 'Tambahan 0'], [[['/library/selembar.json', rusak]], fakta[0].judul]]) {
-      const simpanan = new Map(awal), { widget, galat } = await jalankan(maret, 'small', { berkas: simpanan, situs: rusak, gambar: false });
+      const simpanan = new Map(awal), { widget, galat } = await jalankan(habis, 'small', { berkas: simpanan, situs: rusak, gambar: false });
       assert.deepEqual(galat, []);
       assert(semuaTeks(widget).includes(judul), `data rusak: ${rusak.slice(0, 40)}`);
       assert.deepEqual([...simpanan], awal);
@@ -125,11 +126,11 @@ if (process.argv[1]?.endsWith('rakit.mjs')) {
   }
 
   // Notifikasi yang sudah terjadwal ikut diganti saat daftarnya bertambah.
-  const februari = new Date(2027, 1, 20, 12), sebelum = await jalankan(februari);
-  const judulMaret = h => h.tertunda.get('selembar-2027-3-3').title;
-  assert.equal(judulMaret(sebelum), fakta[0].judul);
-  const sesudah = await jalankan(februari, 'small', { situs: baru, tertunda: [...sebelum.tertunda.values(), { identifier: 'skrip-lain' }] });
-  assert.equal(judulMaret(sesudah), 'Tambahan 0');
+  const menjelang = new Date(2027, 0, fakta.length - 9, 12), sebelum = await jalankan(menjelang);
+  const judulNanti = h => h.tertunda.get(`selembar-${habis.getFullYear()}-${habis.getMonth() + 1}-${habis.getDate()}`).title;
+  assert.equal(judulNanti(sebelum), fakta[0].judul);
+  const sesudah = await jalankan(menjelang, 'small', { situs: baru, tertunda: [...sebelum.tertunda.values(), { identifier: 'skrip-lain' }] });
+  assert.equal(judulNanti(sesudah), 'Tambahan 0');
   assert.equal(sesudah.tertunda.size, sebelum.tertunda.size + 1);
 
   const pagi = new Date(2026, 11, 26, 6, 0), app = await jalankan(pagi);

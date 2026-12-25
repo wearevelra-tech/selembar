@@ -4,9 +4,12 @@
   font-weight: 100 900;
   font-display: swap;
 }
-:root { --aksen: #c4161c; --tinta: #14181f; }
+:root { --aksen: #c4161c; --angka: var(--aksen); --tinta: #14181f; --kertas: #fff; --alas: #f0f2f5; }
+:root[data-wilayah="Dunia"] { --aksen: #1746a2; }
+:root[data-gelap] { color-scheme: dark; --angka: #ff6b6b; --tinta: #eef1f5; --kertas: #15181d; --alas: #22272f; }
+:root[data-gelap][data-wilayah="Dunia"] { --angka: #86adff; }
 * { box-sizing: border-box; margin: 0; }
-html { background: #fff; }
+html { background: var(--kertas); }
 body {
   color: var(--tinta);
   font: 500 1.125rem/1.6 "Inter Tight", system-ui, sans-serif;
@@ -29,7 +32,9 @@ header::after {
   position: absolute;
   inset: calc(100% - 1px) 0 auto;
   height: 24px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 479 20' preserveAspectRatio='none'%3E%3Cpath fill='%23c4161c' d='M0,0V13.5L9.3,12 16.1,9.9 20.3,9.3 24.8,10.5 29.7,9.1 41.4,9.6 53.4,8.4 59.7,6 66.1,8.4 74.7,9.9 83.1,7.5 88.7,9.6 95.1,10.5 101.4,12.8 107.3,13.1 118.4,14.1 130.5,12.3 140.6,10.8 144.8,12.5 153.4,14 163,14.9 170.6,17.3 178.4,16.6 188.1,18.7 198.8,16.4 208.2,13.9 213.4,11.3 223.7,9.9 230.8,12 238.3,13.7 249,14.8 256.3,15 268.1,12.1 273.9,11.4 282.6,9.7 290,10.3 301.8,11.6 310.8,12 322.1,15 332.6,13.7 337.3,13.9 341.6,12.6 348.3,10.2 353.4,9 357.4,11.8 362.5,10.4 369.3,9.6 381.5,9.3 386,7.4 392,9.5 396,12.8 401.1,12.4 409.3,16.4 418.9,14.3 424.1,16 434.5,14.5 445.1,18.1 455.7,19.3 461.4,18.5 465.4,15.6 471.4,17.6 479,19.8V0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  background: var(--aksen);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 479 20' preserveAspectRatio='none'%3E%3Cpath d='M0,0V13.5L9.3,12 16.1,9.9 20.3,9.3 24.8,10.5 29.7,9.1 41.4,9.6 53.4,8.4 59.7,6 66.1,8.4 74.7,9.9 83.1,7.5 88.7,9.6 95.1,10.5 101.4,12.8 107.3,13.1 118.4,14.1 130.5,12.3 140.6,10.8 144.8,12.5 153.4,14 163,14.9 170.6,17.3 178.4,16.6 188.1,18.7 198.8,16.4 208.2,13.9 213.4,11.3 223.7,9.9 230.8,12 238.3,13.7 249,14.8 256.3,15 268.1,12.1 273.9,11.4 282.6,9.7 290,10.3 301.8,11.6 310.8,12 322.1,15 332.6,13.7 337.3,13.9 341.6,12.6 348.3,10.2 353.4,9 357.4,11.8 362.5,10.4 369.3,9.6 381.5,9.3 386,7.4 392,9.5 396,12.8 401.1,12.4 409.3,16.4 418.9,14.3 424.1,16 434.5,14.5 445.1,18.1 455.7,19.3 461.4,18.5 465.4,15.6 471.4,17.6 479,19.8V0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 479 20' preserveAspectRatio='none'%3E%3Cpath d='M0,0V13.5L9.3,12 16.1,9.9 20.3,9.3 24.8,10.5 29.7,9.1 41.4,9.6 53.4,8.4 59.7,6 66.1,8.4 74.7,9.9 83.1,7.5 88.7,9.6 95.1,10.5 101.4,12.8 107.3,13.1 118.4,14.1 130.5,12.3 140.6,10.8 144.8,12.5 153.4,14 163,14.9 170.6,17.3 178.4,16.6 188.1,18.7 198.8,16.4 208.2,13.9 213.4,11.3 223.7,9.9 230.8,12 238.3,13.7 249,14.8 256.3,15 268.1,12.1 273.9,11.4 282.6,9.7 290,10.3 301.8,11.6 310.8,12 322.1,15 332.6,13.7 337.3,13.9 341.6,12.6 348.3,10.2 353.4,9 357.4,11.8 362.5,10.4 369.3,9.6 381.5,9.3 386,7.4 392,9.5 396,12.8 401.1,12.4 409.3,16.4 418.9,14.3 424.1,16 434.5,14.5 445.1,18.1 455.7,19.3 461.4,18.5 465.4,15.6 471.4,17.6 479,19.8V0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
 }
 main { max-width: 46rem; padding: 2.5rem var(--tepi) calc(3rem + env(safe-area-inset-bottom)); box-sizing: content-box; }
 h1 { font-size: clamp(2.25rem, 9vw, 4rem); font-weight: 850; line-height: 1.08; letter-spacing: -.02em; margin-bottom: 1rem; }
@@ -39,7 +44,7 @@ p + p, p + ol, p + ul, ol + p { margin-top: .75rem; }
 ul { padding-left: 1.3rem; }
 ol { padding-left: 1.7rem; }
 li + li { margin-top: .4rem; }
-li::marker { color: var(--aksen); font-weight: 800; }
+li::marker { color: var(--angka); font-weight: 800; }
 code { font: 500 .95em/1 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
 button, .tombol {
   display: inline-flex;
@@ -49,7 +54,7 @@ button, .tombol {
   border: 0;
   border-radius: 6px;
   background: var(--tinta);
-  color: #fff;
+  color: var(--kertas);
   font: inherit;
   font-weight: 800;
   text-decoration: none;
@@ -57,13 +62,15 @@ button, .tombol {
 }
 button:disabled { opacity: .5; cursor: default; }
 summary { cursor: pointer; font-weight: 800; padding: .6rem 0; }
-pre { max-height: 24rem; overflow: auto; padding: 1rem; background: #f0f2f5; font: 400 .85rem/1.5 Consolas, ui-monospace, monospace; }
-.catatan { margin-top: 1rem; padding-left: 1rem; border-left: 4px solid var(--aksen); }
+pre { max-height: 24rem; overflow: auto; padding: 1rem; background: var(--alas); font: 400 .85rem/1.5 Consolas, ui-monospace, monospace; }
+.catatan { margin-top: 1rem; padding-left: 1rem; border-left: 4px solid var(--angka); }
 details p + p, details pre { margin-top: .75rem; }
 details[open] { padding-bottom: 1rem; }
 /* Tiga langkah besar, bernomor seperti angka tanggal */
 .langkah { list-style: none; counter-reset: langkah; padding: 0; margin-top: 2rem; }
 .langkah > li { counter-increment: langkah; position: relative; padding-left: 4.5rem; }
 .langkah > li + li { margin-top: 2.25rem; }
-.langkah > li::before { content: counter(langkah); position: absolute; left: 0; top: -.1em; color: var(--aksen); font-size: 4.5rem; font-weight: 900; line-height: .85; letter-spacing: -.05em; }
+.langkah > li::before { content: counter(langkah); position: absolute; left: 0; top: -.1em; color: var(--angka); font-size: 4.5rem; font-weight: 900; line-height: .85; letter-spacing: -.05em; }
 .langkah h2 { margin: 0 0 .25rem; }
+.gambar { display: block; width: min(100%, 26rem); height: auto; margin: 2rem 0; }
+[data-gelap] .gambar { background: #dde2e9; border-radius: 1.25rem; }

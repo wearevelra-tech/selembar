@@ -8,7 +8,7 @@ import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
-import android.graphics.Color;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -109,17 +109,21 @@ public class LayarUtama extends Activity {
         int aksen = getColor(f.aksen());
         findViewById(R.id.kepala).setBackgroundColor(aksen);
         getWindow().setStatusBarColor(aksen);
-        getWindow().setNavigationBarColor(Color.WHITE);
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        boolean gelap = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        getWindow().setNavigationBarColor(getColor(R.color.layar_kertas));
+        getWindow().getDecorView().setSystemUiVisibility(gelap ? 0 : View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         this.<ImageView>findViewById(R.id.sobek).setImageResource(f.sobek());
         TextView angka = findViewById(R.id.angka), hari = findViewById(R.id.hari);
         angka.setText(f.tanggal("d"));
-        angka.setTextColor(aksen);
+        angka.setTextColor(getColor(f.angka()));
         hari.setText(f.tanggal("EEEE\nMMMM yyyy") + "\n" + f.wilayah());
         hari.setContentDescription(f.tanggal("EEEE, d MMMM yyyy") + ". " + f.wilayah());
         this.<TextView>findViewById(R.id.judul).setText(f.judul);
         this.<TextView>findViewById(R.id.isi).setText(f.isi);
         this.<ImageView>findViewById(R.id.gambar).setImageBitmap(f.gambar(this, 1));
+        findViewById(R.id.bagikan).setOnClickListener(v -> buka(Intent.createChooser(new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, f.judul + "\n" + Pembaruan.SITUS + "f/" + f.gambar + ".html"), null)));
         findViewById(R.id.sumber).setOnClickListener(v -> buka(new Intent(Intent.ACTION_VIEW, Uri.parse(f.sumber))));
 
         boolean aktif = Selembar.nyala(this) && diizinkan();

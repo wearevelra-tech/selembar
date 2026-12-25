@@ -30,7 +30,7 @@ using XmlDocument = Windows.Data.Xml.Dom.XmlDocument;
 [assembly: AssemblyTitle("Selembar")]
 [assembly: AssemblyProduct("Selembar")]
 [assembly: AssemblyDescription("Satu pengetahuan umum setiap hari")]
-[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 // Tanpa ini WPF memakai aturan lama dan widget buram di monitor kedua.
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
@@ -352,12 +352,24 @@ class Aplikasi : Application
         ((Button)w.FindName("TombolMundur")).Click += (s, e) => Geser(1, DateTime.Now);
         ((Button)w.FindName("TombolMaju")).Click += (s, e) => Geser(-1, DateTime.Now);
         ((MenuItem)w.FindName("MenuHariIni")).Click += (s, e) => Geser(-mundur, DateTime.Now);
+        ((MenuItem)w.FindName("MenuBagikan")).Click += (s, e) => Salin(Tautan(Untuk(DateTime.Today.AddDays(-mundur))));
         ((MenuItem)w.FindName("MenuSembunyi")).Click += (s, e) => { Simpan("Widget", 0); w.Hide(); };
         ((MenuItem)w.FindName("MenuTutup")).Click += (s, e) => Shutdown();
 
         var tombol = (Button)w.FindName("TombolMenu");
         tombol.Click += (s, e) => { menu.PlacementTarget = tombol; menu.IsOpen = true; };
         ((Hyperlink)w.FindName("Sumber")).RequestNavigate += (s, e) => Process.Start(e.Uri.AbsoluteUri);
+    }
+
+    protected static string Tautan(string[] f)
+    {
+        return f[1] + "\n" + Situs + "f/" + f[4] + ".html";
+    }
+
+    static void Salin(string teks)
+    {
+        try { Clipboard.SetDataObject(teks, true); }
+        catch (ExternalException e) { Trace.WriteLine(e); } // papan klip sedang dipakai aplikasi lain
     }
 
     // ---- Setelan ----

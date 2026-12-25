@@ -28,6 +28,8 @@
   <Window.ContextMenu>
     <ContextMenu x:Name="Menu">
       <MenuItem x:Name="MenuHariIni" Header="Kembali ke hari ini"/>
+      <MenuItem x:Name="MenuBagikan" Header="Salin tautan fakta ini" ToolTip="Tempelkan di WhatsApp atau di mana saja. Gambarnya ikut tampil."/>
+      <Separator/>
       <MenuItem x:Name="MenuNotifikasi" Header="Notifikasi setiap hari" IsCheckable="True"/>
       <MenuItem x:Name="MenuJam" Header="Jam notifikasi"/>
       <MenuItem x:Name="MenuKunci" Header="Fakta di layar kunci" IsCheckable="True"/>

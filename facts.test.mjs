@@ -1,7 +1,6 @@
-// Jalankan setiap kali daftarnya berubah: node facts.test.mjs
-// Kalau lulus, fakta.json ditulis ulang. Aplikasi yang sudah terpasang mengambil berkas itu dari situs.
+// Jalankan sebelum terbit: node facts.test.mjs
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fakta, faktaUntuk, indeks } from './facts.js';
 
 process.env.TZ = 'Asia/Jakarta';
@@ -9,7 +8,7 @@ const hari = (n, jam = 12, menit = 0) => faktaUntuk(new Date(2026, 11, 25 + n, j
 
 assert.equal(hari(0, 0, 0), hari(0, 23, 59), 'fakta tetap sama sepanjang hari');
 assert.notEqual(hari(0, 23, 59), hari(1, 0, 0), 'fakta berganti tepat tengah malam');
-assert.equal(new Set(fakta.map((_, n) => hari(n))).size, fakta.length, 'tidak ada yang berulang sebelum daftar habis');
+assert.equal(new Set(fakta.map((_, n) => hari(n + 8))).size, fakta.length, 'sejak 2 Januari 2027 tidak ada yang berulang sebelum daftar habis');
 
 for (let jumlah = 60; jumlah <= 400; jumlah++) {
   for (let n = 0; n < jumlah; n++) assert.equal(indeks(new Date(2027, 0, 2 + n), jumlah), n, `${jumlah} fakta: fakta ${n} tetap di tanggalnya`);
@@ -34,5 +33,18 @@ for (const f of fakta) {
 }
 assert.equal(new Set(fakta.map(f => f.gambar)).size, fakta.length, 'gambar unik');
 assert.equal(new Set(fakta.map(f => f.judul)).size, fakta.length, 'judul unik');
-writeFileSync(new URL('fakta.json', import.meta.url), JSON.stringify(fakta));
-console.log(`Lulus: ${fakta.length} fakta. fakta.json ditulis.`);
+
+// Hasil rakit.mjs harus sesuai dengan daftarnya.
+const baca = nama => readFileSync(new URL(nama, import.meta.url), 'utf8'), ulangi = 'jalankan node rakit.mjs';
+assert.equal(baca('fakta.json'), JSON.stringify(fakta), ulangi);
+const kalender = baca('selembar.ics').replaceAll('\r\n ', '');
+assert.ok(baca('selembar.ics').split('\r\n').every(b => Buffer.byteLength(b) <= 75), 'baris kalender paling panjang 75 byte');
+for (let n = -8; n < fakta.length; n++) {
+  const t = new Date(2027, 0, 2 + n), f = faktaUntuk(t), hari = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(a => String(a).padStart(2, '0')).join('');
+  assert.ok(kalender.includes(`DTSTART:${hari}T070000\r\nDTEND:${hari}T071500\r\nSUMMARY:${f.judul.replace(/[\\;,]/g, '\\$&')}\r\n`), `kalender ${hari}, ${ulangi}`);
+}
+for (const f of fakta) {
+  assert.ok(baca(`f/${f.gambar}.html`).includes(`f/${f.gambar}.png`), ulangi);
+  assert.equal(readFileSync(new URL(`f/${f.gambar}.png`, import.meta.url)).toString('latin1', 1, 4), 'PNG', 'jalankan node gambar/rakit.mjs');
+}
+console.log(`Lulus: ${fakta.length} fakta`);

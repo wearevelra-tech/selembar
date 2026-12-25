@@ -21,7 +21,7 @@ import org.json.JSONException;
 
 /** Sekali sehari mengambil daftar fakta dan gambar barunya dari situs. Android yang memilih waktunya, saat HP tersambung ke internet. */
 public class Pembaruan extends JobService {
-    private static final String SITUS = "https://wearevelra-tech.github.io/selembar/";
+    static final String SITUS = "https://wearevelra-tech.github.io/selembar/";
 
     static void jadwalkan(Context c) {
         JobScheduler j = c.getSystemService(JobScheduler.class);

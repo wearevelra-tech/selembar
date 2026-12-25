@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semua lembar Selembar</title>
+<meta name="description" content="Cari lagi pengetahuan umum yang sudah tampil di Selembar.">
+<meta name="theme-color" content="#c4161c">
+<script src="tema.js"></script>
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="halaman.css">
+<style>
+.cari { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: 1.5rem 0 1rem; }
+.cari input[type="search"] { flex: 1 1 14rem; min-width: 0; min-height: 3rem; padding: 0 1rem; border: 2px solid var(--tinta); border-radius: 6px; background: var(--kertas); color: inherit; font: inherit; }
+.cari label { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-weight: 700; cursor: pointer; }
+.cari input[type="checkbox"] { width: 1.35rem; height: 1.35rem; accent-color: var(--angka); }
+#daftar { list-style: none; padding: 0; }
+#daftar li + li { margin: 0; border-top: 1px solid color-mix(in srgb, var(--tinta) 18%, transparent); }
+#daftar a { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0 1.1rem; align-items: center; padding: .9rem 0; text-decoration: none; }
+#daftar img { width: 5.5rem; height: auto; grid-row: span 2; border-radius: 8px; }
+[data-gelap] #daftar img { background: #dde2e9; }
+#daftar time { align-self: end; font-size: .95rem; font-weight: 700; color: #c4161c; }
+#daftar .Dunia time { color: #1746a2; }
+[data-gelap] #daftar time { color: #ff6b6b; }
+[data-gelap] #daftar .Dunia time { color: #86adff; }
+#daftar b { align-self: start; font-weight: 800; line-height: 1.25; }
+#daftar a:hover b { text-decoration: underline; text-underline-offset: .2em; }
+</style>
+</head>
+<body>
+<header><a href="./">Selembar</a></header>
+<main>
+<h1>Semua lembar</h1>
+<p>Pengetahuan yang sudah tampil sejak 25 Desember 2026. Lembar esok hari belum ada di sini.</p>
+<div class="cari">
+  <input id="cari" type="search" placeholder="Cari, misalnya gunung" aria-label="Cari lembar" autocomplete="off">
+  <label><input id="simpanan" type="checkbox"> Hanya yang disimpan</label>
+</div>
+<p id="jumlah" role="status"></p>
+<ul id="daftar"><noscript>Aktifkan JavaScript untuk melihat daftarnya.</noscript></ul>
+</main>
+<script type="module">
+import { faktaUntuk, TERBIT } from './facts.js';
+
+const el = id => document.getElementById(id);
+let tersimpan = [];
+try { tersimpan = JSON.parse(localStorage.getItem('simpan')) ?? []; } catch {} // penyimpanan diblokir browser
+
+const kini = new Date(), lembar = [];
+for (let t = new Date(kini.getFullYear(), kini.getMonth(), kini.getDate()); t >= TERBIT; t = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 1)) {
+  const f = faktaUntuk(t), li = document.createElement('li'), a = document.createElement('a'), i = new Image(), w = document.createElement('time'), b = document.createElement('b');
+  w.dateTime = [t.getFullYear(), String(t.getMonth() + 1).padStart(2, '0'), String(t.getDate()).padStart(2, '0')].join('-');
+  w.textContent = t.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  b.textContent = f.judul;
+  Object.assign(i, { loading: 'lazy', alt: '', width: 720, height: 660, src: `gambar/${f.gambar}.png` });
+  a.href = `./#${w.dateTime}`;
+  a.append(i, w, b);
+  li.className = f.wilayah;
+  li.append(a);
+  lembar.push({ li, disimpan: tersimpan.includes(f.gambar), teks: `${f.judul} ${f.isi} ${w.textContent}`.toLowerCase() });
+}
+el('daftar').replaceChildren(...lembar.map(l => l.li));
+
+function saring() {
+  const kata = el('cari').value.toLowerCase().split(/\s+/).filter(Boolean), hanya = el('simpanan').checked;
+  let tampak = 0;
+  for (const l of lembar) if (!(l.li.hidden = !kata.every(k => l.teks.includes(k)) || (hanya && !l.disimpan))) tampak++;
+  el('jumlah').textContent = tampak ? `${tampak} lembar` : hanya && !kata.length ? 'Belum ada yang disimpan. Ketuk tanda hati di lembar yang Anda suka.' : 'Tidak ada yang cocok. Coba kata lain.';
+}
+el('cari').oninput = el('simpanan').onchange = saring;
+saring();
+</script>
+</body>
+</html>

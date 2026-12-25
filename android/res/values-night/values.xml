@@ -1,0 +1,12 @@
+<resources>
+    <!-- Sama dengan tampilan gelap di situs. Gambarnya tetap di atas kertas terang yang diredupkan. -->
+    <color name="layar_kertas">#15181D</color>
+    <color name="layar_tinta">#EEF1F5</color>
+    <color name="layar_gambar">#DDE2E9</color>
+    <color name="layar_merah">#FF6B6B</color>
+    <color name="layar_biru">#86ADFF</color>
+
+    <style name="Selembar" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/layar_tinta</item>
+    </style>
+</resources>

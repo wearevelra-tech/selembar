@@ -3,6 +3,12 @@
     <color name="merah">#C4161C</color>
     <color name="biru">#1746A2</color>
     <color name="tinta">#14181F</color>
+    <!-- Khusus layar aplikasi, dan berganti di values-night. Widget dan notifikasi tetap kertas putih. -->
+    <color name="layar_kertas">#FFFFFF</color>
+    <color name="layar_tinta">#14181F</color>
+    <color name="layar_gambar">#FFFFFF</color>
+    <color name="layar_merah">#C4161C</color>
+    <color name="layar_biru">#1746A2</color>
     <dimen name="sudut">16dp</dimen>
 
     <string name="widget_ket">Satu pengetahuan umum setiap hari</string>
@@ -11,7 +17,7 @@
     <string name="contoh_judul">Gurita punya tiga jantung.</string>
 
     <style name="Selembar" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:colorAccent">@color/tinta</item>
+        <item name="android:colorAccent">@color/layar_tinta</item>
     </style>
     <style name="Judul">
         <item name="android:fontFamily">sans-serif-black</item>
@@ -40,7 +46,7 @@
     </style>
     <style name="Tombol" parent="android:Widget.Material.Button.Borderless">
         <item name="android:background">@drawable/tombol</item>
-        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textColor">@color/layar_tinta</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">16sp</item>
         <item name="android:minHeight">48dp</item>

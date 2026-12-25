@@ -6,6 +6,17 @@
 <title>Selembar: satu pengetahuan umum setiap hari</title>
 <meta name="description" content="Satu pengetahuan umum Indonesia atau dunia setiap hari, lengkap dengan sumbernya.">
 <meta name="theme-color" content="#c4161c">
+<meta property="og:site_name" content="Selembar">
+<meta property="og:locale" content="id_ID">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Selembar: satu pengetahuan umum setiap hari">
+<meta property="og:description" content="Satu pengetahuan umum Indonesia atau dunia setiap hari, lengkap dengan gambar dan sumbernya.">
+<meta property="og:url" content="https://wearevelra-tech.github.io/selembar/">
+<meta property="og:image" content="https://wearevelra-tech.github.io/selembar/f/selembar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="tema.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/192.png">
 <link rel="apple-touch-icon" href="icons/180.png">
@@ -17,10 +28,12 @@
   font-display: swap;
 }
 /* Merah = Indonesia, biru = Dunia. Keduanya tidak pernah bersentuhan: berdampingan, mata cepat lelah. */
-:root { --aksen: #c4161c; --kemarin: #1746a2; --tinta: #14181f; }
+:root { --aksen: #c4161c; --kemarin: #1746a2; --angka: var(--aksen); --tinta: #14181f; --kertas: #fff; --alas: #e9ecf1; }
 :root[data-wilayah="Dunia"] { --aksen: #1746a2; --kemarin: #c4161c; }
+:root[data-gelap] { color-scheme: dark; --angka: #ff6b6b; --tinta: #eef1f5; --kertas: #15181d; --alas: #22272f; }
+:root[data-gelap][data-wilayah="Dunia"] { --angka: #86adff; }
 * { box-sizing: border-box; margin: 0; }
-html { background: #fff; }
+html { background: var(--kertas); }
 body {
   overflow-x: hidden;
   color: var(--tinta);
@@ -41,9 +54,9 @@ header {
   align-items: center;
 }
 nav { display: flex; margin-left: auto; margin-right: -.75rem; }
-nav button { min-width: 2.75rem; height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+button { min-width: 2.75rem; height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 nav button:focus-visible { outline-color: #fff; outline-offset: -4px; }
-nav svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+button svg { display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 nav [hidden] { display: block; visibility: hidden; } /* tombol di sebelahnya tidak bergeser */
 .sobekan { display: block; width: 100%; height: 34px; margin-top: -1px; fill: var(--aksen); }
 
@@ -54,7 +67,7 @@ main {
   padding: clamp(.25rem, 1.5vh, 1.5rem) var(--tepi) 0;
 }
 .tanggal { display: flex; align-items: center; gap: 1.1rem; line-height: 1.35; }
-.tanggal b { color: var(--aksen); font-size: clamp(4rem, min(25vw, 13vh), 9rem); font-weight: 900; line-height: .85; letter-spacing: -.05em; }
+.tanggal b { color: var(--angka); font-size: clamp(4rem, min(25vw, 13vh), 9rem); font-weight: 900; line-height: .85; letter-spacing: -.05em; }
 #hari { display: block; font-weight: 800; white-space: pre-line; }
 .tersembunyi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 h1 {
@@ -68,12 +81,26 @@ h1 {
   overflow-wrap: break-word;
 }
 .isi { max-width: 62ch; line-height: 1.42; }
-.isi p + p { margin-top: .4rem; }
+.isi p + p { margin-top: .15rem; }
+.aksi { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .2rem; font-size: .95rem; }
+.aksi a { margin-right: auto; }
+#bagikan { height: 2.5rem; font-weight: 800; padding: 0 .95rem; border-radius: 2rem; background: var(--aksen); color: #fff; }
+#simpan svg { stroke-width: 2.25; }
+#simpan[aria-pressed="true"] { color: var(--angka); }
+#simpan[aria-pressed="true"] svg { fill: currentColor; }
+#kabar:not(:empty) { flex-basis: 100%; font-weight: 700; }
 /* Berdiri di tepi bawah lembar, sebesar sisa ruangnya. */
 #gambar { display: block; flex: 1 1 0; width: 100%; min-height: 12rem; max-height: 30rem; margin: auto 0 0; padding-top: 1rem; object-fit: contain; object-position: 50% 100%; }
 #gambar[hidden] { display: none; }
-footer { background: #e9ecf1; padding: .7rem var(--tepi) calc(1rem + env(safe-area-inset-bottom)); }
+/* Garis gambarnya gelap, jadi di tampilan gelap gambarnya tetap di atas kertas terang yang diredupkan. */
+[data-gelap] #gambar { background: #dde2e9; border-radius: 1.25rem 1.25rem 0 0; margin-top: .75rem; }
+footer { background: var(--alas); padding: .55rem var(--tepi) calc(1rem + env(safe-area-inset-bottom)); }
+.tautan { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; font-weight: 800; }
+.tautan a, .tautan button { min-height: 2.75rem; display: inline-flex; align-items: center; padding: 0; font-weight: 800; }
+.tautan button { text-decoration: underline; text-underline-offset: .2em; }
+details button { background: var(--tinta); color: var(--kertas); font-weight: 800; padding: 0 1.2rem; border-radius: 6px; margin: .4rem 0; }
 details { max-width: 62ch; }
+details p + p { margin-top: .6rem; }
 summary { cursor: pointer; font-weight: 800; padding: .6rem 0; }
 dt { font-weight: 800; margin-top: .6rem; }
 dd { margin: 0; }
@@ -87,7 +114,7 @@ dd { margin: 0; }
 }
 .aturan { margin-top: .6rem; }
 /* Sudah terpasang: petunjuk pasang tidak diperlukan lagi. */
-@media (display-mode: standalone) { details { display: none; } }
+@media (display-mode: standalone) { #pasang, .tautan [href="#pasang"] { display: none; } }
 
 /* Lembar kemarin lepas saat aplikasi dibuka. */
 @media (prefers-reduced-motion: no-preference) {
@@ -97,7 +124,7 @@ dd { margin: 0; }
     inset: 0;
     display: grid;
     place-items: center;
-    background: #fff;
+    background: var(--kertas);
     border-top: 4rem solid var(--kemarin);
     box-shadow: 0 0 4rem #0006;
     color: var(--kemarin);
@@ -135,23 +162,41 @@ dd { margin: 0; }
   <h1 id="judul" aria-live="polite"><noscript>Aktifkan JavaScript untuk melihat pengetahuan hari ini.</noscript></h1>
   <div class="isi">
     <p id="isi"></p>
-    <p><a id="sumber" target="_blank" rel="noopener"></a></p>
+    <p class="aksi">
+      <a id="sumber" target="_blank" rel="noopener"></a>
+      <button id="simpan" aria-pressed="false" aria-label="Simpan fakta ini"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500C2.500 5.500 4.700 3.500 7.300 3.500C9.300 3.500 11 4.600 12 6.300C13 4.600 14.700 3.500 16.700 3.500C19.300 3.500 21.500 5.500 21.500 8.500C21.500 12 19 15.500 12 20.500Z"/></svg></button>
+      <button id="bagikan">Bagikan</button>
+      <span id="kabar" role="status"></span>
+    </p>
   </div>
   <img id="gambar" alt="" width="720" height="660" hidden>
 </main>
 </div>
 <footer>
-  <details>
+  <div class="tautan">
+    <a href="arsip.html">Semua lembar</a>
+    <a href="#pengingat">Pengingat</a>
+    <a href="#pasang">Pasang</a>
+    <button id="tema">Tampilan</button>
+  </div>
+  <details id="pengingat">
+    <summary>Ingatkan saya setiap hari</summary>
+    <p id="lewat-notifikasi" hidden>Browser akan memberi tahu Anda sekali sehari. Jamnya ditentukan browser, biasanya saat perangkat tersambung ke internet.<br><button id="notifikasi"></button></p>
+    <p>Lewat kalender, di iPhone, iPad, Mac, dan aplikasi kalender lain: fakta hari ini muncul sekitar pukul 07.00 di jam perangkat Anda.</p>
+    <p><a href="webcal://wearevelra-tech.github.io/selembar/selembar.ics">Berlangganan lewat Kalender</a>. Setelah itu, di iPhone buka Kalender, ketuk Kalender di bawah, ketuk tanda info di samping Selembar, lalu pastikan peringatannya menyala.</p>
+    <p>Di Android dan Windows, aplikasi Selembar sudah punya notifikasi harian.</p>
+  </details>
+  <details id="pasang">
     <summary>Pasang di perangkat ini</summary>
     <dl>
       <dt>Android</dt>
-      <dd><a href="Selembar.apk" download>Unduh aplikasi Selembar</a> (1 MB) untuk widget dan notifikasi harian. Buka filenya, lalu izinkan pemasangan dari browser saat diminta. Perlu Android 8 atau lebih baru.</dd>
+      <dd><a href="Selembar.apk" download>Unduh aplikasi Selembar</a> (2 MB) untuk widget dan notifikasi harian. Buka filenya, lalu izinkan pemasangan dari browser saat diminta. Perlu Android 8 atau lebih baru.</dd>
       <dd>Tanpa mengunduh: buka menu browser, lalu pilih Tambahkan ke layar utama atau Instal.</dd>
       <dt>iPhone dan iPad</dt>
       <dd><a href="iphone.html">Pasang widget dan notifikasi harian</a> lewat aplikasi gratis Scriptable. Perlu iOS 17 atau lebih baru.</dd>
       <dd>Tanpa widget: buka menu Bagikan, lalu pilih Tambah ke Layar Utama.</dd>
       <dt>Windows 11</dt>
-      <dd><a href="Selembar.exe" download>Unduh aplikasi Selembar</a> (1 MB) untuk widget desktop, notifikasi harian, dan fakta di layar kunci. Simpan di folder tetap, lalu buka. Karena belum bertanda tangan, Windows bisa memperingatkan: pilih More info, lalu Run anyway.</dd>
+      <dd><a href="Selembar.exe" download>Unduh aplikasi Selembar</a> (2 MB) untuk widget desktop, notifikasi harian, dan fakta di layar kunci. Simpan di folder tetap, lalu buka. Karena belum bertanda tangan, Windows bisa memperingatkan: pilih More info, lalu Run anyway.</dd>
       <dd>Selembar terbuka otomatis saat Windows menyala. Anda bisa mematikannya di menu widget. Di menu yang sama, Anda bisa memasang fakta di layar kunci, yang mengganti gambar layar kunci setiap hari, dan menyembunyikan widget.</dd>
       <dt>Windows dan Mac, di Chrome</dt>
       <dd>Buka menu Lainnya, pilih Transmisikan, simpan, dan bagikan, lalu Instal halaman sebagai aplikasi.</dd>
@@ -159,21 +204,23 @@ dd { margin: 0; }
       <dd>Buka menu File, lalu pilih Tambahkan ke Dock.</dd>
     </dl>
   </details>
-  <p class="aturan"><a href="aturan.html">Aturan dan privasi</a></p>
+  <p class="aturan"><a href="aturan.html">Aturan dan privasi</a> &nbsp; <a id="lapor">Laporkan kesalahan</a></p>
 </footer>
 <script type="module">
-import { faktaUntuk } from './facts.js';
+import { faktaUntuk, TERBIT } from './facts.js';
 
 const el = id => document.getElementById(id);
 const alamatGambar = f => `gambar/${f.gambar}.png`;
 el('gambar').onload = () => { el('gambar').hidden = false; };
 el('gambar').onerror = () => { el('gambar').hidden = true; }; // tanpa internet
-const TERBIT = new Date(2026, 11, 25); // lembar pertama Selembar
-let hariIni, mundur = 0;
+const SITUS = 'https://wearevelra-tech.github.io/selembar/';
+let hariIni, mundur = 0, lembar;
+// Browser tertentu memblokir penyimpanan: situsnya tetap jalan, hanya tidak bisa menyimpan.
+const tersimpan = () => { try { return JSON.parse(localStorage.getItem('simpan')) ?? []; } catch { return []; } };
 
 function tampilkan() {
   const hariLalu = n => new Date(hariIni.getFullYear(), hariIni.getMonth(), hariIni.getDate() - n);
-  const kini = hariLalu(mundur), f = faktaUntuk(kini);
+  const kini = hariLalu(mundur), f = lembar = faktaUntuk(kini);
   el('kini').hidden = el('maju').hidden = mundur === 0;
   el('mundur').hidden = kini <= TERBIT;
   document.documentElement.dataset.wilayah = f.wilayah;
@@ -191,14 +238,21 @@ function tampilkan() {
   // Gambar besok disimpan dari sekarang, supaya tetap ada kalau besok tanpa internet.
   new Image().src = alamatGambar(faktaUntuk(hariLalu(-1)));
   el('sumber').href = f.sumber;
-  el('sumber').textContent = `Sumber: ${new URL(f.sumber).hostname}`;
+  el('sumber').textContent = `Sumber: ${new URL(f.sumber).hostname.replace(/^www\./, '')}`;
+  el('simpan').setAttribute('aria-pressed', tersimpan().includes(f.gambar));
+  el('kabar').textContent = '';
+  el('lapor').href = 'https://github.com/wearevelra-tech/selembar/issues/new?' + new URLSearchParams({ title: `Keliru: ${f.judul}`, body: `Fakta: ${f.judul}\nYang keliru: ` });
 }
 
 function keHariIni() {
   const kini = new Date();
   if (hariIni?.toDateString() === kini.toDateString()) return;
   hariIni = kini;
-  mundur = 0;
+  // Dibuka dari Semua lembar: #2026-12-25
+  const [, y, m, d] = location.hash.match(/^#(\d{4})-(\d\d)-(\d\d)$/) ?? [];
+  const tujuan = y ? new Date(y, m - 1, d) : kini;
+  mundur = tujuan >= TERBIT && tujuan < kini ? Math.round((new Date(kini.getFullYear(), kini.getMonth(), kini.getDate()) - tujuan) / 864e5) : 0;
+  if (y) history.replaceState(null, '', './'); // besok tetap terbuka di hari yang baru
   tampilkan();
 }
 
@@ -219,11 +273,65 @@ addEventListener('touchend', e => {
   if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) geser(x > 0 ? 1 : -1);
 });
 
+el('simpan').onclick = () => {
+  const s = tersimpan(), ada = s.includes(lembar.gambar);
+  try {
+    localStorage.setItem('simpan', JSON.stringify(ada ? s.filter(g => g !== lembar.gambar) : [...s, lembar.gambar]));
+    el('simpan').setAttribute('aria-pressed', !ada);
+    el('kabar').textContent = ada ? '' : 'Tersimpan. Buka lagi lewat Semua lembar.';
+  } catch {
+    el('kabar').textContent = 'Browser ini tidak mengizinkan penyimpanan.';
+  }
+};
+el('bagikan').onclick = async () => {
+  const url = `${SITUS}f/${lembar.gambar}.html`;
+  try {
+    if (navigator.share) return await navigator.share({ title: lembar.judul, text: lembar.judul, url });
+    await navigator.clipboard.writeText(`${lembar.judul}\n${url}`);
+    el('kabar').textContent = 'Tautannya sudah disalin.';
+  } catch (e) {
+    if (e.name !== 'AbortError') el('kabar').textContent = url; // AbortError: pengguna membatalkan
+  }
+};
+for (const a of document.querySelectorAll('.tautan a[href^="#"]')) a.onclick = () => { el(a.hash.slice(1)).open = true; };
+
 keHariIni();
 // Aplikasi yang dibiarkan terbuka tetap berganti lembar setelah tengah malam.
 setInterval(keHariIni, 60_000);
 document.addEventListener('visibilitychange', keHariIni);
-navigator.serviceWorker?.register('sw.js');
+
+if (navigator.serviceWorker) {
+  // Versi baru langsung dipakai. Kunjungan pertama tidak perlu dimuat ulang.
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+  navigator.serviceWorker.register('sw.js');
+  siapkanNotifikasi(await navigator.serviceWorker.ready);
+}
+
+/** Tanpa server: browser membangunkan sw.js secara berkala, dan jadwalnya sudah dititipkan di sini. Baru didukung Chrome dan sejenisnya. */
+async function siapkanNotifikasi(sw) {
+  const izin = sw.periodicSync && await navigator.permissions.query({ name: 'periodic-background-sync' }).catch(() => null);
+  if (izin?.state !== 'granted') return; // belum dipasang sebagai aplikasi, atau browsernya tidak mendukung
+  const nyala = async () => Notification.permission === 'granted' && (await sw.periodicSync.getTags()).includes('harian');
+  const titipkan = async () => {
+    const jadwal = Object.fromEntries(Array.from({ length: 30 }, (_, i) => {
+      const t = new Date(hariIni.getFullYear(), hariIni.getMonth(), hariIni.getDate() + i), { judul, isi } = faktaUntuk(t);
+      return [t.toDateString(), { judul, isi }];
+    }));
+    await (await caches.open('jadwal-selembar')).put('jadwal', new Response(JSON.stringify(jadwal)));
+  };
+  const tulis = async () => { el('notifikasi').textContent = await nyala() ? 'Matikan notifikasi' : 'Nyalakan notifikasi'; };
+  el('notifikasi').onclick = async () => {
+    if (await nyala()) await sw.periodicSync.unregister('harian');
+    else if (await Notification.requestPermission() === 'granted') {
+      await titipkan();
+      await sw.periodicSync.register('harian', { minInterval: 6 * 36e5 });
+    }
+    tulis();
+  };
+  if (await nyala()) await titipkan();
+  await tulis();
+  el('lewat-notifikasi').hidden = false;
+}
 </script>
 </body>
 </html>

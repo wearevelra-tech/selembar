@@ -1,0 +1,17 @@
+name: Uji
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node rakit.mjs
+      - run: node iphone/rakit.mjs
+      - run: node facts.test.mjs
+      - name: Berkas buatan sudah yang terbaru
+        run: git diff --exit-code
