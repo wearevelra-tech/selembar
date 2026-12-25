@@ -1,0 +1,365 @@
+using System;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
+using System.Security;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Markup;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Windows.Threading;
+using Microsoft.Win32;
+using Windows.UI.Notifications;
+using Path = System.IO.Path;
+using XmlDocument = Windows.Data.Xml.Dom.XmlDocument;
+
+[assembly: AssemblyTitle("Selembar")]
+[assembly: AssemblyProduct("Selembar")]
+[assembly: AssemblyDescription("Satu pengetahuan umum setiap hari")]
+[assembly: AssemblyVersion("1.0.0.0")]
+// Tanpa ini WPF memakai aturan lama dan widget buram di monitor kedua.
+[assembly: TargetFramework(".NETFramework,Version=v4.8")]
+
+/// <summary>Widget, notifikasi, dan setelannya. Semua pemicu melewati Segarkan().</summary>
+// shortcut: satu .exe tanpa pemasang dan tanpa tanda tangan; kemas sebagai MSIX bila masuk Microsoft Store.
+class Aplikasi : Application
+{
+    const string Simpanan = @"HKEY_CURRENT_USER\Software\Selembar";
+    const string Mulai = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run";
+    const string IdNotifikasi = "Selembar.Harian", Grup = "fakta"; // tanpa grup, Windows menolak menghapusnya
+    static readonly CultureInfo Indonesia = new CultureInfo("id-ID", false);
+
+    // Tiap baris: wilayah, judul, isi, sumber. Dibuat rakit.mjs dari facts.js.
+    protected readonly string[][] fakta = Teks("fakta.tsv").Split('\n').Select(b => b.Split('\t')).ToArray();
+    Window widget;
+    WindowInteropHelper pegangan;
+    int tampil = -1;
+    bool terkunci;
+
+    [STAThread]
+    static void Main()
+    {
+        // Membuka Selembar lagi (atau versi barunya) menggantikan yang sedang berjalan.
+        var satu = new Mutex(false, @"Local\Selembar");
+        var tutup = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\Selembar.Tutup");
+        if (!Ambil(satu, 0))
+        {
+            tutup.Set();
+            if (!Ambil(satu, 10000)) return;
+        }
+        tutup.Reset();
+
+        var app = new Aplikasi { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        ThreadPool.RegisterWaitForSingleObject(tutup, (s, habis) => app.Dispatcher.BeginInvoke(new Action(app.Shutdown)), null, -1, true);
+        app.Startup += (s, e) => app.Mulailah();
+        app.Run();
+        GC.KeepAlive(satu);
+    }
+
+    static bool Ambil(Mutex m, int tunggu)
+    {
+        try { return m.WaitOne(tunggu); }
+        catch (AbandonedMutexException) { return true; }
+    }
+
+    void Mulailah()
+    {
+        bool pertama = Registry.GetValue(Simpanan, "Notifikasi", null) == null;
+        if (pertama) Simpan("Notifikasi", 1);
+        // Berkasnya bisa saja sudah dipindah sejak terakhir dibuka.
+        if (pertama || BukaOtomatis) BukaOtomatis = true;
+        DaftarkanNotifikasi();
+
+        SystemEvents.SessionSwitch += (s, e) => GantiKunci(e.Reason);
+        SystemEvents.DisplaySettingsChanged += (s, e) => { if (widget != null) Letakkan(); };
+        // Cukup untuk ganti hari, jam yang diubah, dan komputer yang baru bangun dari tidur.
+        var detak = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+        detak.Tick += (s, e) => Segarkan(DateTime.Now);
+        detak.Start();
+        Segarkan(DateTime.Now);
+    }
+
+    protected void Segarkan(DateTime kini)
+    {
+        int hari = Jadwal.Hari(kini);
+        string[] f = Untuk(kini);
+        if (widget == null) BuatWidget();
+        Tempelkan();
+        if (tampil != hari)
+        {
+            tampil = hari;
+            Isi(widget, f, kini);
+            if (terkunci && Notifikasi) Kirim(f, "kunci", true);
+        }
+        if (Notifikasi && Jadwal.PerluKirim(kini, Angka("Jam", 7), Angka("Terkirim", -1)) && Kirim(f, "harian", false))
+        {
+            Simpan("Terkirim", hari);
+            if (terkunci) Hapus("kunci");
+        }
+    }
+
+    protected string[] Untuk(DateTime hari)
+    {
+        return fakta[Jadwal.Hari(hari) % fakta.Length];
+    }
+
+    // ---- Widget ----
+
+    void BuatWidget()
+    {
+        Window w = widget = Muat();
+        tampil = -1;
+
+        pegangan = new WindowInteropHelper(w);
+        Tempelkan();
+        w.SourceInitialized += (s, e) =>
+        {
+            SetWindowLong(pegangan.Handle, GWL_EXSTYLE, GetWindowLong(pegangan.Handle, GWL_EXSTYLE) | WS_EX_TOOLWINDOW);
+            HwndSource.FromHwnd(pegangan.Handle).AddHook(TetapDiBelakang);
+        };
+        // Alt+F4 menutup aplikasi. Kalau Windows yang menghapus jendelanya, widget dibuat lagi di detak berikutnya.
+        w.Closing += (s, e) => Shutdown();
+        w.Closed += (s, e) => widget = null;
+        w.MouseLeftButtonDown += (s, e) =>
+        {
+            if (Mouse.LeftButton != MouseButtonState.Pressed) return; // klik cepat: DragMove akan gagal
+            w.DragMove();
+            Simpan("Kiri", (int)w.Left);
+            Simpan("Atas", (int)w.Top);
+        };
+        PasangMenu(w);
+        w.Show();
+        Letakkan();
+    }
+
+    /// <summary>Dimiliki desktop: selalu di belakang jendela lain, tetapi tetap terlihat saat Win+D.</summary>
+    void Tempelkan()
+    {
+        // Setelah Explorer dimulai ulang, desktopnya jendela baru.
+        IntPtr desktop = FindWindow("Progman", null);
+        if (pegangan.Owner != desktop) pegangan.Owner = desktop;
+    }
+
+    protected static Window Muat()
+    {
+        using (Stream s = Berkas("Widget.xaml")) return (Window)XamlReader.Load(s);
+    }
+
+    protected static void Isi(Window w, string[] f, DateTime hari)
+    {
+        var merah = new SolidColorBrush(Color.FromRgb(0xB5, 0x12, 0x1B));
+        var biru = new SolidColorBrush(Color.FromRgb(0x0B, 0x3B, 0x8F));
+        bool dunia = f[0] == "Dunia";
+        ((Border)w.FindName("Badan")).Background = dunia ? biru : merah;
+        ((Border)w.FindName("Kepala")).Background = ((Shape)w.FindName("Kertas")).Fill = dunia ? merah : biru;
+
+        ((TextBlock)w.FindName("Tanggal")).Text = hari.ToString("dddd, d MMMM yyyy", Indonesia);
+        ((TextBlock)w.FindName("Isi")).Text = f[2];
+        ((Run)w.FindName("NamaSumber")).Text = "Sumber: " + new Uri(f[3]).Host;
+        ((Hyperlink)w.FindName("Sumber")).NavigateUri = new Uri(f[3]);
+
+        // Huruf terbesar yang muat, tanpa membelah kata terpanjang.
+        var judul = (TextBlock)w.FindName("Judul");
+        judul.Text = "";
+        w.UpdateLayout();
+        double lebar = w.Width - judul.Margin.Left - judul.Margin.Right;
+        double tinggi = ((RowDefinition)w.FindName("BarisJudul")).ActualHeight;
+        var huruf = new Typeface(w.FontFamily, FontStyles.Normal, judul.FontWeight, FontStretches.Normal);
+        double ukuran = 36, baris;
+        do
+        {
+            ukuran--;
+            baris = ukuran * 1.15;
+            var t = new FormattedText(f[1], Indonesia, FlowDirection.LeftToRight, huruf, ukuran, Brushes.White,
+                VisualTreeHelper.GetDpi(w).PixelsPerDip) { LineHeight = baris };
+            if (t.MinWidth > lebar) continue;
+            t.MaxTextWidth = lebar;
+            if (t.Height <= tinggi) break;
+        } while (ukuran > 12);
+        judul.FontSize = ukuran;
+        judul.LineHeight = baris;
+        judul.Text = f[1];
+    }
+
+    void Letakkan()
+    {
+        Rect kerja = SystemParameters.WorkArea;
+        double kanan = kerja.Right - widget.Width - 24, atas = kerja.Top + 24;
+        widget.Left = Angka("Kiri", (int)kanan);
+        widget.Top = Angka("Atas", (int)atas);
+        // Monitor tempat widget disimpan sudah dicabut.
+        if (MonitorFromWindow(new WindowInteropHelper(widget).Handle, 0) == IntPtr.Zero)
+        {
+            widget.Left = kanan;
+            widget.Top = atas;
+        }
+    }
+
+    void PasangMenu(Window w)
+    {
+        var menu = (ContextMenu)w.FindName("Menu");
+        var notifikasi = (MenuItem)w.FindName("MenuNotifikasi");
+        var pilihJam = (MenuItem)w.FindName("MenuJam");
+        var mulai = (MenuItem)w.FindName("MenuMulai");
+        for (int i = 0; i < 24; i++)
+        {
+            int jam = i;
+            var m = new MenuItem { Header = jam.ToString("00") + ".00" };
+            m.Click += (s, e) => AturJam(jam, DateTime.Now);
+            pilihJam.Items.Add(m);
+        }
+        menu.Opened += (s, e) =>
+        {
+            notifikasi.IsChecked = pilihJam.IsEnabled = Notifikasi;
+            mulai.IsChecked = BukaOtomatis;
+            for (int i = 0; i < 24; i++) ((MenuItem)pilihJam.Items[i]).IsChecked = i == Angka("Jam", 7);
+        };
+        // Bukan Click: pembaca layar mengubah centang tanpa mengeklik.
+        RoutedEventHandler ubah = (s, e) => { Simpan("Notifikasi", notifikasi.IsChecked ? 1 : 0); Segarkan(DateTime.Now); };
+        notifikasi.Checked += ubah;
+        notifikasi.Unchecked += ubah;
+        mulai.Checked += (s, e) => BukaOtomatis = true;
+        mulai.Unchecked += (s, e) => BukaOtomatis = false;
+        ((MenuItem)w.FindName("MenuTutup")).Click += (s, e) => Shutdown();
+
+        var tombol = (Button)w.FindName("TombolMenu");
+        tombol.Click += (s, e) => { menu.PlacementTarget = tombol; menu.IsOpen = true; };
+        ((Hyperlink)w.FindName("Sumber")).RequestNavigate += (s, e) => Process.Start(e.Uri.AbsoluteUri);
+    }
+
+    // ---- Setelan ----
+
+    static int Angka(string nama, int bawaan)
+    {
+        return Registry.GetValue(Simpanan, nama, null) as int? ?? bawaan;
+    }
+
+    static void Simpan(string nama, int nilai)
+    {
+        Registry.SetValue(Simpanan, nama, nilai);
+    }
+
+    static bool Notifikasi { get { return Angka("Notifikasi", 1) == 1; } }
+
+    void AturJam(int jam, DateTime kini)
+    {
+        Simpan("Jam", jam);
+        // Jam baru masih akan tiba hari ini: kirim lagi pada jam itu. Sudah lewat: mulai besok.
+        Simpan("Terkirim", kini.Hour >= jam ? Jadwal.Hari(kini) : -1);
+    }
+
+    static bool BukaOtomatis
+    {
+        get { return Registry.GetValue(Mulai, "Selembar", null) != null; }
+        set
+        {
+            if (value) Registry.SetValue(Mulai, "Selembar", "\"" + Assembly.GetExecutingAssembly().Location + "\"");
+            else using (RegistryKey k = Registry.CurrentUser.OpenSubKey(Mulai.Substring(Mulai.IndexOf('\\') + 1), true))
+                k.DeleteValue("Selembar", false);
+        }
+    }
+
+    // ---- Notifikasi dan layar kunci ----
+
+    /// <summary>Windows butuh nama dan ikon pengirim sebelum mau menampilkan notifikasi.</summary>
+    static void DaftarkanNotifikasi()
+    {
+        string map = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Selembar");
+        string ikon = Path.Combine(map, "ikon.png");
+        Directory.CreateDirectory(map);
+        using (Stream dari = Berkas("ikon.png"))
+        using (Stream ke = File.Create(ikon)) dari.CopyTo(ke);
+
+        const string kunci = @"HKEY_CURRENT_USER\Software\Classes\AppUserModelId\" + IdNotifikasi;
+        Registry.SetValue(kunci, "DisplayName", "Selembar");
+        Registry.SetValue(kunci, "IconUri", ikon);
+    }
+
+    /// <summary>Layar kunci hanya menampilkan notifikasi yang datang setelah terkunci, jadi fakta dikirim saat itu.</summary>
+    async void GantiKunci(SessionSwitchReason alasan)
+    {
+        if (alasan == SessionSwitchReason.SessionLock)
+        {
+            terkunci = true;
+            await Task.Delay(2000); // tunggu layar kunci tampil
+            if (terkunci && Notifikasi) Kirim(Untuk(DateTime.Now), "kunci", true);
+        }
+        else if (alasan == SessionSwitchReason.SessionUnlock)
+        {
+            terkunci = false;
+            Hapus("kunci");
+        }
+    }
+
+    static bool Kirim(string[] f, string tanda, bool senyap)
+    {
+        try
+        {
+            var x = new XmlDocument();
+            x.LoadXml("<toast activationType='protocol' launch='" + SecurityElement.Escape(f[3]) + "'>"
+                + "<visual><binding template='ToastGeneric'><text hint-maxLines='2'>" + SecurityElement.Escape(f[1])
+                + "</text><text>" + SecurityElement.Escape(f[2]) + "</text></binding></visual>"
+                + (senyap ? "<audio silent='true'/>" : "") + "</toast>");
+            ToastNotificationManager.CreateToastNotifier(IdNotifikasi).Show(
+                new ToastNotification(x) { Tag = tanda, Group = Grup, ExpirationTime = DateTime.Today.AddDays(1) });
+            return true;
+        }
+        catch (Exception e) // layanan notifikasi mati: widget tetap jalan, dicoba lagi di detak berikutnya
+        {
+            Trace.WriteLine(e);
+            return false;
+        }
+    }
+
+    static void Hapus(string tanda)
+    {
+        try { ToastNotificationManager.History.Remove(tanda, Grup, IdNotifikasi); }
+        catch (Exception e) { Trace.WriteLine(e); }
+    }
+
+    // ---- Berkas di dalam .exe dan Windows ----
+
+    static Stream Berkas(string nama)
+    {
+        return Assembly.GetExecutingAssembly().GetManifestResourceStream(nama);
+    }
+
+    static string Teks(string nama)
+    {
+        using (var r = new StreamReader(Berkas(nama))) return r.ReadToEnd();
+    }
+
+    static IntPtr TetapDiBelakang(IntPtr h, int pesan, IntPtr w, IntPtr l, ref bool selesai)
+    {
+        if (pesan == WM_WINDOWPOSCHANGING)
+        {
+            var p = (WINDOWPOS)Marshal.PtrToStructure(l, typeof(WINDOWPOS));
+            p.setelah = HWND_BOTTOM;
+            p.tanda = p.tanda & ~SWP_NOZORDER | SWP_NOOWNERZORDER;
+            Marshal.StructureToPtr(p, l, false);
+        }
+        return IntPtr.Zero;
+    }
+
+    const int GWL_EXSTYLE = -20, WS_EX_TOOLWINDOW = 0x80, WM_WINDOWPOSCHANGING = 0x46;
+    const uint SWP_NOZORDER = 4, SWP_NOOWNERZORDER = 0x200;
+    static readonly IntPtr HWND_BOTTOM = new IntPtr(1);
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct WINDOWPOS { public IntPtr jendela, setelah; public int x, y, lebar, tinggi; public uint tanda; }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string kelas, string judul);
+    [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h, int i);
+    [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h, int i, int nilai);
+    [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr h, uint kalauTidakAda);
+}

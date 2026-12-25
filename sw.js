@@ -15,8 +15,8 @@ self.addEventListener('activate', e => {
 // Tampilkan dari cache, lalu perbarui di latar: fakta baru muncul saat dibuka berikutnya.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  // APK selalu dari jaringan, supaya yang terunduh versi terbaru.
-  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.apk')) return;
+  // Aplikasi selalu dari jaringan, supaya yang terunduh versi terbaru.
+  if (e.request.method !== 'GET' || url.origin !== location.origin || /\.(apk|exe)$/.test(url.pathname)) return;
   url.search = ''; // tautan ber-parameter memakai salinan yang sama
   const jaringan = fetch(e.request).then(async res => {
     if (res.ok) await (await caches.open(CACHE)).put(url.href, res.clone());
