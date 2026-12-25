@@ -8,8 +8,10 @@
     <ContextMenu x:Name="Menu">
       <MenuItem x:Name="MenuNotifikasi" Header="Notifikasi setiap hari" IsCheckable="True"/>
       <MenuItem x:Name="MenuJam" Header="Jam notifikasi"/>
+      <MenuItem x:Name="MenuKunci" Header="Fakta di layar kunci" IsCheckable="True"/>
       <MenuItem x:Name="MenuMulai" Header="Buka saat Windows menyala" IsCheckable="True"/>
       <Separator/>
+      <MenuItem x:Name="MenuSembunyi" Header="Sembunyikan widget" ToolTip="Layar kunci dan notifikasi tetap jalan. Buka Selembar lagi untuk menampilkannya."/>
       <MenuItem x:Name="MenuTutup" Header="Tutup Selembar"/>
     </ContextMenu>
   </Window.ContextMenu>

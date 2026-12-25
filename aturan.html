@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aturan dan privasi Selembar</title>
+<meta name="description" content="Cara kerja Selembar, data yang disimpan, apa yang diubah di perangkat Anda, dan cara menghapusnya.">
+<meta name="theme-color" content="#c4161c">
+<link rel="icon" href="icons/192.png">
+<style>
+@font-face {
+  font-family: "Inter Tight";
+  src: url("font.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { --aksen: #c4161c; --tinta: #14181f; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #fff; }
+body {
+  color: var(--tinta);
+  font: 500 1.125rem/1.6 "Inter Tight", system-ui, sans-serif;
+  --tepi: clamp(1.25rem, 5vw, 5rem);
+}
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+header {
+  background: var(--aksen);
+  color: #fff;
+  padding: calc(.9rem + env(safe-area-inset-top)) var(--tepi) .35rem;
+  font-weight: 800;
+}
+header a { text-decoration: none; }
+header :focus-visible { outline-color: #fff; }
+svg { display: block; width: 100%; height: 24px; margin-top: -1px; fill: var(--aksen); }
+main { max-width: 46rem; padding: 1rem var(--tepi) calc(3rem + env(safe-area-inset-bottom)); box-sizing: content-box; }
+h1 { font-size: clamp(2.25rem, 9vw, 4rem); font-weight: 850; line-height: 1.08; letter-spacing: -.02em; margin-bottom: 1rem; }
+h2 { font-size: 1.6rem; font-weight: 850; line-height: 1.2; letter-spacing: -.01em; margin: 2.75rem 0 .75rem; }
+h3 { font-size: 1.125rem; font-weight: 800; margin: 1.25rem 0 .35rem; }
+p + p, ol + p { margin-top: .75rem; }
+ul { padding-left: 1.3rem; }
+ol { padding-left: 1.7rem; }
+li + li { margin-top: .4rem; }
+li::marker { color: var(--aksen); font-weight: 800; }
+code { font: 500 .95em/1 Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header><a href="./">Selembar</a></header>
+<svg viewBox="0 0 479 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0V13.5L9.3,12 16.1,9.9 20.3,9.3 24.8,10.5 29.7,9.1 41.4,9.6 53.4,8.4 59.7,6 66.1,8.4 74.7,9.9 83.1,7.5 88.7,9.6 95.1,10.5 101.4,12.8 107.3,13.1 118.4,14.1 130.5,12.3 140.6,10.8 144.8,12.5 153.4,14 163,14.9 170.6,17.3 178.4,16.6 188.1,18.7 198.8,16.4 208.2,13.9 213.4,11.3 223.7,9.9 230.8,12 238.3,13.7 249,14.8 256.3,15 268.1,12.1 273.9,11.4 282.6,9.7 290,10.3 301.8,11.6 310.8,12 322.1,15 332.6,13.7 337.3,13.9 341.6,12.6 348.3,10.2 353.4,9 357.4,11.8 362.5,10.4 369.3,9.6 381.5,9.3 386,7.4 392,9.5 396,12.8 401.1,12.4 409.3,16.4 418.9,14.3 424.1,16 434.5,14.5 445.1,18.1 455.7,19.3 461.4,18.5 465.4,15.6 471.4,17.6 479,19.8V0Z"/></svg>
+<main>
+<h1>Aturan dan privasi</h1>
+<p>Berlaku untuk situs Selembar, aplikasi Android 1.1, dan aplikasi Windows 1.3. Terakhir diubah <time datetime="2026-12-25">25 Desember 2026</time>.</p>
+
+<h2>Ringkasnya</h2>
+<ul>
+  <li>Selembar gratis, tanpa akun, tanpa iklan, dan tanpa pelacak.</li>
+  <li>Selembar tidak mengumpulkan data Anda.</li>
+  <li>Semua yang diubah di perangkat Anda tertulis di halaman ini, lengkap dengan cara menghapusnya.</li>
+  <li>Setiap fakta punya tautan sumber. Kalau ada yang keliru, Anda bisa melaporkannya.</li>
+</ul>
+
+<h2>Cara kerja fakta harian</h2>
+<ul>
+  <li>Ada satu fakta setiap hari, sama untuk semua orang pada tanggal yang sama.</li>
+  <li>Lembarnya berganti tengah malam menurut jam perangkat Anda. Setelah semua fakta tampil, daftarnya berulang.</li>
+  <li>Merah menandai pengetahuan Indonesia, biru menandai pengetahuan dunia.</li>
+  <li>Di aplikasi, notifikasi datang sekali sehari sekitar pukul 07.00. Jamnya bisa diganti, dan notifikasinya bisa dimatikan.</li>
+  <li>Notifikasi bisa terlambat. Android dapat menundanya sampai sekitar satu jam, dan mode Jangan Ganggu dapat menahannya.</li>
+</ul>
+
+<h2>Data Anda</h2>
+<ul>
+  <li>Aplikasi Android tidak punya izin internet, jadi tidak bisa mengirim apa pun.</li>
+  <li>Aplikasi Windows tidak memuat kode untuk mengirim data ke internet.</li>
+  <li>Keduanya hanya menyimpan setelan, misalnya jam notifikasi dan letak widget, di perangkat Anda sendiri.</li>
+  <li>Situs ini tidak memakai cookie atau pelacak. Browser menyimpan salinan halamannya supaya tetap bisa dibuka tanpa internet.</li>
+  <li>Situs ini ditempatkan di GitHub Pages. GitHub mencatat alamat IP pengunjung untuk keamanan, sesuai <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">pernyataan privasi GitHub</a>.</li>
+  <li>Tautan sumber membuka situs lain, yang punya aturannya sendiri.</li>
+</ul>
+
+<h2>Yang diubah di perangkat Anda</h2>
+<h3>Android</h3>
+<ul>
+  <li>Selembar memakai izin notifikasi. Anda boleh menolak atau mencabutnya.</li>
+  <li>Selembar berjalan sebentar setelah HP dinyalakan, untuk memasang lagi jadwal hariannya.</li>
+  <li>Widget hanya muncul kalau Anda memasangnya.</li>
+</ul>
+<h3>Windows</h3>
+<ul>
+  <li>Selembar tidak meminta hak administrator.</li>
+  <li>Sejak pertama dibuka, Selembar terbuka otomatis saat Windows menyala. Anda bisa mematikannya di menu widget.</li>
+  <li>Widgetnya tampil di desktop dan bisa disembunyikan.</li>
+  <li>Fakta di layar kunci awalnya mati. Kalau Anda menyalakannya, gambar layar kunci diganti setiap hari.</li>
+  <li>Kalau dimatikan lagi, gambar sebelumnya dikembalikan. Kalau sebelumnya Anda memakai Windows Spotlight atau tayangan slide, yang kembali adalah gambar bawaan Windows.</li>
+</ul>
+
+<h2>Peringatan saat memasang</h2>
+<p>Kedua aplikasi diunduh langsung dari situs ini, bukan dari Play Store atau Microsoft Store. Aplikasi Windows juga belum bertanda tangan. Karena itu, HP atau komputer Anda bisa menampilkan peringatan.</p>
+<p>Unduh Selembar hanya dari <a href="./">wearevelra-tech.github.io/selembar</a>. Kalau ragu, jangan lanjutkan. Anda juga bisa memeriksa <a href="https://github.com/wearevelra-tech/selembar">kode sumbernya di GitHub</a>.</p>
+<p>Aplikasinya tidak memperbarui diri. Versi baru perlu Anda unduh lagi dari situs ini.</p>
+
+<h2>Cara menghapus</h2>
+<h3>Android</h3>
+<p>Copot seperti aplikasi lain. Setelannya ikut terhapus.</p>
+<h3>Windows</h3>
+<ol>
+  <li>Buka <code>Selembar.exe</code> supaya widget dan menunya tampil.</li>
+  <li>Di menu, hilangkan centang Fakta di layar kunci dan Buka saat Windows menyala.</li>
+  <li>Pilih Tutup Selembar, lalu hapus <code>Selembar.exe</code>.</li>
+</ol>
+<p>Yang tersisa hanya setelan kecil di registri dan folder <code>%LOCALAPPDATA%\Selembar</code>. Folder itu boleh dihapus.</p>
+<h3>Situs yang dipasang sebagai aplikasi</h3>
+<p>Copot dari perangkat Anda, lalu hapus data situs ini di setelan browser.</p>
+
+<h2>Kebenaran isi</h2>
+<p>Faktanya ditulis ulang dari halaman sumber yang ditautkan, yang saat ini semuanya Wikipedia. Halaman sumber bisa berubah atau keliru. Periksa lagi sebelum memakainya untuk tugas, berita, atau keputusan penting.</p>
+<p>Selembar tidak berafiliasi dengan Wikipedia.</p>
+<p>Menemukan fakta yang keliru atau aplikasi yang bermasalah? <a href="https://github.com/wearevelra-tech/selembar/issues">Laporkan di GitHub</a>. Anda perlu akun GitHub, dan laporannya bisa dibaca semua orang, jadi jangan sertakan data pribadi.</p>
+
+<h2>Ketentuan pakai</h2>
+<ul>
+  <li>Anda boleh memasang dan memakai Selembar secara gratis, dan membagikan tautan situs ini.</li>
+  <li>Selembar diberikan apa adanya, tanpa jaminan selalu tersedia, bebas kesalahan, atau cocok untuk setiap perangkat.</li>
+  <li>Huruf di situs ini, Inter Tight, memakai <a href="lisensi/inter-tight.txt">SIL Open Font License</a>.</li>
+  <li>Aturan ini bisa berubah mengikuti aplikasinya. Tanggal perubahan terakhir tertulis di atas, dan <a href="https://github.com/wearevelra-tech/selembar/commits/main/aturan.html">riwayatnya ada di GitHub</a>.</li>
+</ul>
+</main>
+</body>
+</html>

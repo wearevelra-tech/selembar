@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -16,9 +15,12 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using Microsoft.Win32;
+using Windows.Storage;
+using Windows.System.UserProfile;
 using Windows.UI.Notifications;
 using Path = System.IO.Path;
 using XmlDocument = Windows.Data.Xml.Dom.XmlDocument;
@@ -26,7 +28,7 @@ using XmlDocument = Windows.Data.Xml.Dom.XmlDocument;
 [assembly: AssemblyTitle("Selembar")]
 [assembly: AssemblyProduct("Selembar")]
 [assembly: AssemblyDescription("Satu pengetahuan umum setiap hari")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
 // Tanpa ini WPF memakai aturan lama dan widget buram di monitor kedua.
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
@@ -36,18 +38,19 @@ class Aplikasi : Application
 {
     const string Simpanan = @"HKEY_CURRENT_USER\Software\Selembar";
     const string Mulai = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run";
-    const string IdNotifikasi = "Selembar.Harian", Grup = "fakta"; // tanpa grup, Windows menolak menghapusnya
+    const string Diam = "/diam"; // dibuka oleh Windows saat menyala
+    const string IdNotifikasi = "Selembar.Harian";
+    static readonly string Map = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Selembar");
     static readonly CultureInfo Indonesia = new CultureInfo("id-ID", false);
 
     // Tiap baris: wilayah, judul, isi, sumber. Dibuat rakit.mjs dari facts.js.
     protected readonly string[][] fakta = Teks("fakta.tsv").Split('\n').Select(b => b.Split('\t')).ToArray();
     Window widget;
     WindowInteropHelper pegangan;
-    int tampil = -1;
-    bool terkunci;
+    int tampil = -1, hariKunci = -1;
 
     [STAThread]
-    static void Main()
+    static void Main(string[] perintah)
     {
         // Membuka Selembar lagi (atau versi barunya) menggantikan yang sedang berjalan.
         var satu = new Mutex(false, @"Local\Selembar");
@@ -58,6 +61,8 @@ class Aplikasi : Application
             if (!Ambil(satu, 10000)) return;
         }
         tutup.Reset();
+        // Dibuka sendiri oleh pengguna: tampilkan lagi widget yang disembunyikan.
+        if (!perintah.Contains(Diam)) Simpan("Widget", 1);
 
         var app = new Aplikasi { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         ThreadPool.RegisterWaitForSingleObject(tutup, (s, habis) => app.Dispatcher.BeginInvoke(new Action(app.Shutdown)), null, -1, true);
@@ -80,8 +85,7 @@ class Aplikasi : Application
         if (pertama || BukaOtomatis) BukaOtomatis = true;
         DaftarkanNotifikasi();
 
-        SystemEvents.SessionSwitch += (s, e) => GantiKunci(e.Reason);
-        SystemEvents.DisplaySettingsChanged += (s, e) => { if (widget != null) Letakkan(); };
+        SystemEvents.DisplaySettingsChanged += (s, e) => { if (WidgetTampak && widget != null) Letakkan(); };
         // Cukup untuk ganti hari, jam yang diubah, dan komputer yang baru bangun dari tidur.
         var detak = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
         detak.Tick += (s, e) => Segarkan(DateTime.Now);
@@ -95,17 +99,17 @@ class Aplikasi : Application
         string[] f = Untuk(kini);
         if (widget == null) BuatWidget();
         Tempelkan();
-        if (tampil != hari)
+        if (WidgetTampak && tampil != hari)
         {
             tampil = hari;
-            Isi(widget, f, kini);
-            if (terkunci && Notifikasi) Kirim(f, "kunci", true);
+            Isi(widget, f, kini, 27);
         }
-        if (Notifikasi && Jadwal.PerluKirim(kini, Angka("Jam", 7), Angka("Terkirim", -1)) && Kirim(f, "harian", false))
+        if (LayarKunci && hariKunci != hari)
         {
-            Simpan("Terkirim", hari);
-            if (terkunci) Hapus("kunci");
+            hariKunci = hari;
+            Coba(() => GantiLayarKunci(GambarLayarKunci(f, kini)));
         }
+        if (Notifikasi && Jadwal.PerluKirim(kini, Angka("Jam", 7), Angka("Terkirim", -1)) && Kirim(f)) Simpan("Terkirim", hari);
     }
 
     protected string[] Untuk(DateTime hari)
@@ -117,7 +121,7 @@ class Aplikasi : Application
 
     void BuatWidget()
     {
-        Window w = widget = Muat();
+        Window w = widget = (Window)Muat("Widget.xaml");
         tampil = -1;
 
         pegangan = new WindowInteropHelper(w);
@@ -138,6 +142,7 @@ class Aplikasi : Application
             Simpan("Atas", (int)w.Top);
         };
         PasangMenu(w);
+        if (!WidgetTampak) return; // layar kunci dan notifikasi tetap jalan
         w.Show();
         Letakkan();
     }
@@ -150,12 +155,13 @@ class Aplikasi : Application
         if (pegangan.Owner != desktop) pegangan.Owner = desktop;
     }
 
-    protected static Window Muat()
+    protected static FrameworkElement Muat(string nama)
     {
-        using (Stream s = Berkas("Widget.xaml")) return (Window)XamlReader.Load(s);
+        using (Stream s = Berkas(nama)) return (FrameworkElement)XamlReader.Load(s);
     }
 
-    protected static void Isi(Window w, string[] f, DateTime hari)
+    /// <summary>Mengisi widget atau gambar layar kunci: nama bagiannya sama.</summary>
+    protected static void Isi(FrameworkElement w, string[] f, DateTime hari, double ukuran)
     {
         // Satu warna per lembar: merah dan biru yang berdampingan melelahkan mata.
         var aksen = new SolidColorBrush(f[0] == "Dunia" ? Color.FromRgb(0x17, 0x46, 0xA2) : Color.FromRgb(0xC4, 0x16, 0x1C));
@@ -173,20 +179,20 @@ class Aplikasi : Application
         var judul = (TextBlock)w.FindName("Judul");
         judul.Text = "";
         w.UpdateLayout();
-        double lebar = w.Width - 2 - judul.Margin.Left - judul.Margin.Right; // 2 = garis tepi
+        double lebar = ((FrameworkElement)judul.Parent).ActualWidth - judul.Margin.Left - judul.Margin.Right;
         double tinggi = ((RowDefinition)w.FindName("BarisJudul")).ActualHeight;
-        var huruf = new Typeface(w.FontFamily, FontStyles.Normal, judul.FontWeight, FontStretches.Normal);
-        double ukuran = 28, baris;
-        do
+        var huruf = new Typeface(judul.FontFamily, FontStyles.Normal, judul.FontWeight, FontStretches.Normal);
+        double baris;
+        for (; ; ukuran--)
         {
-            ukuran--;
             baris = ukuran * 1.15;
             var t = new FormattedText(teks, Indonesia, FlowDirection.LeftToRight, huruf, ukuran, Brushes.White,
                 VisualTreeHelper.GetDpi(w).PixelsPerDip) { LineHeight = baris };
+            if (ukuran <= 12) break;
             if (t.MinWidth > lebar) continue;
             t.MaxTextWidth = lebar;
             if (t.Height <= tinggi) break;
-        } while (ukuran > 12);
+        }
         judul.FontSize = ukuran;
         judul.LineHeight = baris;
         judul.Text = teks;
@@ -212,6 +218,7 @@ class Aplikasi : Application
         var notifikasi = (MenuItem)w.FindName("MenuNotifikasi");
         var pilihJam = (MenuItem)w.FindName("MenuJam");
         var mulai = (MenuItem)w.FindName("MenuMulai");
+        var kunci = (MenuItem)w.FindName("MenuKunci");
         for (int i = 0; i < 24; i++)
         {
             int jam = i;
@@ -223,6 +230,7 @@ class Aplikasi : Application
         {
             notifikasi.IsChecked = pilihJam.IsEnabled = Notifikasi;
             mulai.IsChecked = BukaOtomatis;
+            kunci.IsChecked = LayarKunci;
             for (int i = 0; i < 24; i++) ((MenuItem)pilihJam.Items[i]).IsChecked = i == Angka("Jam", 7);
         };
         // Bukan Click: pembaca layar mengubah centang tanpa mengeklik.
@@ -231,6 +239,9 @@ class Aplikasi : Application
         notifikasi.Unchecked += ubah;
         mulai.Checked += (s, e) => BukaOtomatis = true;
         mulai.Unchecked += (s, e) => BukaOtomatis = false;
+        kunci.Checked += (s, e) => { if (!LayarKunci) NyalakanLayarKunci(); };
+        kunci.Unchecked += (s, e) => { if (LayarKunci) KembalikanLayarKunci(); };
+        ((MenuItem)w.FindName("MenuSembunyi")).Click += (s, e) => { Simpan("Widget", 0); w.Hide(); };
         ((MenuItem)w.FindName("MenuTutup")).Click += (s, e) => Shutdown();
 
         var tombol = (Button)w.FindName("TombolMenu");
@@ -250,6 +261,8 @@ class Aplikasi : Application
         Registry.SetValue(Simpanan, nama, nilai);
     }
 
+    static bool WidgetTampak { get { return Angka("Widget", 1) == 1; } }
+
     static bool Notifikasi { get { return Angka("Notifikasi", 1) == 1; } }
 
     void AturJam(int jam, DateTime kini)
@@ -264,20 +277,83 @@ class Aplikasi : Application
         get { return Registry.GetValue(Mulai, "Selembar", null) != null; }
         set
         {
-            if (value) Registry.SetValue(Mulai, "Selembar", "\"" + Assembly.GetExecutingAssembly().Location + "\"");
+            if (value) Registry.SetValue(Mulai, "Selembar", "\"" + Assembly.GetExecutingAssembly().Location + "\" " + Diam);
             else using (RegistryKey k = Registry.CurrentUser.OpenSubKey(Mulai.Substring(Mulai.IndexOf('\\') + 1), true))
                 k.DeleteValue("Selembar", false);
         }
     }
 
-    // ---- Notifikasi dan layar kunci ----
+    // ---- Layar kunci ----
+    // Gambar, bukan notifikasi: mode Jangan Ganggu bisa menyala saat komputer dikunci dan menahan notifikasi.
+
+    static bool LayarKunci { get { return Angka("LayarKunci", 0) == 1; } }
+
+    void NyalakanLayarKunci()
+    {
+        // shortcut: Spotlight dan slide show tidak punya berkas asal; saat dimatikan, kembalinya ke gambar bawaan Windows.
+        Uri asal = LockScreen.OriginalImageFile;
+        Registry.SetValue(Simpanan, "GambarAsal", asal != null && asal.IsFile ? asal.LocalPath : "");
+        Simpan("LayarKunci", 1);
+        hariKunci = -1;
+        Segarkan(DateTime.Now);
+    }
+
+    void KembalikanLayarKunci()
+    {
+        Simpan("LayarKunci", 0);
+        var asal = Registry.GetValue(Simpanan, "GambarAsal", "") as string;
+        if (!File.Exists(asal)) asal = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), @"Web\Screen\img100.jpg");
+        Coba(() => GantiLayarKunci(asal));
+    }
+
+    void GantiLayarKunci(string gambar)
+    {
+        // Tanpa await: kompilator bawaan Windows tidak mengenalinya untuk API ini.
+        StorageFile.GetFileFromPathAsync(gambar).Completed = (buka, s1) => Coba(() =>
+            LockScreen.SetImageFileAsync(buka.GetResults()).Completed = (pasang, s2) => Coba(pasang.GetResults));
+    }
+
+    /// <summary>Windows belum siap atau berkasnya terkunci: dicoba lagi di detak berikutnya.</summary>
+    void Coba(Action kerja)
+    {
+        try { kerja(); }
+        catch (Exception e)
+        {
+            Trace.WriteLine(e);
+            hariKunci = -1;
+        }
+    }
+
+    protected string GambarLayarKunci(string[] f, DateTime hari)
+    {
+        double skala = VisualTreeHelper.GetDpi(widget).DpiScaleX;
+        int lebar = (int)Math.Round(SystemParameters.PrimaryScreenWidth * skala), tinggi = (int)Math.Round(SystemParameters.PrimaryScreenHeight * skala);
+
+        // Digambar setinggi 1080, lalu dibesarkan ke ukuran layar.
+        FrameworkElement k = Muat("LayarKunci.xaml");
+        var ukuran = new Size(1080.0 * lebar / tinggi, 1080);
+        ((System.Windows.Shapes.Path)k.FindName("Kertas")).Data = ((System.Windows.Shapes.Path)widget.FindName("Kertas")).Data;
+        k.Measure(ukuran);
+        k.Arrange(new Rect(ukuran));
+        Isi(k, f, hari, 84);
+        k.UpdateLayout();
+
+        var gambar = new RenderTargetBitmap(lebar, tinggi, 96.0 * tinggi / 1080, 96.0 * tinggi / 1080, PixelFormats.Pbgra32);
+        gambar.Render(k);
+        var png = new PngBitmapEncoder();
+        png.Frames.Add(BitmapFrame.Create(gambar));
+        string berkas = Path.Combine(Map, "layar-kunci.png");
+        using (Stream s = File.Create(berkas)) png.Save(s);
+        return berkas;
+    }
+
+    // ---- Notifikasi ----
 
     /// <summary>Windows butuh nama dan ikon pengirim sebelum mau menampilkan notifikasi.</summary>
     static void DaftarkanNotifikasi()
     {
-        string map = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Selembar");
-        string ikon = Path.Combine(map, "ikon.png");
-        Directory.CreateDirectory(map);
+        string ikon = Path.Combine(Map, "ikon.png");
+        Directory.CreateDirectory(Map);
         using (Stream dari = Berkas("ikon.png"))
         using (Stream ke = File.Create(ikon)) dari.CopyTo(ke);
 
@@ -286,33 +362,16 @@ class Aplikasi : Application
         Registry.SetValue(kunci, "IconUri", ikon);
     }
 
-    /// <summary>Layar kunci hanya menampilkan notifikasi yang datang setelah terkunci, jadi fakta dikirim saat itu.</summary>
-    async void GantiKunci(SessionSwitchReason alasan)
-    {
-        if (alasan == SessionSwitchReason.SessionLock)
-        {
-            terkunci = true;
-            await Task.Delay(2000); // tunggu layar kunci tampil
-            if (terkunci && Notifikasi) Kirim(Untuk(DateTime.Now), "kunci", true);
-        }
-        else if (alasan == SessionSwitchReason.SessionUnlock)
-        {
-            terkunci = false;
-            Hapus("kunci");
-        }
-    }
-
-    static bool Kirim(string[] f, string tanda, bool senyap)
+    static bool Kirim(string[] f)
     {
         try
         {
             var x = new XmlDocument();
             x.LoadXml("<toast activationType='protocol' launch='" + SecurityElement.Escape(f[3]) + "'>"
                 + "<visual><binding template='ToastGeneric'><text hint-maxLines='2'>" + SecurityElement.Escape(f[1])
-                + "</text><text>" + SecurityElement.Escape(f[2]) + "</text></binding></visual>"
-                + (senyap ? "<audio silent='true'/>" : "") + "</toast>");
+                + "</text><text>" + SecurityElement.Escape(f[2]) + "</text></binding></visual></toast>");
             ToastNotificationManager.CreateToastNotifier(IdNotifikasi).Show(
-                new ToastNotification(x) { Tag = tanda, Group = Grup, ExpirationTime = DateTime.Today.AddDays(1) });
+                new ToastNotification(x) { Tag = "harian", ExpirationTime = DateTime.Today.AddDays(1) });
             return true;
         }
         catch (Exception e) // layanan notifikasi mati: widget tetap jalan, dicoba lagi di detak berikutnya
@@ -320,12 +379,6 @@ class Aplikasi : Application
             Trace.WriteLine(e);
             return false;
         }
-    }
-
-    static void Hapus(string tanda)
-    {
-        try { ToastNotificationManager.History.Remove(tanda, Grup, IdNotifikasi); }
-        catch (Exception e) { Trace.WriteLine(e); }
     }
 
     // ---- Berkas di dalam .exe dan Windows ----

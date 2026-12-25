@@ -33,9 +33,9 @@ writeFileSync('build/ikon.ico', Buffer.concat([kepala, png]));
 const pustaka = [
   ...['PresentationFramework', 'PresentationCore', 'WindowsBase'].map(n => join(net, 'WPF', `${n}.dll`)),
   ...['System.Xaml', 'System.Runtime', 'System.Runtime.WindowsRuntime', 'System.Runtime.InteropServices.WindowsRuntime'].map(n => join(net, `${n}.dll`)),
-  ...['Foundation', 'UI', 'Data'].map(n => join(win, 'System32/WinMetadata', `Windows.${n}.winmd`)),
+  ...['Foundation', 'UI', 'Data', 'Storage', 'System'].map(n => join(win, 'System32/WinMetadata', `Windows.${n}.winmd`)),
 ];
 csc('/target:winexe', '/out:build\\Selembar.exe', '/win32icon:build\\ikon.ico', '/win32manifest:Selembar.manifest',
-  '/resource:build\\fakta.tsv,fakta.tsv', '/resource:src\\Widget.xaml,Widget.xaml', '/resource:..\\icons\\192.png,ikon.png',
+  '/resource:build\\fakta.tsv,fakta.tsv', '/resource:src\\Widget.xaml,Widget.xaml', '/resource:src\\LayarKunci.xaml,LayarKunci.xaml', '/resource:..\\icons\\192.png,ikon.png',
   ...pustaka.map(p => `/reference:${p}`), ...readdirSync('src').filter(f => f.endsWith('.cs')).map(f => `src\\${f}`));
 console.log(`Jadi: windows/build/Selembar.exe (${Math.round(readFileSync('build/Selembar.exe').length / 1024)} KB)`);

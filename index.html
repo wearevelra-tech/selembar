@@ -70,12 +70,13 @@ dt { font-weight: 800; margin-top: .6rem; }
 dd { margin: 0; }
 /* Layar lebar: angka tanggal mengisi sisi kanan. */
 @media (min-width: 900px) and (min-height: 560px) {
-  main { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) auto; column-gap: 4vw; }
+  main { display: grid; grid-template: auto 1fr auto auto / minmax(0, 1fr) auto; column-gap: 4vw; }
   .tanggal { grid-area: 1 / 2 / -1; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: 1.5rem; text-align: right; }
   .tanggal b { font-size: min(34vw, 60vh); }
   h1 { font-size: min(5.2vw, 9.5vh, 5.5rem); }
   .isi { align-self: end; }
 }
+.aturan { margin-top: .6rem; }
 /* Sudah terpasang: petunjuk pasang tidak diperlukan lagi. */
 @media (display-mode: standalone) { details { display: none; } }
 
@@ -129,14 +130,15 @@ dd { margin: 0; }
       <dt>iPhone dan iPad</dt>
       <dd>Buka menu Bagikan, lalu pilih Tambah ke Layar Utama.</dd>
       <dt>Windows 11</dt>
-      <dd><a href="Selembar.exe" download>Unduh aplikasi Selembar</a> (46 KB) untuk widget desktop dan notifikasi harian. Simpan di folder tetap, lalu buka. Karena belum bertanda tangan, Windows bisa memperingatkan: pilih More info, lalu Run anyway.</dd>
-      <dd>Selembar terbuka otomatis saat Windows menyala. Anda bisa mematikannya di menu widget.</dd>
+      <dd><a href="Selembar.exe" download>Unduh aplikasi Selembar</a> (50 KB) untuk widget desktop, notifikasi harian, dan fakta di layar kunci. Simpan di folder tetap, lalu buka. Karena belum bertanda tangan, Windows bisa memperingatkan: pilih More info, lalu Run anyway.</dd>
+      <dd>Selembar terbuka otomatis saat Windows menyala. Anda bisa mematikannya di menu widget. Di menu yang sama, Anda bisa memasang fakta di layar kunci, yang mengganti gambar layar kunci setiap hari, dan menyembunyikan widget.</dd>
       <dt>Windows dan Mac, di Chrome</dt>
       <dd>Buka menu Lainnya, pilih Transmisikan, simpan, dan bagikan, lalu Instal halaman sebagai aplikasi.</dd>
       <dt>Mac, di Safari</dt>
       <dd>Buka menu File, lalu pilih Tambahkan ke Dock.</dd>
     </dl>
   </details>
+  <p class="aturan"><a href="aturan.html">Aturan dan privasi</a></p>
 </main>
 <script type="module">
 import { faktaUntuk } from './facts.js';
